@@ -9,7 +9,11 @@
 - Build: GitHub Actions `assembleDebug`.
 - Checks: inline JavaScript syntax, UI landmarks, native bridge contract, Node tests, and Android Gradle build.
 
-## USB ESC/POS (new in 1.6.2 candidate)\n- Adds explicit Android USB permission flow and bulk-OUT transport with bounded 8 MiB jobs and chunked transfers.\n- Adds a test action only for USB printer-class interfaces; it sends ESC/POS bytes and does not claim support for vendor-specific laser languages.\n\n## Bluetooth SPP (new in 1.6.2 candidate)
+## USB ESC/POS (new in 1.6.2 candidate)
+- Adds explicit Android USB permission flow and bulk-OUT transport with bounded 8 MiB jobs and chunked transfers.
+- Adds a test action only for USB printer-class interfaces; it sends ESC/POS bytes and does not claim support for vendor-specific laser languages.
+
+## Bluetooth SPP (new in 1.6.2 candidate)
 - Lists Android-paired Bluetooth Classic devices.
 - Adds a bounded (1 MiB) RFCOMM SPP transport for paired devices.
 - Adds an explicit ESC/POS test action in the device list; it is only for SPP-compatible ESC/POS printers. A successful transfer confirms bytes were sent, not that paper physically printed.
