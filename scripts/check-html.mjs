@@ -13,5 +13,5 @@ if(!native.includes('fun ipp(endpoint: String, requestBase64: String)')) throw n
 if(!native.includes('isSiteLocalAddress') || !native.includes('instanceFollowRedirects = false')) throw new Error('IPP transport must stay LAN-scoped and reject redirects');
 if(!activity.includes('addJavascriptInterface(SPPNativeBridge(), "SPPNative")')) throw new Error('Native IPP bridge is not attached to WebView');
 if(!html.includes('cap?.discoverNetworkPrinters')) throw new Error('Android IPP discovery fallback is missing');
-for(const method of ['getUsbDevices','getBluetoothDevices','discoverNetworkPrinters']) if(!nativePlugin.includes(method)) throw new Error('Missing Capacitor native method: '+method);
+for(const method of ['getUsbDevices','getBluetoothDevices','discoverNetworkPrinters','sendBluetoothRaw']) if(!nativePlugin.includes(method)) throw new Error('Missing Capacitor native method: '+method);\nif(!nativePlugin.includes('createInsecureRfcommSocketToServiceRecord') || !nativePlugin.includes('MAX_BLUETOOTH_PAYLOAD')) throw new Error('Bluetooth SPP transport safety contract is missing');\nif(!html.includes('bluetoothTestPage') || !html.includes('sendBluetoothRaw')) throw new Error('Bluetooth SPP test action is not wired to the UI');
 console.log('HTML v1.6.2: inline JavaScript syntax, core UI, and Capacitor discovery contract checks passed.');
