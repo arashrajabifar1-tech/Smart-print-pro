@@ -50,7 +50,7 @@ cd android && ./gradlew assembleDebug
 
 ## YHK Cat Thermal Printer — experimental Classic SPP path
 - Recognizes paired Bluetooth names matching `YHK-XXXX` or `YHK XXXX` as SPP candidates; this is a heuristic and does not prove the firmware profile.
-- For image files, the experimental renderer converts the image to a 384-dot monochrome raster, applies bounded dithering/blank-row cropping, then sends the YHK-specific start and raster commands over Bluetooth Classic RFCOMM/SPP.
+- For image files, the experimental renderer converts the image to a 384-dot monochrome raster, applies bounded dithering/blank-row cropping, then sends the YHK-specific start and raster commands over Bluetooth Classic RFCOMM/SPP. The native sender separates and paces the reset/start/raster/feed sequence to match the observed command timing.
 - The device-list test action sends a thermal raster test pattern rather than a generic text-only ESC/POS snippet.
 - BLE/GATT firmware variants, PDFs, and non-image direct jobs are not supported by this experimental driver. Use the Android system print route for other formats.
 - Successful Bluetooth transport only confirms bytes were written to the socket; it does not confirm paper output. Validate the exact YHK 061F hardware before claiming compatibility.
