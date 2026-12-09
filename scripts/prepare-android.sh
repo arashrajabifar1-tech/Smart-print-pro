@@ -34,6 +34,7 @@ p=Path(sys.argv[1])
 tree=ET.parse(p); root=tree.getroot()
 a='{http://schemas.android.com/apk/res/android}'
 wanted=[
+ ('android.permission.INTERNET',None),
  ('android.permission.BLUETOOTH','31'),
  ('android.permission.BLUETOOTH_ADMIN','31'),
  ('android.permission.BLUETOOTH_CONNECT',None),
@@ -51,6 +52,7 @@ if app is not None:
  app.set(a+'icon','@mipmap/ic_launcher')
  app.set(a+'roundIcon','@mipmap/ic_launcher_round')
  app.set(a+'label','Smart Print Pro')
+ app.set(a+'usesCleartextTraffic','true')
 ET.indent(tree, space='    ')
 tree.write(p,encoding='utf-8',xml_declaration=True)
 PY
@@ -74,7 +76,7 @@ cp android-native/ic_launcher_adaptive.xml "$RES/mipmap-anydpi-v26/ic_launcher_r
 rm -f "$RES/drawable-v24/ic_launcher_foreground.xml" "$RES/drawable-v24/\$ic_launcher_foreground__0.xml"
 find "$RES" -type f \( -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \) -delete
 
-# Pin the visible Android app version to v1.6.0.
+# Pin the visible Android app version to v1.6.1.
 GRADLE="$ROOT/android/app/build.gradle"
 if [ -f "$GRADLE" ]; then
 python3 - "$GRADLE" <<'PY'
