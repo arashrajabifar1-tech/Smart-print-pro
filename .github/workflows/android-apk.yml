@@ -2,7 +2,7 @@ name: Android debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/ml1610-usb-host]
     paths: ['www/**','android-native/**','scripts/**','package.json','capacitor.config.json','.github/workflows/android-apk.yml']
 permissions:
   contents: read
