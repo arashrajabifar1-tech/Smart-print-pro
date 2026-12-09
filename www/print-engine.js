@@ -24,7 +24,7 @@ function assessDevice(d={}){
  if(d.deviceName&&!d.permissionGranted)warnings.push('برای ارتباط USB ابتدا مجوز سیستم لازم است.');
  if(d.deviceName&&!bulkOut)warnings.push('خروجی Bulk در توصیفگرها تأیید نشده؛ مسیر انتقال مستقیم هنوز قابل تأیید نیست.');
  if(printerClass===false&&d.deviceName)warnings.push('رابط USB از کلاس استاندارد Printer نیست؛ ممکن است دستگاه از رابط اختصاصی استفاده کند.');
- const confidence=profile?(samsung1610?'high':'medium'):(printerClass?'low':'none');
+ const confidence=profile?(exact?'high':'medium'):(printerClass?'low':'none');
  return Object.freeze({profileId:profile?.id||null,profileName:profile?.name||'چاپگر ناشناخته',protocol:profile?.protocol||'Unknown',driver:profile?.driver||'نیازمند شناسایی',confidence,confidenceLabel:{high:'زیاد',medium:'متوسط',low:'کم',none:'نامشخص'}[confidence],printerClass,bulkOut,permissionRequired:!!d.deviceName&&!d.permissionGranted,readyForDirectPrint:false,warnings,reason:profile?'پروفایل احتمالی از روی اطلاعات شناسایی انتخاب شد؛ سازگاری عملی هنوز آزموده نشده است.':'اطلاعات سخت‌افزاری برای انتخاب مطمئن درایور کافی نیست.'});
 }
 function validateJob(input={}){
@@ -56,6 +56,17 @@ function planRasterBands(widthPx,heightPx,channels=1,budgetBytes=4*1024*1024){
  const rowBytes=Math.ceil(w*c),rows=Math.max(1,Math.floor(b/rowBytes)),peakBytes=Math.min(h,rows)*rowBytes;
  return Object.freeze({rowBytes,rowsPerBand:rows,bandCount:Math.ceil(h/rows),peakBytes,budgetBytes:b,budgetExceeded:rowBytes>b});
 }
+const QUEUE_STATES=Object.freeze(['queued','handed-off','failed','cancelled']);
+function createQueueEntry(input={}){
+ const now=Number.isFinite(Number(input.createdAt))?Number(input.createdAt):Date.now();
+ return Object.freeze({id:String(input.id||('job-'+now)),name:String(input.name||'Print job').slice(0,120),state:'queued',attempt:0,createdAt:now,updatedAt:now,error:null});
+}
+function transitionQueueEntry(entry,next,error=null,now=Date.now()){
+ if(!entry||!QUEUE_STATES.includes(entry.state)||!QUEUE_STATES.includes(next))throw new TypeError('Invalid queue entry or state');
+ const allowed={queued:['handed-off','failed','cancelled'],'handed-off':['failed'],failed:['queued','cancelled'],cancelled:[]};
+ if(!allowed[entry.state].includes(next))throw new Error('Invalid print queue transition: '+entry.state+' -> '+next);
+ return Object.freeze({...entry,state:next,attempt:entry.attempt+(next==='queued'&&entry.state==='failed'?1:0),updatedAt:now,error:next==='failed'?String(error||'Unknown error').slice(0,240):null});
+}
 function compatibleOptions(profile,requested={}){
  const p=profile||{},out={...requested},warnings=[];
  if(p.mono&&out.colorMode==='color'){out.colorMode='grayscale';warnings.push('چاپگر تک‌رنگ است؛ حالت رنگی به خاکستری تغییر کرد.');}
@@ -63,5 +74,5 @@ function compatibleOptions(profile,requested={}){
  if(out.duplex&&out.duplex!=='simplex'){warnings.push('پشتیبانی دورو برای این مدل تأیید نشده است.');}
  return Object.freeze({options:Object.freeze(out),warnings});
 }
-root.SPPPrintEngine=Object.freeze({VERSION,PAPERS,PROFILES,assessDevice,validateJob,estimateRasterBytes,planRasterBands,compatibleOptions});
+root.SPPPrintEngine=Object.freeze({VERSION,PAPERS,PROFILES,QUEUE_STATES,assessDevice,validateJob,estimateRasterBytes,planRasterBands,compatibleOptions,createQueueEntry,transitionQueueEntry});
 })(globalThis);
