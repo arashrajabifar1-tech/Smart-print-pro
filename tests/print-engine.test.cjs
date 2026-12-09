@@ -11,3 +11,7 @@ test('band planner respects memory budget',()=>{const r=e.planRasterBands(2481,3
 test('band planner handles very wide rows',()=>{const r=e.planRasterBands(200000,10,4,1024);assert.equal(r.rowsPerBand,1);assert.equal(r.peakBytes,800000)});
 test('mono profile downgrades color without lying',()=>{const p=e.PROFILES[0],r=e.compatibleOptions(p,{colorMode:'color',dpi:1200});assert.equal(r.options.colorMode,'grayscale');assert.equal(r.options.dpi,600);assert.equal(r.warnings.length,2)});
 test('does not mutate requested job',()=>{const j={paper:'A4',copies:2};e.validateJob(j);assert.deepEqual(j,{paper:'A4',copies:2})});
+
+test('rejects invalid raster dimensions instead of producing misleading estimates',()=>{assert.throws(()=>e.estimateRasterBytes(-1,297,300),RangeError);assert.throws(()=>e.estimateRasterBytes(210,297,300,0),RangeError)});
+test('reports when one raster row exceeds the memory budget',()=>{const r=e.planRasterBands(200000,10,4,1024);assert.equal(r.budgetExceeded,true);assert.equal(r.peakBytes,800000);assert.equal(r.rowsPerBand,1)});
+test('rejects invalid raster band budgets',()=>{assert.throws(()=>e.planRasterBands(100,100,1,0),RangeError);assert.throws(()=>e.planRasterBands(100,100,5,1024),RangeError)});
