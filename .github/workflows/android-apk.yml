@@ -1,9 +1,9 @@
 name: Android debug APK
-run-name: SMART PRINT PRO v1.6.1 Android build
+run-name: SMART PRINT PRO v1.6.2 candidate Android build
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'release/**']
+    branches: [main, 'release/**', 'upgrade/**']
     paths: ['www/**','android-native/**','scripts/**','assets/**','package.json','capacitor.config.json','.github/workflows/android-apk.yml']
 concurrency:
   group: android-apk-${{ github.ref }}
@@ -31,27 +31,27 @@ jobs:
       - working-directory: android
         run: ./gradlew --no-daemon assembleDebug
       - name: Name the installable APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk SMART-PRINT-PRO-v1.6.1.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk SMART-PRINT-PRO-v1.6.2 candidate.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: SMART-PRINT-PRO-v1.6.1
-          path: SMART-PRINT-PRO-v1.6.1.apk
+          name: SMART-PRINT-PRO-v1.6.2 candidate
+          path: SMART-PRINT-PRO-v1.6.2 candidate.apk
           if-no-files-found: error
           retention-days: 14
       - name: Publish GitHub release
-        if: github.ref == 'refs/heads/release/smart-print-pro-v1.6.1'
+        if: github.ref == 'refs/heads/release/smart-print-pro-v1.6.2 candidate'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.1
-          name: SMART PRINT PRO v1.6.1
+          tag_name: v1.6.2 candidate
+          name: SMART PRINT PRO v1.6.2 candidate
           target_commitish: ${{ github.sha }}
           draft: false
           prerelease: false
           generate_release_notes: false
           body: |
-            SMART PRINT PRO Android APK v1.6.1 with direct LAN IPP printing.
+            SMART PRINT PRO Android APK v1.6.2 candidate with direct LAN IPP printing.
             The supplied green printer launcher artwork is preserved.
             Built by GitHub Actions after JavaScript checks, project unit tests, Android preparation, and Gradle assembleDebug.
             The APK is debug-signed for installation/testing. Direct printing requires a compatible IPP printer on the same local network; other devices may use Android system print.
           overwrite_files: true
-          files: SMART-PRINT-PRO-v1.6.1.apk
+          files: SMART-PRINT-PRO-v1.6.2 candidate.apk
