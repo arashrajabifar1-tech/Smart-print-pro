@@ -49,8 +49,7 @@
         const oldValue = gray[i];
         const black = oldValue < threshold;
         const quantized = black ? 0 : 255;
-        if (black) rowHasInk[y] = 1;
-        else raster[y * rowBytes + (x >> 3)] |= 0x80 >> (x & 7); // YHK SPP raster uses inverted monochrome bits.
+        if (black) { rowHasInk[y] = 1; raster[y * rowBytes + (x >> 3)] |= 0x80 >> (x & 7); } // YHK SPP reference payload encodes black dots as set bits.
         if (dither) {
           const error = oldValue - quantized;
           if (x + 1 < width) gray[i + 1] += error * 7 / 16;
