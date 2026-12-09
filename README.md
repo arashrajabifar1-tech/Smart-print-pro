@@ -1,13 +1,18 @@
-# SMART PRINT PRO 1.6.1
+# SMART PRINT PRO 1.6.2
 
 نسخهٔ اندرویدی اصلاح‌شدهٔ SMART PRINT PRO با مسیر چاپ مستقیم شبکه‌ای IPP.
 
 ## Android APK
 - Capacitor 9.1 Android wrapper.
 - Android launcher icon uses the supplied green printer artwork.
-- Version name: 1.6.1; version code: 161.
+- Version name: 1.6.2; version code: 161.
 - Build: GitHub Actions `assembleDebug`.
 - Checks: inline JavaScript syntax, UI landmarks, native bridge contract, Node tests, and Android Gradle build.
+
+## 1.6.2 candidate validation
+- Aligns the Capacitor plugin method names with the web discovery adapter for USB, paired Bluetooth, and Android NSD IPP discovery.
+- USB/Bluetooth enumeration is discovery only; no generic USB or Bluetooth print transport is claimed.
+- The generic Android PrintManager fallback remains the supported path for system-compatible printers. Direct Samsung ML-1610 USB printing is not implemented in this candidate.
 
 ## Direct printing
 - Adds a native Android WebView bridge for IPP Print-Job and printer capability requests.
