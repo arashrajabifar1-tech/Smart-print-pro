@@ -62,6 +62,18 @@ if [ "$ACTIVITY_COUNT" != "1" ]; then
 fi
 npx cap sync android
 
+# Override every generated Capacitor launcher variant with the supplied printer artwork.
+RES="$ANDROID_MAIN/res"
+mkdir -p "$RES/mipmap-anydpi" "$RES/mipmap-anydpi-v26" "$RES/drawable" "$RES/drawable-v24"
+cp android-native/ic_launcher.xml "$RES/mipmap-anydpi/ic_launcher.xml"
+cp android-native/ic_launcher.xml "$RES/mipmap-anydpi/ic_launcher_round.xml"
+cp android-native/ic_launcher_foreground.xml "$RES/drawable/ic_launcher_foreground.xml"
+cp android-native/ic_launcher_background.xml "$RES/drawable/ic_launcher_background.xml"
+cp android-native/ic_launcher_adaptive.xml "$RES/mipmap-anydpi-v26/ic_launcher.xml"
+cp android-native/ic_launcher_adaptive.xml "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+rm -f "$RES/drawable-v24/ic_launcher_foreground.xml" "$RES/drawable-v24/\$ic_launcher_foreground__0.xml"
+find "$RES" -type f \( -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \) -delete
+
 # Pin the visible Android app version to v1.6.0.
 GRADLE="$ROOT/android/app/build.gradle"
 if [ -f "$GRADLE" ]; then
