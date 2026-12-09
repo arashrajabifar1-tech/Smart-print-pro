@@ -2,8 +2,8 @@ name: Android debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['www/**','android-native/**','scripts/**','package.json','capacitor.config.json','.github/workflows/android-apk.yml']
+    branches: [main, 'release/**']
+    paths: ['www/**','android-native/**','scripts/**','assets/**','package.json','capacitor.config.json','.github/workflows/android-apk.yml']
 permissions:
   contents: read
 jobs:
