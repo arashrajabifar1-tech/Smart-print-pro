@@ -30,6 +30,12 @@ jobs:
       - run: bash scripts/prepare-android.sh
       - working-directory: android
         run: ./gradlew --no-daemon assembleDebug
+      - name: Verify APK package metadata and signature
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
+          "$TOOLS/aapt" dump badging "$APK" | grep -F "package: name='ir.smartprintpro.app' versionCode='162' versionName='1.6.2'"
       - name: Name the installable APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk SMART-PRINT-PRO-v1.6.2-candidate.apk
       - uses: actions/upload-artifact@v4
