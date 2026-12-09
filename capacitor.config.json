@@ -1,0 +1,8 @@
+{
+  "appId": "ir.smartprintpro.app",
+  "appName": "Smart Print Pro",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
