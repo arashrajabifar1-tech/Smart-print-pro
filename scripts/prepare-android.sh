@@ -25,6 +25,7 @@ python3 - "$MANIFEST" <<'PY'
 import sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
+ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
 p=Path(sys.argv[1])
 tree=ET.parse(p); root=tree.getroot()
 a='{http://schemas.android.com/apk/res/android}'
