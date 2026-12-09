@@ -6,6 +6,13 @@ import android.bluetooth.BluetoothSocket
 import android.util.Base64
 import java.util.UUID
 import android.content.Context
+import android.content.BroadcastReceiver
+import android.content.Intent
+import android.content.IntentFilter
+import android.app.PendingIntent
+import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbEndpoint
+import android.hardware.usb.UsbInterface
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbManager
@@ -64,6 +71,74 @@ class PrintBridgePlugin : Plugin() {
       }
       call.resolve(JSObject().put("devices", devices).put("usbHostSupported", activity.packageManager.hasSystemFeature(PackageManager.FEATURE_USB_HOST)))
     } catch (e: Exception) { call.reject("USB scan failed: ${e.message}", e) }
+  }
+
+  @PluginMethod fun requestUsbPermission(call: PluginCall) {
+    val deviceName = call.getString("deviceName")
+    if (deviceName.isNullOrBlank()) { call.reject("USB deviceName is required"); return }
+    val manager = activity.getSystemService(Context.USB_SERVICE) as UsbManager
+    val device = manager.deviceList[deviceName]
+    if (device == null) { call.reject("USB device is no longer connected"); return }
+    if (manager.hasPermission(device)) { call.resolve(JSObject().put("granted", true)); return }
+    val action = "ir.smartprintpro.app.USB_PERMISSION." + System.identityHashCode(call)
+    val receiver = object : BroadcastReceiver() {
+      override fun onReceive(context: Context, intent: Intent) {
+        try { activity.unregisterReceiver(this) } catch (_: Exception) {}
+        val granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
+        if (granted) call.resolve(JSObject().put("granted", true)) else call.reject("USB permission was denied")
+      }
+    }
+    try {
+      val filter = IntentFilter(action)
+      if (Build.VERSION.SDK_INT >= 33) activity.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+      else @Suppress("DEPRECATION") activity.registerReceiver(receiver, filter)
+      val pending = PendingIntent.getBroadcast(activity, action.hashCode(), Intent(action).setPackage(activity.packageName), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
+      manager.requestPermission(device, pending)
+    } catch (e: Exception) {
+      try { activity.unregisterReceiver(receiver) } catch (_: Exception) {}
+      call.reject("Could not request USB permission: ${e.message}", e)
+    }
+  }
+
+  /** Raw USB bulk-OUT transport for printers that accept the supplied language (for example ESC/POS). */
+  @PluginMethod fun sendUsbRaw(call: PluginCall) {
+    val deviceName = call.getString("deviceName")
+    val encoded = call.getString("dataBase64")
+    if (deviceName.isNullOrBlank() || encoded.isNullOrBlank()) { call.reject("USB deviceName and printer data are required"); return }
+    val payload = try { Base64.decode(encoded, Base64.DEFAULT) } catch (_: Exception) { call.reject("Printer data is not valid Base64"); return }
+    if (payload.isEmpty() || payload.size > MAX_USB_PAYLOAD) { call.reject("USB job must be between 1 byte and 8 MiB"); return }
+    val manager = activity.getSystemService(Context.USB_SERVICE) as UsbManager
+    val device = manager.deviceList[deviceName]
+    if (device == null) { call.reject("USB printer is disconnected"); return }
+    if (!manager.hasPermission(device)) { call.reject("USB permission required; select the printer again to grant access"); return }
+    Thread {
+      var connection: android.hardware.usb.UsbDeviceConnection? = null
+      var claimed: UsbInterface? = null
+      try {
+        connection = manager.openDevice(device) ?: throw IllegalStateException("Could not open USB device")
+        var out: UsbEndpoint? = null
+        for (i in 0 until device.interfaceCount) {
+          val intf = device.getInterface(i)
+          for (j in 0 until intf.endpointCount) {
+            val ep = intf.getEndpoint(j)
+            if (ep.direction == android.hardware.usb.UsbConstants.USB_DIR_OUT && ep.type == android.hardware.usb.UsbConstants.USB_ENDPOINT_XFER_BULK) {
+              if (connection.claimInterface(intf, true)) { claimed = intf; out = ep; break }
+            }
+          }
+          if (out != null) break
+        }
+        val endpoint = out ?: throw IllegalStateException("No claimable USB bulk-OUT endpoint found")
+        var offset = 0
+        while (offset < payload.size) {
+          val count = minOf(16 * 1024, payload.size - offset)
+          val sent = connection.bulkTransfer(endpoint, payload, offset, count, 10000)
+          if (sent <= 0) throw IllegalStateException("USB transfer stopped at byte $offset")
+          offset += sent
+        }
+        call.resolve(JSObject().put("sent", true).put("bytesSent", offset).put("transport", "USB bulk"))
+      } catch (e: Exception) { call.reject("USB printer transfer failed: ${e.message}", e) }
+      finally { try { if (claimed != null) connection?.releaseInterface(claimed) } catch (_: Exception) {}; try { connection?.close() } catch (_: Exception) {} }
+    }.start()
   }
 
   @PluginMethod fun getBluetoothDevices(call: PluginCall) {
@@ -214,5 +289,6 @@ class PrintBridgePlugin : Plugin() {
   companion object {
     private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
     private const val MAX_BLUETOOTH_PAYLOAD = 1024 * 1024
+    private const val MAX_USB_PAYLOAD = 8 * 1024 * 1024
   }
 }
