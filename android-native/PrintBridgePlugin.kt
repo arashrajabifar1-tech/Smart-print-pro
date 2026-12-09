@@ -6,6 +6,9 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
@@ -29,6 +32,41 @@ import com.getcapacitor.annotation.PermissionCallback
   permissions = [Permission(alias = "bluetooth", strings = [Manifest.permission.BLUETOOTH_CONNECT])]
 )
 class PrintBridgePlugin : Plugin() {
+
+  private val usbPermissionAction = "ir.smartprintpro.app.USB_PERMISSION"
+  private var usbPermissionReceiver: BroadcastReceiver? = null
+
+  @PluginMethod fun requestUsbPermission(call: PluginCall) {
+    val deviceName = call.getString("deviceName")
+    if (deviceName.isNullOrBlank()) { call.reject("USB deviceName is required"); return }
+    try {
+      val manager = activity.getSystemService(Context.USB_SERVICE) as UsbManager
+      val device = manager.deviceList[deviceName]
+      if (device == null) { call.resolve(JSObject().put("granted", false).put("connected", false)); return }
+      if (manager.hasPermission(device)) { call.resolve(JSObject().put("granted", true).put("connected", true)); return }
+      usbPermissionReceiver?.let { try { activity.unregisterReceiver(it) } catch (_: Exception) {} }
+      val receiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: android.content.Intent) {
+          if (intent.action != usbPermissionAction) return
+          try { activity.unregisterReceiver(this) } catch (_: Exception) {}
+          usbPermissionReceiver = null
+          val granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)
+          call.resolve(JSObject().put("granted", granted).put("connected", manager.deviceList.containsKey(deviceName)).put("deviceName", deviceName))
+        }
+      }
+      usbPermissionReceiver = receiver
+      val filter = IntentFilter(usbPermissionAction)
+      if (Build.VERSION.SDK_INT >= 33) activity.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+      else { @Suppress("DEPRECATION") activity.registerReceiver(receiver, filter) }
+      val intent = android.content.Intent(usbPermissionAction).setPackage(activity.packageName)
+      val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
+      manager.requestPermission(device, PendingIntent.getBroadcast(activity, device.deviceId, intent, flags))
+    } catch (e: Exception) {
+      usbPermissionReceiver?.let { try { activity.unregisterReceiver(it) } catch (_: Exception) {} }
+      usbPermissionReceiver = null
+      call.reject("USB permission request failed: ${e.message}", e)
+    }
+  }
   @PluginMethod fun printCurrentPage(call: PluginCall) {
     activity.runOnUiThread {
       try {
@@ -57,7 +95,10 @@ class PrintBridgePlugin : Plugin() {
           .put("productName", device.productName ?: "")
           .put("manufacturerName", device.manufacturerName ?: "")
           .put("printerInterface", printer)
-          .put("permissionGranted", manager.hasPermission(device)))
+          .put("interfaceCount", device.interfaceCount)
+          .put("permissionGranted", manager.hasPermission(device))
+          .put("vendorIdHex", "0x%04X".format(device.vendorId))
+          .put("productIdHex", "0x%04X".format(device.productId)))
       }
       call.resolve(JSObject().put("devices", devices).put("usbHostSupported", activity.packageManager.hasSystemFeature(PackageManager.FEATURE_USB_HOST)))
     } catch (e: Exception) { call.reject("USB scan failed: ${e.message}", e) }
