@@ -1,19 +1,22 @@
-# Smart Print Pro
+# SMART PRINT PRO 1.6.0
 
-Persian-first Android photo-sheet and document printing app.
+نسخهٔ اندرویدی بسته‌بندی‌شده از رابط فارسی SMART PRINT PRO v1.6.0.
 
-## 0.2.0 preview
-- Photo sheet layouts (1/2/4/6/9 per page), A4/A5/Letter/4x6.
-- Local offline ink saver: lightens gray fills, whitens near-white scan haze and selectively hollows dense dark interiors while preserving edge pixels.
-- Adjustable 10–70% strength; preview before printing.
-- Android system print hand-off. USB inventory is diagnostic only; it is not a universal USB driver.
-- On-device image processing; no upload or analytics.
+## Android APK
+- Capacitor 9.1 Android wrapper.
+- Android launcher icon rebuilt as a vector from the supplied green printer artwork.
+- Version name: 1.6.0; version code: 160.
+- Build: GitHub Actions `assembleDebug`.
+- Build checks: inline JavaScript syntax, required UI landmarks, existing Node checks and unit tests.
 
-## Tests
-Run `npm test` and `npm run check`. Five pixel-processing unit tests cover zero-strength identity, paper-white handling, midtone lightening, clamping/alpha preservation, and interior-vs-edge treatment.
+## Printing notes
+The app prepares files and hands printing to Android's system print flow where supported. Direct USB/Bluetooth/IPPs support depends on the printer, Android services, permissions, and protocol; device discovery is not itself proof that a printer can print. Physical printer validation is still required before claiming universal compatibility.
 
-## Build
-`npm install`, `npx cap add android`, `npx cap sync android`. The GitHub Actions workflow builds a debug APK artifact. Physical printer compatibility and signed release builds require separate validation.
-
-## Ink saver note
-The effect is inspired by common ink-saving workflows (background cleanup, lighter fills, preview-first output). Savings are content- and printer-dependent; no percentage guarantee is made. Always inspect small text, fine lines and diagrams before printing.
+## Build locally
+```bash
+npm install
+npm run check
+npm test
+bash scripts/prepare-android.sh
+cd android && ./gradlew assembleDebug
+```
