@@ -127,6 +127,7 @@ class PrintBridgePlugin : Plugin() {
                   .put("name", info.serviceName ?: "IPP printer")
                   .put("host", info.host?.hostAddress ?: "")
                   .put("port", info.port)
+                  .put("rp", info.attributes?.get("rp")?.toString(Charsets.UTF_8) ?: "ipp/print")
                   .put("service", "IPP")
               }
             })
