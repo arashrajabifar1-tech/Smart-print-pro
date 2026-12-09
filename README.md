@@ -1,16 +1,21 @@
-# SMART PRINT PRO 1.6.0
+# SMART PRINT PRO 1.6.1
 
-نسخهٔ اندرویدی بسته‌بندی‌شده از رابط فارسی SMART PRINT PRO v1.6.0.
+نسخهٔ اندرویدی اصلاح‌شدهٔ SMART PRINT PRO با مسیر چاپ مستقیم شبکه‌ای IPP.
 
 ## Android APK
 - Capacitor 9.1 Android wrapper.
-- Android launcher icon rebuilt as a vector from the supplied green printer artwork.
-- Version name: 1.6.0; version code: 160.
+- Android launcher icon uses the supplied green printer artwork.
+- Version name: 1.6.1; version code: 161.
 - Build: GitHub Actions `assembleDebug`.
-- Build checks: inline JavaScript syntax, required UI landmarks, existing Node checks and unit tests.
+- Checks: inline JavaScript syntax, UI landmarks, native bridge contract, Node tests, and Android Gradle build.
 
-## Printing notes
-The app prepares files and hands printing to Android's system print flow where supported. Direct USB/Bluetooth/IPPs support depends on the printer, Android services, permissions, and protocol; device discovery is not itself proof that a printer can print. Physical printer validation is still required before claiming universal compatibility.
+## Direct printing
+- Adds a native Android WebView bridge for IPP Print-Job and printer capability requests.
+- The native transport accepts only private, link-local, or loopback printer addresses and does not follow redirects.
+- Android network discovery resolves advertised IPP resource paths; manual IPP host/port entry remains available.
+- Direct IPP requires an IPP-capable printer on the same local network. USB and Bluetooth device detection alone does not guarantee a usable print protocol; unsupported printers continue to use Android system printing.
+
+A successful build verifies packaging and compilation, not physical paper output. A real printer on the same network is required for end-to-end validation.
 
 ## Build locally
 ```bash
