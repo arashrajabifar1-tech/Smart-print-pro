@@ -16,6 +16,7 @@ if(!activity.includes('addJavascriptInterface(SPPNativeBridge(), "SPPNative")'))
 if(!html.includes('cap?.discoverNetworkPrinters')) throw new Error('Android IPP discovery fallback is missing');
 for(const method of ['getUsbDevices','requestUsbPermission','sendUsbRaw','getBluetoothDevices','discoverNetworkPrinters','sendBluetoothRaw']) if(!nativePlugin.includes(method)) throw new Error('Missing Capacitor native method: '+method);
 if(!nativePlugin.includes('createInsecureRfcommSocketToServiceRecord') || !nativePlugin.includes('MAX_BLUETOOTH_PAYLOAD')) throw new Error('Bluetooth SPP transport safety contract is missing');
+if(!nativePlugin.includes('isYhkRaster') || !nativePlugin.includes('Thread.sleep(500)')) throw new Error('YHK SPP pacing contract is missing');
 if(!html.includes('bluetoothTestPage') || !html.includes('sendBluetoothRaw')) throw new Error('Bluetooth SPP test action is not wired to the UI');
 if(!nativePlugin.includes('bulkTransfer') || !nativePlugin.includes('MAX_USB_PAYLOAD')) throw new Error('USB bulk transport safety contract is missing');
 if(!html.includes('usbTestPage') || !html.includes('sendUsbRaw')) throw new Error('USB ESC/POS test action is not wired to the UI');
