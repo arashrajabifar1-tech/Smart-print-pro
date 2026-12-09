@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'SMART_PRINT_PRO_v2_4_0_FREE_BUILD.zip'
+      - 'SMART_PRINT_PRO_v2_4_0_ANDROID_ONLY.zip'
       - '.github/workflows/build-v240-from-archive.yml'
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="SMART_PRINT_PRO_v2_4_0_FREE_BUILD.zip"
+          ARCHIVE="SMART_PRINT_PRO_v2_4_0_ANDROID_ONLY.zip"
           test -s "$ARCHIVE" || { echo "::error::Upload $ARCHIVE to the repository root first."; exit 1; }
           mkdir -p /tmp/spp-v240
           unzip -q "$ARCHIVE" -d /tmp/spp-v240
