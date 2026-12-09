@@ -42,14 +42,15 @@ jobs:
         if: github.ref == 'refs/heads/release/smart-print-pro-v1.6.0'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.0
-          name: SMART PRINT PRO v1.6.0
+          tag_name: v1.6.0-final
+          name: SMART PRINT PRO v1.6.0 (Final)
           target_commitish: ${{ github.sha }}
           draft: false
           prerelease: false
           generate_release_notes: false
           body: |
-            SMART PRINT PRO Android APK v1.6.0.
+            SMART PRINT PRO Android APK v1.6.0 (final icon-corrected build).
+The supplied green printer launcher artwork is applied to adaptive and legacy Android launcher resources.
             Built by GitHub Actions after JavaScript checks, project unit tests, Android preparation, and Gradle assembleDebug.
             The APK is a debug-signed build for installation/testing; printer compatibility still depends on Android print services and the connected printer.
           overwrite_files: true
