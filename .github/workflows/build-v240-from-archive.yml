@@ -34,6 +34,11 @@ jobs:
           test -s "$SRC/android-app/app/src/main/AndroidManifest.xml"
           test -s "$SRC/tests/run-smoke-tests.sh"
           cp -a "$SRC/." "$GITHUB_WORKSPACE/"
+          WEB="android-app/app/src/main/assets/spp"
+          cp "$WEB/index.html" index.html
+          cp "$WEB/sw.js" sw.js
+          cp "$WEB/manifest.webmanifest" manifest.webmanifest
+          cp -a "$WEB/assets" assets
           test "$(grep -c "versionName '2.4.0'" android-app/app/build.gradle)" -eq 1
 
       - name: Set up Java 17
