@@ -221,7 +221,31 @@ class PrintBridgePlugin : Plugin() {
         adapter.cancelDiscovery()
         socket = device.createInsecureRfcommSocketToServiceRecord(SPP_UUID)
         socket.connect()
-        socket.outputStream.use { output -> output.write(payload); output.flush() }
+        socket.outputStream.use { output ->
+          // The observed YHK Classic-SPP profile expects the reset, start command,
+          // raster body, and paper-feed trailer to be paced as separate writes.
+          val isYhkRaster = payload.size > 14 &&
+            payload[0] == 0x1b.toByte() && payload[1] == 0x40.toByte() &&
+            payload[2] == 0x1d.toByte() && payload[3] == 0x49.toByte() &&
+            payload[4] == 0xf0.toByte() && payload[5] == 0x19.toByte() &&
+            payload[6] == 0x1d.toByte() && payload[7] == 0x76.toByte()
+          if (isYhkRaster) {
+            output.write(payload, 0, 2)
+            output.flush()
+            Thread.sleep(500)
+            output.write(payload, 2, 4)
+            output.flush()
+            Thread.sleep(500)
+            output.write(payload, 6, payload.size - 10)
+            output.flush()
+            Thread.sleep(500)
+            output.write(payload, payload.size - 4, 4)
+            output.flush()
+          } else {
+            output.write(payload)
+            output.flush()
+          }
+        }
         call.resolve(JSObject().put("sent", true).put("bytesSent", payload.size).put("transport", "Bluetooth SPP"))
       } catch (e: SecurityException) {
         call.reject("Bluetooth permission is required", e)
