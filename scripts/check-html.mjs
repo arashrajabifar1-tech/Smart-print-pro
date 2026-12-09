@@ -31,6 +31,8 @@ if(!thermal.includes('0x1d, 0x76, 0x30, 0x00') || !thermal.includes('SPPYhkRaste
 if(!html.includes("d.driverFamily==='yhk-spp-candidate'")) throw new Error('YHK SPP driver is not integrated');
 if(!html.includes('YHKDriver')) throw new Error('YHK SPP dispatch driver is missing');
 if(!html.includes('SPPYhkRaster.createTestPattern()')) throw new Error('YHK thermal test page is not wired');
+if(!html.includes("d.protocol==='bluetooth'&&d.address&&d.source==='android-bonded'&&d.driverFamily==='yhk-spp-candidate'")) throw new Error('Raw Bluetooth test is not restricted to verified YHK candidates');
+if(!html.includes('چاپگر حرارتی YHK انتخاب شده')) throw new Error('YHK printer connection status is mislabeled');
 if(!html.includes('window.SPPPrinterCompat.classifyBluetooth({name})')) throw new Error('Bluetooth printer compatibility classification is not applied');
 
 console.log('HTML v1.6.2: inline JavaScript syntax, core UI, and Capacitor discovery contract checks passed.');
