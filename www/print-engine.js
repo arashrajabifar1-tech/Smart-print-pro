@@ -44,12 +44,17 @@ function validateJob(input={}){
  return Object.freeze({valid:errors.length===0,job:Object.freeze(j),errors,warnings});
 }
 function estimateRasterBytes(widthMm,heightMm,dpi,channels=1){
- const w=Math.ceil(widthMm/25.4*dpi),h=Math.ceil(heightMm/25.4*dpi);
- return Object.freeze({widthPx:w,heightPx:h,bytes:w*h*channels,megabytes:w*h*channels/1048576});
+ const values=[widthMm,heightMm,dpi,channels].map(Number);
+ if(!values.every(Number.isFinite)||values[0]<=0||values[1]<=0||values[2]<=0||!Number.isInteger(values[3])||values[3]<1||values[3]>4)throw new RangeError('Invalid raster dimensions, DPI or channel count');
+ const w=Math.ceil(values[0]/25.4*values[2]),h=Math.ceil(values[1]/25.4*values[2]),bytes=w*h*values[3];
+ if(!Number.isSafeInteger(bytes))throw new RangeError('Raster estimate exceeds safe integer range');
+ return Object.freeze({widthPx:w,heightPx:h,bytes,megabytes:bytes/1048576});
 }
 function planRasterBands(widthPx,heightPx,channels=1,budgetBytes=4*1024*1024){
- const rowBytes=Math.max(1,Math.ceil(widthPx*channels)),rows=Math.max(1,Math.floor(budgetBytes/rowBytes));
- return Object.freeze({rowBytes,rowsPerBand:rows,bandCount:Math.ceil(heightPx/rows),peakBytes:Math.min(heightPx,rows)*rowBytes});
+ const [w,h,c,b]=[widthPx,heightPx,channels,budgetBytes].map(Number);
+ if(![w,h,c,b].every(Number.isFinite)||w<=0||h<=0||!Number.isInteger(c)||c<1||c>4||b<=0)throw new RangeError('Invalid raster band parameters');
+ const rowBytes=Math.ceil(w*c),rows=Math.max(1,Math.floor(b/rowBytes)),peakBytes=Math.min(h,rows)*rowBytes;
+ return Object.freeze({rowBytes,rowsPerBand:rows,bandCount:Math.ceil(h/rows),peakBytes,budgetBytes:b,budgetExceeded:rowBytes>b});
 }
 function compatibleOptions(profile,requested={}){
  const p=profile||{},out={...requested},warnings=[];
