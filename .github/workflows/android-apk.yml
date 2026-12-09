@@ -48,4 +48,5 @@ jobs:
             SMART PRINT PRO Android APK v1.6.0.
             Built by GitHub Actions after JavaScript checks, project unit tests, Android preparation, and Gradle assembleDebug.
             The APK is a debug-signed build for installation/testing; printer compatibility still depends on Android print services and the connected printer.
+          overwrite_files: true
           files: SMART-PRINT-PRO-v1.6.0.apk
