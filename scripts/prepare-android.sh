@@ -37,6 +37,10 @@ wanted=[
  ('android.permission.CHANGE_WIFI_MULTICAST_STATE',None),
 ]
 existing={x.get(a+'name') for x in root.findall('uses-permission')}
+features={x.get(a+'name') for x in root.findall('uses-feature')}
+if 'android.hardware.usb.host' not in features:
+ node=ET.Element('uses-feature',{a+'name':'android.hardware.usb.host',a+'required':'false'})
+ root.insert(0,node)
 for name,max_sdk in wanted:
  if name not in existing:
   node=ET.Element('uses-permission',{a+'name':name})
