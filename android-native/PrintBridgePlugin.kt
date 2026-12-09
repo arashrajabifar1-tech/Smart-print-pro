@@ -2,6 +2,9 @@ package ir.smartprintpro.app
 
 import android.Manifest
 import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothSocket
+import android.util.Base64
+import java.util.UUID
 import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.usb.UsbConstants
@@ -100,6 +103,61 @@ class PrintBridgePlugin : Plugin() {
     } catch (e: Exception) { call.reject("Bluetooth scan failed: ${e.message}", e) }
   }
 
+  /** Sends caller-prepared ESC/POS or printer-native bytes to a paired Bluetooth SPP printer. */
+  @PluginMethod fun sendBluetoothRaw(call: PluginCall) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && getPermissionState("bluetooth") != PermissionState.GRANTED) {
+      requestPermissionForAlias("bluetooth", call, "bluetoothPrintPermissionResult")
+      return
+    }
+    sendBluetoothPayload(call)
+  }
+
+  @PermissionCallback private fun bluetoothPrintPermissionResult(call: PluginCall) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || getPermissionState("bluetooth") == PermissionState.GRANTED) {
+      sendBluetoothPayload(call)
+    } else {
+      call.reject("Bluetooth connect permission was denied")
+    }
+  }
+
+  private fun sendBluetoothPayload(call: PluginCall) {
+    val address = call.getString("address")?.trim()?.uppercase()
+    val encoded = call.getString("dataBase64")
+    if (address.isNullOrBlank() || !address.matches(Regex("[0-9A-F]{2}(:[0-9A-F]{2}){5}"))) {
+      call.reject("A valid paired Bluetooth MAC address is required")
+      return
+    }
+    if (encoded.isNullOrBlank()) { call.reject("Printer data is empty"); return }
+    val payload = try { Base64.decode(encoded, Base64.DEFAULT) } catch (_: Exception) {
+      call.reject("Printer data is not valid Base64"); return
+    }
+    if (payload.isEmpty() || payload.size > MAX_BLUETOOTH_PAYLOAD) {
+      call.reject("Bluetooth job must be between 1 byte and 1 MiB")
+      return
+    }
+    Thread {
+      var socket: BluetoothSocket? = null
+      try {
+        val adapter = BluetoothAdapter.getDefaultAdapter() ?: throw IllegalStateException("Bluetooth is not supported")
+        val device = adapter.getRemoteDevice(address)
+        if (adapter.bondedDevices?.none { it.address.equals(address, true) } != false) {
+          throw IllegalArgumentException("Pair with the printer in Android settings first")
+        }
+        adapter.cancelDiscovery()
+        socket = device.createInsecureRfcommSocketToServiceRecord(SPP_UUID)
+        socket.connect()
+        socket.outputStream.use { output -> output.write(payload); output.flush() }
+        call.resolve(JSObject().put("sent", true).put("bytesSent", payload.size).put("transport", "Bluetooth SPP"))
+      } catch (e: SecurityException) {
+        call.reject("Bluetooth permission is required", e)
+      } catch (e: Exception) {
+        call.reject("Bluetooth printer transfer failed: ${e.message}", e)
+      } finally {
+        try { socket?.close() } catch (_: Exception) {}
+      }
+    }.start()
+  }
+
   @PluginMethod fun discoverNetworkPrinters(call: PluginCall) {
     val nsd = activity.getSystemService(Context.NSD_SERVICE) as NsdManager
     val found = linkedMapOf<String, JSObject>()
@@ -151,5 +209,10 @@ class PrintBridgePlugin : Plugin() {
       activity.startActivity(intent)
       call.resolve(JSObject().put("opened", true))
     } catch (e: Exception) { call.reject("Could not open Android print settings: ${e.message}", e) }
+  }
+
+  companion object {
+    private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
+    private const val MAX_BLUETOOTH_PAYLOAD = 1024 * 1024
   }
 }
