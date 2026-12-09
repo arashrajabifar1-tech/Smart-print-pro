@@ -88,6 +88,26 @@ class PrintBridgePlugin : Plugin() {
         for (i in 0 until device.interfaceCount) {
           if (device.getInterface(i).interfaceClass == UsbConstants.USB_CLASS_PRINTER) printer = true
         }
+        val interfaces = JSArray()
+        for (i in 0 until device.interfaceCount) {
+          val usbInterface = device.getInterface(i)
+          val endpoints = JSArray()
+          for (j in 0 until usbInterface.endpointCount) {
+            val endpoint = usbInterface.getEndpoint(j)
+            endpoints.put(JSObject()
+              .put("address", endpoint.address)
+              .put("direction", if (endpoint.direction == android.hardware.usb.UsbConstants.USB_DIR_IN) "in" else "out")
+              .put("type", endpoint.type)
+              .put("maxPacketSize", endpoint.maxPacketSize))
+          }
+          interfaces.put(JSObject()
+            .put("id", usbInterface.id)
+            .put("class", usbInterface.interfaceClass)
+            .put("subclass", usbInterface.interfaceSubclass)
+            .put("protocol", usbInterface.interfaceProtocol)
+            .put("endpointCount", usbInterface.endpointCount)
+            .put("endpoints", endpoints))
+        }
         devices.put(JSObject()
           .put("deviceName", device.deviceName)
           .put("vendorId", device.vendorId)
@@ -96,6 +116,7 @@ class PrintBridgePlugin : Plugin() {
           .put("manufacturerName", device.manufacturerName ?: "")
           .put("printerInterface", printer)
           .put("interfaceCount", device.interfaceCount)
+          .put("interfaces", interfaces)
           .put("permissionGranted", manager.hasPermission(device))
           .put("vendorIdHex", "0x%04X".format(device.vendorId))
           .put("productIdHex", "0x%04X".format(device.productId)))
