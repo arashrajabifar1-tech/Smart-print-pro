@@ -50,7 +50,7 @@ jobs:
           generate_release_notes: false
           body: |
             SMART PRINT PRO Android APK v1.6.0 (final icon-corrected build).
-The supplied green printer launcher artwork is applied to adaptive and legacy Android launcher resources.
+            The supplied green printer launcher artwork is applied to adaptive and legacy Android launcher resources.
             Built by GitHub Actions after JavaScript checks, project unit tests, Android preparation, and Gradle assembleDebug.
             The APK is a debug-signed build for installation/testing; printer compatibility still depends on Android print services and the connected printer.
           overwrite_files: true
