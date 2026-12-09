@@ -43,8 +43,27 @@
     };
   }
 
+  function classifyBluetooth(device) {
+    const name = String(device && (device.name || device.deviceName) || '').trim();
+    if (/^YHK[-_\\s][A-Z0-9]{3,6}$/i.test(name)) {
+      return {
+        driverFamily: 'yhk-spp-candidate',
+        compatibility: 'transport-candidate',
+        protocolHint: 'Classic Bluetooth SPP (candidate)',
+        compatibilityMessage: 'نام YHK شناسایی شد؛ نسخه‌های مختلف این خانواده ممکن است SPP یا BLE باشند. این نسخه فقط مسیر SPP را آزمایش می‌کند.'
+      };
+    }
+    return {
+      driverFamily: 'bluetooth-spp-unverified',
+      compatibility: 'transport-unverified',
+      protocolHint: 'SPP not verified',
+      compatibilityMessage: 'دستگاه Bluetooth جفت‌شده است؛ پروفایل چاپ و زبان فرمان آن هنوز تأیید نشده است.'
+    };
+  }
+
   root.SPPPrinterCompat = Object.freeze({
     classifyUsb,
+    classifyBluetooth,
     samsungVendorId: SAMSUNG_VENDOR_ID,
     ml1610ProductId: ML1610_PRODUCT_ID
   });
