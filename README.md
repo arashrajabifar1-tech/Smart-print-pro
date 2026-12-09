@@ -46,3 +46,11 @@ cd android && ./gradlew assembleDebug
 - Identifies USB vendor/product ID `04E8:3268` as Samsung ML-1610 / SPL2.
 - Hides the generic ESC/POS test action for this model; the current build does not implement SPL2 printing.
 - Other USB printer-class devices remain protocol-unverified until their command language is confirmed. USB detection is never treated as proof of print support.
+
+
+## YHK Cat Thermal Printer — experimental Classic SPP path
+- Recognizes paired Bluetooth names matching `YHK-XXXX` or `YHK XXXX` as SPP candidates; this is a heuristic and does not prove the firmware profile.
+- For image files, the experimental renderer converts the image to a 384-dot monochrome raster, applies bounded dithering/blank-row cropping, then sends the YHK-specific start and raster commands over Bluetooth Classic RFCOMM/SPP.
+- The device-list test action sends a thermal raster test pattern rather than a generic text-only ESC/POS snippet.
+- BLE/GATT firmware variants, PDFs, and non-image direct jobs are not supported by this experimental driver. Use the Android system print route for other formats.
+- Successful Bluetooth transport only confirms bytes were written to the socket; it does not confirm paper output. Validate the exact YHK 061F hardware before claiming compatibility.
