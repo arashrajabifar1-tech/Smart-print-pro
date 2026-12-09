@@ -5,7 +5,6 @@ on:
   push:
     paths:
       - 'SMART_PRINT_PRO_v2_4_0_ANDROID_ONLY.zip'
-      - '.github/workflows/build-v240-from-archive.yml'
 
 permissions:
   contents: read
