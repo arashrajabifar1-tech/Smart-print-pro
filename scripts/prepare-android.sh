@@ -19,15 +19,10 @@ PKG="$ANDROID_MAIN/java/ir/smartprintpro/app"
 mkdir -p "$PKG"
 cp android-native/MainActivity.kt "$PKG/MainActivity.kt"
 cp android-native/PrintBridgePlugin.kt "$PKG/PrintBridgePlugin.kt"
-# Install the supplied 512x512 green printer launcher icon.
-if [ -f "$ROOT/assets/app-icon.png.b64" ]; then
-  mkdir -p "$ANDROID_MAIN/res/mipmap-mdpi" "$ANDROID_MAIN/res/mipmap-hdpi" "$ANDROID_MAIN/res/mipmap-xhdpi" "$ANDROID_MAIN/res/mipmap-xxhdpi" "$ANDROID_MAIN/res/mipmap-xxxhdpi"
-  base64 -d "$ROOT/assets/app-icon.png.b64" > "$ROOT/assets/app-icon.png"
-  for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-    cp "$ROOT/assets/app-icon.png" "$ANDROID_MAIN/res/mipmap-$density/ic_launcher.png"
-    cp "$ROOT/assets/app-icon.png" "$ANDROID_MAIN/res/mipmap-$density/ic_launcher_round.png"
-  done
-fi
+# Install the supplied green printer icon as a density-independent Android vector launcher asset.
+mkdir -p "$ANDROID_MAIN/res/mipmap-anydpi"
+cp android-native/ic_launcher.xml "$ANDROID_MAIN/res/mipmap-anydpi/ic_launcher.xml"
+cp android-native/ic_launcher.xml "$ANDROID_MAIN/res/mipmap-anydpi/ic_launcher_round.xml"
 
 MANIFEST="$ANDROID_MAIN/AndroidManifest.xml"
 python3 - "$MANIFEST" <<'PY'
