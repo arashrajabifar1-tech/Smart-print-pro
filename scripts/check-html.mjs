@@ -18,4 +18,9 @@ if(!nativePlugin.includes('createInsecureRfcommSocketToServiceRecord') || !nativ
 if(!html.includes('bluetoothTestPage') || !html.includes('sendBluetoothRaw')) throw new Error('Bluetooth SPP test action is not wired to the UI');
 if(!nativePlugin.includes('bulkTransfer') || !nativePlugin.includes('MAX_USB_PAYLOAD')) throw new Error('USB bulk transport safety contract is missing');
 if(!html.includes('usbTestPage') || !html.includes('sendUsbRaw')) throw new Error('USB ESC/POS test action is not wired to the UI');
+const usbCompat=fs.readFileSync(new URL('../www/printer-compat.js',import.meta.url),'utf8');
+if(!html.includes('<script src="./printer-compat.js"></script>')) throw new Error('USB compatibility classifier is not loaded');
+if(!usbCompat.includes('0x04e8') || !usbCompat.includes('0x3268') || !usbCompat.includes("'samsung-spl2'")) throw new Error('Samsung ML-1610 SPL2 classification is missing');
+if(!html.includes("window.SPPPrinterCompat.classifyUsb(d)")) throw new Error('USB compatibility classification is not applied');
+if(!html.includes("d.compatibility!=='driver-required'")) throw new Error('Unsafe ESC/POS test is not disabled for driver-required USB printers');
 console.log('HTML v1.6.2: inline JavaScript syntax, core UI, and Capacitor discovery contract checks passed.');
