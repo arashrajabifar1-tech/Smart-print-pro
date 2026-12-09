@@ -45,7 +45,7 @@
 
   function classifyBluetooth(device) {
     const name = String(device && (device.name || device.deviceName) || '').trim();
-    if (/^YHK[-_\\s][A-Z0-9]{3,6}$/i.test(name)) {
+    if (/^YHK[-_\s][A-Z0-9]{3,6}$/i.test(name)) {
       return {
         driverFamily: 'yhk-spp-candidate',
         compatibility: 'transport-candidate',
