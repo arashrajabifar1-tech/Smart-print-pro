@@ -40,3 +40,9 @@ npm test
 bash scripts/prepare-android.sh
 cd android && ./gradlew assembleDebug
 ```
+
+
+## USB printer identification safety
+- Identifies USB vendor/product ID `04E8:3268` as Samsung ML-1610 / SPL2.
+- Hides the generic ESC/POS test action for this model; the current build does not implement SPL2 printing.
+- Other USB printer-class devices remain protocol-unverified until their command language is confirmed. USB detection is never treated as proof of print support.
