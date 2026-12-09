@@ -2,6 +2,10 @@ name: Build Smart Print Pro 2.4.0 from uploaded source archive
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'SMART_PRINT_PRO_v2_4_0_FREE_BUILD.zip'
+      - '.github/workflows/build-v240-from-archive.yml'
 
 permissions:
   contents: read
