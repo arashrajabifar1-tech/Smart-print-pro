@@ -19,6 +19,7 @@ PKG="$ANDROID_MAIN/java/ir/smartprintpro/app"
 mkdir -p "$PKG"
 cp android-native/MainActivity.kt "$PKG/MainActivity.kt"
 cp android-native/PrintBridgePlugin.kt "$PKG/PrintBridgePlugin.kt"
+cp android-native/SPPNativeBridge.kt "$PKG/SPPNativeBridge.kt"
 # Install the supplied green printer icon as a density-independent Android vector launcher asset.
 mkdir -p "$ANDROID_MAIN/res/mipmap-anydpi"
 cp android-native/ic_launcher.xml "$ANDROID_MAIN/res/mipmap-anydpi/ic_launcher.xml"
@@ -83,8 +84,8 @@ python3 - "$GRADLE" <<'PY'
 import re,sys
 from pathlib import Path
 p=Path(sys.argv[1]); s=p.read_text()
-s,n=re.subn(r'(?m)(versionCode\s+)\d+',r'\g<1>160',s,count=1)
-s,m=re.subn(r'(?m)(versionName\s+)["\'][^"\']+["\']',r'\g<1>"1.6.0"',s,count=1)
+s,n=re.subn(r'(?m)(versionCode\s+)\d+',r'\g<1>161',s,count=1)
+s,m=re.subn(r'(?m)(versionName\s+)["\'][^"\']+["\']',r'\g<1>"1.6.1"',s,count=1)
 if n!=1 or m!=1: raise SystemExit('Could not set Android versionCode/versionName')
 p.write_text(s)
 PY
