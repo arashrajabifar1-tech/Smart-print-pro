@@ -1,0 +1,88 @@
+name: Build Smart Print Pro 2.4.0 from uploaded source archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smart-print-pro-v240-archive
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify and extract v2.4.0 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="SMART_PRINT_PRO_v2_4_0_FREE_BUILD.zip"
+          test -s "$ARCHIVE" || { echo "::error::Upload $ARCHIVE to the repository root first."; exit 1; }
+          mkdir -p /tmp/spp-v240
+          unzip -q "$ARCHIVE" -d /tmp/spp-v240
+          SRC="/tmp/spp-v240/SMART_PRINT_PRO_v2_4_0"
+          test -s "$SRC/android-app/app/build.gradle"
+          test -s "$SRC/android-app/app/src/main/AndroidManifest.xml"
+          test -s "$SRC/tests/run-smoke-tests.sh"
+          cp -a "$SRC/." "$GITHUB_WORKSPACE/"
+          test "$(grep -c "versionName '2.4.0'" android-app/app/build.gradle)" -eq 1
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Run project smoke tests
+        run: bash ./tests/run-smoke-tests.sh
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        working-directory: android-app
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Verify APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          test "$(stat -c%s "$APK")" -gt 100000
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" > /tmp/spp-badging.txt
+          grep -F "versionName='2.4.0'" /tmp/spp-badging.txt
+          grep -F "com.tizandish.smartprintpro" /tmp/spp-badging.txt
+          cp "$APK" "android-app/app/build/outputs/apk/debug/SMART-PRINT-PRO-v2.4.0-debug.apk"
+          sha256sum "$APK" | tee "android-app/app/build/outputs/apk/debug/SHA256SUMS.txt"
+
+      - name: Upload verified APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMART-PRINT-PRO-v2.4.0-debug-apk
+          path: |
+            android-app/app/build/outputs/apk/debug/app-debug.apk
+            android-app/app/build/outputs/apk/debug/SMART-PRINT-PRO-v2.4.0-debug.apk
+            android-app/app/build/outputs/apk/debug/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
