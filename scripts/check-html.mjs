@@ -6,6 +6,7 @@ const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(x=
 if(scripts.length<2) throw new Error('Expected inline bootstrap and application scripts');
 for(let i=0;i<scripts.length;i++) new vm.Script(scripts[i],{filename:'inline-'+(i+1)+'.js'});
 for(const id of ['view-home','view-studio','view-assistant','view-queue','view-printers','view-settings','fileInput','previewStage']) if(!html.includes('id="'+id+'"')) throw new Error('Missing required UI element: '+id);
+const compatBluetooth=fs.readFileSync(new URL('../www/printer-compat.js',import.meta.url),'utf8');
 const native=fs.readFileSync(new URL('../android-native/SPPNativeBridge.kt',import.meta.url),'utf8');
 const activity=fs.readFileSync(new URL('../android-native/MainActivity.kt',import.meta.url),'utf8');
 const nativePlugin=fs.readFileSync(new URL('../android-native/PrintBridgePlugin.kt',import.meta.url),'utf8');
@@ -23,4 +24,12 @@ if(!html.includes('<script src="./printer-compat.js"></script>')) throw new Erro
 if(!usbCompat.includes('0x04e8') || !usbCompat.includes('0x3268') || !usbCompat.includes("'samsung-spl2'")) throw new Error('Samsung ML-1610 SPL2 classification is missing');
 if(!html.includes("window.SPPPrinterCompat.classifyUsb(d)")) throw new Error('USB compatibility classification is not applied');
 if(!html.includes("d.compatibility!=='driver-required'")) throw new Error('Unsafe ESC/POS test is not disabled for driver-required USB printers');
+const thermal=fs.readFileSync(new URL('../www/thermal-raster.js',import.meta.url),'utf8');
+if(!html.includes('<script src="./thermal-raster.js"></script>')) throw new Error('YHK thermal raster module is not loaded');
+if(!thermal.includes('0x1d, 0x76, 0x30, 0x00') || !thermal.includes('SPPYhkRaster')) throw new Error('YHK raster encoding contract is missing');
+if(!html.includes("d.driverFamily==='yhk-spp-candidate'")) throw new Error('YHK SPP driver is not integrated');
+if(!html.includes('YHKDriver')) throw new Error('YHK SPP dispatch driver is missing');
+if(!html.includes('SPPYhkRaster.createTestPattern()')) throw new Error('YHK thermal test page is not wired');
+if(!html.includes('window.SPPPrinterCompat.classifyBluetooth({name})')) throw new Error('Bluetooth printer compatibility classification is not applied');
+
 console.log('HTML v1.6.2: inline JavaScript syntax, core UI, and Capacitor discovery contract checks passed.');
