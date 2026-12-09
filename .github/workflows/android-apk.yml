@@ -1,9 +1,13 @@
 name: Android debug APK
+run-name: SMART PRINT PRO v1.6.0 Android build
 on:
   workflow_dispatch:
   push:
     branches: [main, 'release/**']
     paths: ['www/**','android-native/**','scripts/**','assets/**','package.json','capacitor.config.json','.github/workflows/android-apk.yml']
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
