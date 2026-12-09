@@ -25,3 +25,18 @@ test('non-printer USB device is not presented as a printer', () => {
   const result = classifyUsb({ vendorId: 0x1234, productId: 0x5678, printerInterface: false });
   assert.equal(result.compatibility, 'not-a-confirmed-printer');
 });
+
+
+test('YHK Classic SPP names are identified as experimental candidates', () => {
+  for (const name of ['YHK-061F', 'YHK 061F', 'YHK-AB12']) {
+    const result = globalThis.SPPPrinterCompat.classifyBluetooth({ name });
+    assert.equal(result.driverFamily, 'yhk-spp-candidate');
+    assert.equal(result.compatibility, 'transport-candidate');
+  }
+});
+
+test('unrelated Bluetooth names are never auto-classified as YHK', () => {
+  const result = globalThis.SPPPrinterCompat.classifyBluetooth({ name: 'Thermal Printer 58mm' });
+  assert.equal(result.driverFamily, 'bluetooth-spp-unverified');
+  assert.equal(result.compatibility, 'transport-unverified');
+});
