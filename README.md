@@ -9,7 +9,7 @@
 - Build: GitHub Actions `assembleDebug`.
 - Checks: inline JavaScript syntax, UI landmarks, native bridge contract, Node tests, and Android Gradle build.
 
-## 1.6.2 candidate validation
+## Bluetooth SPP (new in 1.6.2 candidate)\n- Lists Android-paired Bluetooth Classic devices.\n- Adds a bounded (1 MiB) RFCOMM SPP transport for paired devices.\n- Adds an explicit ESC/POS test action in the device list; it is only for SPP-compatible ESC/POS printers. A successful transfer confirms bytes were sent, not that paper physically printed.\n- Bluetooth LE devices and vendor-specific Bluetooth profiles are not treated as generic printers.\n\n## 1.6.2 candidate validation
 - Aligns the Capacitor plugin method names with the web discovery adapter for USB, paired Bluetooth, and Android NSD IPP discovery.
 - USB/Bluetooth enumeration is discovery only; no generic USB or Bluetooth print transport is claimed.
 - The generic Android PrintManager fallback remains the supported path for system-compatible printers. Direct Samsung ML-1610 USB printing is not implemented in this candidate.
