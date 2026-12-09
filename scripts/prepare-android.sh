@@ -42,6 +42,9 @@ wanted=[
  ('android.permission.ACCESS_NETWORK_STATE',None),
  ('android.permission.CHANGE_WIFI_MULTICAST_STATE',None),
 ]
+feature='{http://schemas.android.com/apk/res/android}name'
+if not any(x.get(feature)=='android.hardware.usb.host' for x in root.findall('uses-feature')):
+ root.insert(0,ET.Element('uses-feature',{feature:'android.hardware.usb.host',a+'required':'false'}))
 existing={x.get(a+'name') for x in root.findall('uses-permission')}
 for name,max_sdk in wanted:
  if name not in existing:
@@ -77,15 +80,19 @@ cp android-native/ic_launcher_adaptive.xml "$RES/mipmap-anydpi-v26/ic_launcher_r
 rm -f "$RES/drawable-v24/ic_launcher_foreground.xml" "$RES/drawable-v24/\$ic_launcher_foreground__0.xml"
 find "$RES" -type f \( -name 'ic_launcher.png' -o -name 'ic_launcher_round.png' \) -delete
 
-# Pin the visible Android app version to v1.6.1.
+# Keep Android versionName/versionCode aligned with package.json.
 GRADLE="$ROOT/android/app/build.gradle"
 if [ -f "$GRADLE" ]; then
 python3 - "$GRADLE" <<'PY'
-import re,sys
+import json,re,sys
 from pathlib import Path
 p=Path(sys.argv[1]); s=p.read_text()
-s,n=re.subn(r'(?m)(versionCode\s+)\d+',r'\g<1>161',s,count=1)
-s,m=re.subn(r'(?m)(versionName\s+)["\'][^"\']+["\']',r'\g<1>"1.6.1"',s,count=1)
+meta=json.loads(Path('package.json').read_text())
+version=meta['version']; parts=version.split('.')
+if len(parts)!=3 or not all(x.isdigit() for x in parts): raise SystemExit('Expected semantic package version')
+code=int(parts[0])*10000+int(parts[1])*100+int(parts[2])
+s,n=re.subn(r'(?m)(versionCode\\s+)\\d+',lambda m:m.group(1)+str(code),s,count=1)
+s,m=re.subn(r'(?m)(versionName\\s+)["\\'][^"\\']+["\\']',lambda m:m.group(1)+'"'+version+'"',s,count=1)
 if n!=1 or m!=1: raise SystemExit('Could not set Android versionCode/versionName')
 p.write_text(s)
 PY
