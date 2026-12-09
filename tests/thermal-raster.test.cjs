@@ -17,10 +17,10 @@ test('YHK payload contains reset, start sequence, GS v 0 header and feed footer'
   assert.deepEqual([...out.slice(-4)], [10, 10, 10, 10]);
 });
 
-test('YHK raster uses inverted bits: white is set and black is clear', () => {
+test('YHK raster uses reference polarity: black is set and white is clear', () => {
   const src = image(8, 1, x => x < 4 ? [0, 0, 0] : [255, 255, 255]);
   const out = encodeImageData(src, { width: 8, rotate180: false, dither: false });
-  assert.equal(out[14], 0x0f);
+  assert.equal(out[14], 0xf0);
 });
 
 test('blank rows are cropped without dropping printed rows', () => {
