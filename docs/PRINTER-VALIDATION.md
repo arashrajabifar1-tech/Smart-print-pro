@@ -1,13 +1,21 @@
-# Printer validation — SMART PRINT PRO 1.6.3
+# Printer validation — SMART PRINT PRO 1.6.4
 
 This checklist distinguishes code/transport implementation from verified physical output. A successful Android build or a successful byte transfer is not proof that a printer produced a page.
 
 ## Automated checks
 
 - [x] JavaScript syntax, UI anchors, native bridge contracts, printer classification, and offline-cache checks run in `npm run check`.
-- [x] Unit tests cover photo-sheet pagination/order/PDF offsets, print-intelligence rules, thermal raster encoding, and conservative USB/Bluetooth compatibility classification.
+- [x] Unit tests cover photo-sheet pagination/order/PDF offsets, print-intelligence rules, thermal raster encoding, conservative USB/Bluetooth compatibility, and 11 capability-aware print-engine routing scenarios.
 - [x] CI builds the Android debug APK and verifies package ID, versionName/versionCode, and APK signing structure.
 - [ ] Automated checks do not replace device-level paper-output tests.
+
+## Capability-aware route engine
+
+- [x] Verify IPP is selected only for IPP/IPPS printers and supported direct MIME types.
+- [x] Verify stopped/non-accepting printers, rejected formats, and oversized jobs fall back without raw-protocol guessing.
+- [x] Verify the YHK path accepts only identified YHK SPP image jobs and respects its 20 MiB input ceiling.
+- [x] Verify custom brand/model drivers require an explicit `canHandle` or protocol/format contract.
+- [ ] Add model-specific drivers only after protocol documentation and physical device tests are available.
 
 ## Network IPP / IPPS
 
