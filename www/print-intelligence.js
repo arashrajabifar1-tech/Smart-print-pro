@@ -2,47 +2,47 @@
   'use strict';
   const DIGITS='۰۱۲۳۴۵۶۷۸۹';
   const RULES=[
-    ['paperSize','A4',/(?:\\ba4\\b|آ\\s*4|ای\\s*4|قطع\\s*آ4)/],
-    ['paperSize','A5',/(?:\\ba5\\b|آ\\s*5|ای\\s*5)/],
-    ['paperSize','Letter',/(?:\\bletter\\b|لتر)/],
-    ['paperSize','Legal',/(?:\\blegal\\b|لگال)/],
-    ['orientation','landscape',/(?:افقی|landscape|چشم\\s*انداز)/],
+    ['paperSize','A4',/(?:\ba4\b|آ\s*4|ای\s*4|قطع\s*آ4)/],
+    ['paperSize','A5',/(?:\ba5\b|آ\s*5|ای\s*5)/],
+    ['paperSize','Letter',/(?:\bletter\b|لتر)/],
+    ['paperSize','Legal',/(?:\blegal\b|لگال)/],
+    ['orientation','landscape',/(?:افقی|landscape|چشم\s*انداز)/],
     ['orientation','portrait',/(?:عمودی|portrait)/],
-    ['colorMode','bw',/(?:سیاه\\s*و\\s*سفید|سیاه\\s*سفید|تک\\s*رنگ|تک\\s*رنگ|monochrome|grayscale|black\\s*(?:and|&)\\s*white|\\bb\\s*\\/\\s*w\\b)/],
-    ['colorMode','color',/(?:رنگی|تمام\\s*رنگ|colour|color)/],
-    ['sides','duplex',/(?:دورو|دو\\s*طرفه|دو\\s*رو|duplex|double\\s*sided|two\\s*sided)/],
-    ['sides','simplex',/(?:یک\\s*رو|یک\\s*طرفه|simplex|single\\s*sided)/],
-    ['scaleMode','fit',/(?:متناسب\\s*با\\s*صفحه|جا\\s*بگیر|fit\\s*(?:to\\s*)?page)/],
-    ['scaleMode','actual',/(?:اندازه\\s*اصلی|اندازه\\s*واقعی|actual\\s*size)/],
-    ['scaleMode','shrink',/(?:کوچک\\s*سازی|کوچک\\s*کن|shrink)/],
-    ['marginSize','none',/(?:بدون\\s*حاشیه|بی\\s*حاشیه|borderless)/],
-    ['marginSize','narrow',/(?:حاشیه\\s*(?:کم|باریک|کوچک)|narrow\\s*margin)/],
-    ['marginSize','wide',/(?:حاشیه\\s*(?:زیاد|پهن|بزرگ)|wide\\s*margin)/],
-    ['marginSize','normal',/(?:حاشیه\\s*(?:استاندارد|معمولی|عادی)|normal\\s*margin)/],
-    ['quality','draft',/(?:پیش\\s*نویس|کیفیت\\s*پایین|تونر\\s*کمتر|جوهر\\s*کمتر|draft|eco\\s*mode)/],
-    ['quality','high',/(?:کیفیت\\s*(?:بالا|عالی)|عکس\\s*با\\s*کیفیت|high\\s*quality|photo\\s*quality)/],
-    ['quality','standard',/(?:کیفیت\\s*استاندارد|standard\\s*quality)/],
-    ['fitPersian',true,/(?:فارسی|متن\\s*فارسی|persian|arabic\\s*text)/],
-    ['removeBlank',true,/(?:حذف\\s*صفحه\\s*خالی|صفحه\\s*های\\s*خالی\\s*را\\s*حذف|remove\\s*blank)/]
+    ['colorMode','bw',/(?:سیاه\s*و\s*سفید|سیاه\s*سفید|تک\s*رنگ|تک\s*رنگ|monochrome|grayscale|black\s*(?:and|&)\s*white|\bb\s*\/\s*w\b)/],
+    ['colorMode','color',/(?:رنگی|تمام\s*رنگ|colour|color)/],
+    ['sides','duplex',/(?:دورو|دو\s*طرفه|دو\s*رو|duplex|double\s*sided|two\s*sided)/],
+    ['sides','simplex',/(?:یک\s*رو|یک\s*طرفه|simplex|single\s*sided)/],
+    ['scaleMode','fit',/(?:متناسب\s*با\s*صفحه|جا\s*بگیر|fit\s*(?:to\s*)?page)/],
+    ['scaleMode','actual',/(?:اندازه\s*اصلی|اندازه\s*واقعی|actual\s*size)/],
+    ['scaleMode','shrink',/(?:کوچک\s*سازی|کوچک\s*کن|shrink)/],
+    ['marginSize','none',/(?:بدون\s*حاشیه|بی\s*حاشیه|borderless)/],
+    ['marginSize','narrow',/(?:حاشیه\s*(?:کم|باریک|کوچک)|narrow\s*margin)/],
+    ['marginSize','wide',/(?:حاشیه\s*(?:زیاد|پهن|بزرگ)|wide\s*margin)/],
+    ['marginSize','normal',/(?:حاشیه\s*(?:استاندارد|معمولی|عادی)|normal\s*margin)/],
+    ['quality','draft',/(?:پیش\s*نویس|کیفیت\s*پایین|تونر\s*کمتر|جوهر\s*کمتر|draft|eco\s*mode)/],
+    ['quality','high',/(?:کیفیت\s*(?:بالا|عالی)|عکس\s*با\s*کیفیت|high\s*quality|photo\s*quality)/],
+    ['quality','standard',/(?:کیفیت\s*استاندارد|standard\s*quality)/],
+    ['fitPersian',true,/(?:فارسی|متن\s*فارسی|persian|arabic\s*text)/],
+    ['removeBlank',true,/(?:حذف\s*صفحه\s*خالی|صفحه\s*های\s*خالی\s*را\s*حذف|remove\s*blank)/]
   ];
   function normalize(value){
     return String(value==null?'':value).toLowerCase()
       .replace(/[۰-۹]/g,c=>String(DIGITS.indexOf(c)))
       .replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)))
       .replace(/ي/g,'ی').replace(/ك/g,'ک')
-      .replace(/[\\u064b-\\u065f\\u0640]/g,'')
-      .replace(/[\\u200c\\u200e\\u200f]/g,' ')
-      .replace(/[،؛]/g,' ').replace(/\\s+/g,' ').trim();
+      .replace(/[\u064b-\u065f\u0640]/g,'')
+      .replace(/[\u200c\u200e\u200f]/g,' ')
+      .replace(/[،؛]/g,' ').replace(/\s+/g,' ').trim();
   }
   function parseCopies(text){
     const t=normalize(text);
-    const patterns=[/(?:تعداد\\s*نسخه|نسخه|کپی|copies|copy)\\s*[:：]?\\s*(\\d{1,3})/,/(\\d{1,3})\\s*(?:نسخه|کپی|copies|copy)/];
+    const patterns=[/(?:تعداد\s*نسخه|نسخه|کپی|copies|copy)\s*[:：]?\s*(\d{1,3})/,/(\d{1,3})\s*(?:نسخه|کپی|copies|copy)/];
     for(const re of patterns){const m=t.match(re);if(m)return Math.max(1,Math.min(99,Number(m[1])))}
     return null;
   }
   function pageRange(text){
     const t=normalize(text);
-    const m=t.match(/(?:صفحه(?:ها|ات)?|صفحات|pages?)\\s*[:：]?\\s*(\\d{1,4})\\s*(?:تا|ال[یي]|-|to)\\s*(\\d{1,4})/);
+    const m=t.match(/(?:صفحه(?:ها|ات)?|صفحات|pages?)\s*[:：]?\s*(\d{1,4})\s*(?:تا|ال[یي]|-|to)\s*(\d{1,4})/);
     if(!m)return null;
     const a=Number(m[1]),b=Number(m[2]);
     if(a<1||b<a||b>9999)return null;
@@ -54,11 +54,11 @@
       if(re.test(t)&&!(key in patch)){patch[key]=value;matched.push(key);}
     }
     const copies=parseCopies(t);if(copies!==null){patch.copies=String(copies);matched.push('copies')}
-    const nup=t.match(/(?:هر\\s*برگ|در\\s*یک\\s*برگ|pages?\\s*per\\s*sheet|n\\s*[- ]?up)\\s*[:：]?\\s*([124])/);
-    const nup2=t.match(/([124])\\s*(?:صفحه)\\s*(?:در|تو)\\s*(?:هر\\s*)?برگ/);
+    const nup=t.match(/(?:هر\s*برگ|در\s*یک\s*برگ|pages?\s*per\s*sheet|n\s*[- ]?up)\s*[:：]?\s*([124])/);
+    const nup2=t.match(/([124])\s*(?:صفحه)\s*(?:در|تو)\s*(?:هر\s*)?برگ/);
     const nupValue=nup?nup[1]:nup2?nup2[1]:null;
     if(nupValue){patch.pagesPerSheet=nupValue;matched.push('pagesPerSheet');reasons.push('چیدمان چندصفحه‌ای فقط برای محتوای متنی/قالب‌های پشتیبانی‌شده اعمال می‌شود؛ صفحه‌بندی PDF ممکن است به برنامهٔ نمایش‌دهنده وابسته باشد.')}
-    if(/صرفه\\s*جویی|کمترین\\s*کاغذ|کاغذ\\s*کمتر|eco|save\\s*paper/.test(t)){
+    if(/صرفه\s*جویی|کمترین\s*کاغذ|کاغذ\s*کمتر|eco|save\s*paper/.test(t)){
       if(!('sides'in patch)){patch.sides='duplex';matched.push('sides')}
       if(!('quality'in patch)){patch.quality='draft';matched.push('quality')}
       reasons.push('برای کاهش مصرف کاغذ، چاپ دورو پیشنهاد شد؛ فقط در صورت پشتیبانی چاپگر انجام می‌شود.');
@@ -66,10 +66,10 @@
     if(/عکس|تصویر|photo|photograph/.test(t)&&!('quality'in patch)){
       patch.quality='high';matched.push('quality');reasons.push('برای حفظ جزئیات تصویر، کیفیت بالاتر پیشنهاد شد.');
     }
-    if(/فقط\\s*صفحات?\\s*فرد|صفحات?\\s*فرد|odd\\s*pages/.test(t))warnings.push('انتخاب صفحات فرد در این نسخه هنوز به‌صورت خودکار به درایور ارسال نمی‌شود.');
-    if(/فقط\\s*صفحات?\\s*زوج|صفحات?\\s*زوج|even\\s*pages/.test(t))warnings.push('انتخاب صفحات زوج در این نسخه هنوز به‌صورت خودکار به درایور ارسال نمی‌شود.');
+    if(/فقط\s*صفحات?\s*فرد|صفحات?\s*فرد|odd\s*pages/.test(t))warnings.push('انتخاب صفحات فرد در این نسخه هنوز به‌صورت خودکار به درایور ارسال نمی‌شود.');
+    if(/فقط\s*صفحات?\s*زوج|صفحات?\s*زوج|even\s*pages/.test(t))warnings.push('انتخاب صفحات زوج در این نسخه هنوز به‌صورت خودکار به درایور ارسال نمی‌شود.');
     if(/جزوه|booklet/.test(t))warnings.push('چاپ جزوهٔ واقعی نیازمند مرتب‌سازی و پشت‌وروکردن صفحات در موتور چاپ است؛ فقط تنظیمات پایه پیشنهاد شد.');
-    if(/بدون\\s*حاشیه|borderless/.test(t))warnings.push('چاپ بدون حاشیه فقط زمانی انجام می‌شود که خود چاپگر و اندازهٔ کاغذ آن را پشتیبانی کنند.');
+    if(/بدون\s*حاشیه|borderless/.test(t))warnings.push('چاپ بدون حاشیه فقط زمانی انجام می‌شود که خود چاپگر و اندازهٔ کاغذ آن را پشتیبانی کنند.');
     const range=pageRange(t);if(range)warnings.push('محدودهٔ صفحات '+range.from+' تا '+range.to+' تشخیص داده شد؛ انتخاب خودکار این بازه هنوز در درایور فعال نیست.');
     const merged={...base,...patch};
     const ctx=context||{},file=ctx.file||null,printer=ctx.printer||null;
