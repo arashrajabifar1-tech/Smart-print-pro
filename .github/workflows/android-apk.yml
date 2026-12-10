@@ -29,10 +29,10 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const {version} = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-          const match = String(version).match(/^(\\d+)\\.(\\d+)\\.(\\d+)$/);
+          const match = String(version).match(/^(\d+)\.(\d+)\.(\d+)$/);
           if (!match) throw new Error('package.json must contain a stable semantic version');
           const code = Number(match[1]) * 100 + Number(match[2]) * 10 + Number(match[3]);
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'version=' + version + '\\nversion_code=' + code + '\\n');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'version=' + version + '\nversion_code=' + code + '\n');
           console.log('Building SMART PRINT PRO ' + version + ' (Android versionCode ' + code + ')');
           NODE
       - uses: android-actions/setup-android@v4
