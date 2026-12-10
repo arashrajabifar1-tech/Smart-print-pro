@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'release/**', 'upgrade/**']
-    paths: ['www/**','android-native/**','scripts/**','assets/**','package.json','capacitor.config.json','.github/workflows/android-apk.yml']
+    paths: ['www/**','android-native/**','scripts/**','tests/**','assets/**','package.json','capacitor.config.json','.github/workflows/android-apk.yml']
 concurrency:
   group: android-apk-${{ github.ref }}
   cancel-in-progress: true
