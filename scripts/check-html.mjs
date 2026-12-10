@@ -34,5 +34,12 @@ if(!html.includes('SPPYhkRaster.createTestPattern()')) throw new Error('YHK ther
 if(!html.includes("d.protocol==='bluetooth'&&d.address&&d.source==='android-bonded'&&d.driverFamily==='yhk-spp-candidate'")) throw new Error('Raw Bluetooth test is not restricted to verified YHK candidates');
 if(!html.includes('چاپگر حرارتی YHK انتخاب شده')) throw new Error('YHK printer connection status is mislabeled');
 if(!html.includes('window.SPPPrinterCompat.classifyBluetooth({name})')) throw new Error('Bluetooth printer compatibility classification is not applied');
+const intelligence=fs.readFileSync(new URL('../www/print-intelligence.js',import.meta.url),'utf8');
+if(!html.includes('<script src="./print-intelligence.js"></script>')) throw new Error('Local print intelligence engine is not loaded');
+if(!html.includes('SPPPrintIntelligence.analyzeRequest(prompt,base,context)')) throw new Error('AI assistant is not wired to the intelligence engine');
+if(!html.includes('ai-score') || !html.includes('ai-insight warning')) throw new Error('AI preflight visual report is missing');
+if(!html.includes('بانک شناسایی و سازگاری')) throw new Error('Printer identification bank UI is missing');
+if(!intelligence.includes('printerAdvice') || !intelligence.includes('confidence')) throw new Error('Printer-aware preflight analysis is incomplete');
+
 
 console.log('HTML v1.6.2: inline JavaScript syntax, core UI, and Capacitor discovery contract checks passed.');
