@@ -276,7 +276,9 @@ h1[tabindex="-1"]:focus{outline:none}
 <script>
 'use strict';
 (function(){
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const $=(s,r=document)=>r.querySelector(s), $=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const APP_VERSION=document.querySelector('meta[name="app-version"]')?.content;
+if(!APP_VERSION)throw new Error('Missing canonical app version metadata');
 const IMG=['png','jpg','jpeg','webp','gif','bmp','svg'],TXT=['txt','md','csv','json','log','html','htm'];
 const DEF={paperSize:'A4',orientation:'portrait',colorMode:'color',sides:'simplex',scaleMode:'fit',marginSize:'normal',copies:'1',pagesPerSheet:'1',quality:'standard',removeBlank:true,fitPersian:true};
 const SKEYS=['paperSize','orientation','colorMode','sides','scaleMode','marginSize','copies','pagesPerSheet','quality'];
@@ -567,14 +569,14 @@ function addSelectedToQueue(){addToQueue(state.selectedId)}
 function clearAll(){state.files.forEach(revoke);state.files=[];state.queue=[];state.selectedId=null;renderAll();closeModal();toast('فهرست فایل‌های این نشست پاک شد.')}
 function applyTemplate(type){if(type==='office'){setSetting('paperSize','A4');setSetting('orientation','portrait');setSetting('marginSize','normal');setSetting('pagesPerSheet','1');setSetting('quality','standard')}else if(type==='eco'||type==='booklet'){setSetting('paperSize','A4');setSetting('sides','duplex');setSetting('pagesPerSheet',type==='eco'?'2':'2');setSetting('quality','draft')}else if(type==='image'){setSetting('marginSize','narrow');setSetting('scaleMode','fit');setSetting('pagesPerSheet','1')}else if(type==='invoice'){setSetting('paperSize','A4');setSetting('orientation','portrait');setSetting('marginSize','narrow');setSetting('pagesPerSheet','1');setSetting('fitPersian',true);$('#fitPersian').checked=true}currentSettings();persist();go('studio');toast('قالب پیشنهادی اعمال شد؛ قبل از چاپ مرورش کن.')}
 function readPrefs(){try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}}
-function persist(){if(!$('#rememberSettings').checked){try{localStorage.removeItem(PK)}catch(e){}return true}try{localStorage.setItem(PK,JSON.stringify({v:'1.6.0',settings:currentSettings(),appTheme:$('#appTheme').value,defaultPaper:$('#defaultPaper').value,confirmPrint:$('#confirmPrint').checked,rememberSettings:true}));return true}catch(e){return false}}
+function persist(){if(!$('#rememberSettings').checked){try{localStorage.removeItem(PK)}catch(e){}return true}try{localStorage.setItem(PK,JSON.stringify({v:APP_VERSION,settings:currentSettings(),appTheme:$('#appTheme').value,defaultPaper:$('#defaultPaper').value,confirmPrint:$('#confirmPrint').checked,rememberSettings:true}));return true}catch(e){return false}}
 function savePrefs(){const r=$('#rememberSettings').checked,ok=persist();if(!r)toast('ذخیره‌سازی غیرفعال است؛ داده‌های ذخیره‌شده پاک شد.');else if(ok)toast('ترجیحات روی همین دستگاه ذخیره شد.');else toast('مرورگر اجازهٔ ذخیره‌سازی نداد.','error')}
 function resetPrefs(){Object.entries(DEF).forEach(([k,v])=>setSetting(k,v));setVal($('#appTheme'),'dark');setVal($('#defaultPaper'),'A4');$('#confirmPrint').checked=true;$('#rememberSettings').checked=true;try{localStorage.removeItem(PK)}catch(e){}currentSettings();applyTheme('dark');renderPreview();toast('تنظیمات به پیش‌فرض بازگشت.')}
 function loadPrefs(){const p=readPrefs();if(p){Object.entries(p.settings||{}).forEach(([k,v])=>{if(k!=='paperSize'&&SKEYS.concat(['removeBlank','fitPersian']).includes(k))setSetting(k,v)});setVal($('#appTheme'),p.appTheme);setVal($('#defaultPaper'),p.defaultPaper);$('#confirmPrint').checked=p.confirmPrint!==false;$('#rememberSettings').checked=p.rememberSettings!==false}setSetting('paperSize',$('#defaultPaper').value);currentSettings();applyTheme($('#appTheme').value)}
 const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 function applyTheme(pref){const t=pref==='system'?(mq&&mq.matches?'dark':'light'):(pref==='light'?'light':'dark');const r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;$('#metaTheme').content=t==='dark'?'#0b1220':'#eef3f9';$('#metaScheme').content=t}
 if(mq){const f=()=>{if($('#appTheme').value==='system')applyTheme('system')};if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)}
-function exportPrefs(){const blob=new Blob([JSON.stringify({app:'SMART PRINT PRO',version:'1.6.0',settings:currentSettings(),appTheme:$('#appTheme').value,defaultPaper:$('#defaultPaper').value,confirmPrint:$('#confirmPrint').checked},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smart-print-pro-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل تنظیمات ساخته شد.')}
+function exportPrefs(){const blob=new Blob([JSON.stringify({app:'SMART PRINT PRO',version:APP_VERSION,settings:currentSettings(),appTheme:$('#appTheme').value,defaultPaper:$('#defaultPaper').value,confirmPrint:$('#confirmPrint').checked},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smart-print-pro-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('فایل تنظیمات ساخته شد.')}
 
 
 
