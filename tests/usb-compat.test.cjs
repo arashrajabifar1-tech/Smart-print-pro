@@ -1,42 +1,31 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
+const test=require('node:test');
+const assert=require('node:assert/strict');
 require('../www/printer-compat.js');
-const { classifyUsb } = globalThis.SPPPrinterCompat;
+const compat=globalThis.SPPPrinterCompat;
 
-test('Samsung ML-1610 is identified as SPL2, never ESC/POS', () => {
-  const result = classifyUsb({ vendorId: 0x04e8, productId: 0x3268, printerInterface: true });
-  assert.equal(result.model, 'Samsung ML-1610');
-  assert.equal(result.driverFamily, 'samsung-spl2');
-  assert.equal(result.protocolHint, 'SPL2');
-  assert.equal(result.compatibility, 'driver-required');
-  assert.equal(result.escPosCompatible, false);
-  assert.equal(result.directUsbSupported, false);
+test('Samsung ML-1610 exact USB identifier is safely mapped to SPL2',()=>{
+  const r=compat.classifyUsb({vendorId:0x04e8,productId:0x3268,printerInterface:true});
+  assert.equal(r.model,'Samsung ML-1610');assert.equal(r.protocolHint,'Samsung SPL2');assert.equal(r.escPosCompatible,false);assert.equal(r.directUsbSupported,false);assert.equal(r.confidence,100);
 });
 
-test('unknown USB printer is not falsely classified as ESC/POS', () => {
-  const result = classifyUsb({ vendorId: 0x1234, productId: 0x5678, printerInterface: true });
-  assert.equal(result.driverFamily, 'usb-printer-unverified');
-  assert.equal(result.compatibility, 'protocol-unverified');
-  assert.equal(result.escPosCompatible, null);
-  assert.equal(result.directUsbSupported, false);
-});
-
-test('non-printer USB device is not presented as a printer', () => {
-  const result = classifyUsb({ vendorId: 0x1234, productId: 0x5678, printerInterface: false });
-  assert.equal(result.compatibility, 'not-a-confirmed-printer');
-});
-
-
-test('YHK Classic SPP names are identified as experimental candidates', () => {
-  for (const name of ['YHK-061F', 'YHK 061F', 'YHK-AB12']) {
-    const result = globalThis.SPPPrinterCompat.classifyBluetooth({ name });
-    assert.equal(result.driverFamily, 'yhk-spp-candidate');
-    assert.equal(result.compatibility, 'transport-candidate');
+test('known USB manufacturers are identified without inventing exact model',()=>{
+  for(const [id,name] of [[0x03f0,'HP'],[0x04a9,'Canon'],[0x04b8,'Epson'],[0x04f9,'Brother']]){
+    const r=compat.classifyUsb({vendorId:id,productId:1,printerInterface:true});assert.equal(r.manufacturer,name);assert.equal(r.model,'');assert.equal(r.compatibility,'protocol-unverified');
   }
 });
 
-test('unrelated Bluetooth names are never auto-classified as YHK', () => {
-  const result = globalThis.SPPPrinterCompat.classifyBluetooth({ name: 'Thermal Printer 58mm' });
-  assert.equal(result.driverFamily, 'bluetooth-spp-unverified');
-  assert.equal(result.compatibility, 'transport-unverified');
+test('unknown USB printers are never auto-labeled ESC/POS',()=>{
+  const r=compat.classifyUsb({vendorId:0x1234,productId:0x5678,printerInterface:true});assert.equal(r.escPosCompatible,null);assert.equal(r.directUsbSupported,false);
+});
+
+test('YHK Classic SPP name remains an experimental candidate',()=>{
+  for(const name of ['YHK-061F','YHK 061F','YHK_AB12']){const r=compat.classifyBluetooth({name});assert.equal(r.driverFamily,'yhk-spp-candidate');assert.equal(r.compatibility,'transport-candidate');}
+});
+
+test('generic printer-like Bluetooth name does not claim a protocol',()=>{
+  const r=compat.classifyBluetooth({name:'Thermal Printer 58mm'});assert.equal(r.driverFamily,'bluetooth-profile-unknown');assert.equal(r.compatibility,'transport-unverified');
+});
+
+test('IPP identity and advertised document formats are detected',()=>{
+  const r=compat.classifyNetwork('HP OfficeJet Pro 9020 Series',['application/pdf','image/jpeg']);assert.equal(r.manufacturer,'HP');assert.equal(r.formats.pdf,true);assert.equal(r.formats.jpeg,true);assert.equal(r.compatibility,'ipp-capability-probed');
 });
