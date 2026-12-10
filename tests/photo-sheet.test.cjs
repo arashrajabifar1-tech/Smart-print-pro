@@ -31,31 +31,34 @@ test('image input caps protect mobile memory and reject invalid items',()=>{
   assert.throws(()=>photo.paginate({},4),/array/);
 });
 
-test('PDF builder creates a valid one-page PDF with an embedded JPEG stream',()=>{
+test('PDF builder creates a one-page PDF with an embedded JPEG stream',()=>{
   const pdf=photo.buildPdfFromJpegs([{jpegBytes:fakeJpeg(7),width:1200,height:1600}],{pageWidthPt:595.28,pageHeightPt:841.89});
   const source=text(pdf);
   assert.ok(source.startsWith('%PDF-1.4'));
-  assert.match(source,/\\/Count 1/);
-  assert.match(source,/\\/Subtype \\/Image/);
-  assert.match(source,/\\/Filter \\/DCTDecode/);
-  assert.match(source,/\\/MediaBox \\[0 0 595\\.28 841\\.89\\]/);
+  assert.ok(source.includes('/Count 1'));
+  assert.ok(source.includes('/Subtype /Image'));
+  assert.ok(source.includes('/Filter /DCTDecode'));
+  assert.ok(source.includes('/MediaBox [0 0 595.28 841.89]'));
   assert.ok(source.endsWith('%%EOF'));
 });
 
-test('PDF builder preserves all pages and builds valid cross-reference offsets',()=>{
+test('PDF builder preserves all pages and builds byte-accurate cross-reference offsets',()=>{
   const pdf=photo.buildPdfFromJpegs([
     {jpegBytes:fakeJpeg(1),width:600,height:800},
     {jpegBytes:fakeJpeg(2),width:600,height:800},
     {jpegBytes:fakeJpeg(3),width:600,height:800}
   ],{pageWidthPt:612,pageHeightPt:792});
   const source=text(pdf);
-  assert.match(source,/\\/Count 3/);
-  assert.equal((source.match(/\\/Type \\/Page\\b/g)||[]).length,3);
-  const start=Number(source.match(/startxref\\n(\\d+)\\n%%EOF/)[1]);
-  assert.equal(source.slice(start,start+5),'xref\n0 ');
+  assert.ok(source.includes('/Count 3'));
+  assert.equal(source.split('/Type /Page ').length-1,3);
+  const marker='startxref\n';
+  const markerAt=source.lastIndexOf(marker);
+  assert.ok(markerAt>=0);
+  const start=Number(source.slice(markerAt+marker.length).split('\n')[0]);
+  assert.equal(source.slice(start,start+7),'xref\n0 1');
   const rows=source.slice(start).split('\n');
   for(let id=1;id<=11;id++){
-    const entry=rows[3+id-1];
+    const entry=rows[2+id];
     const offset=Number(entry.slice(0,10));
     assert.ok(source.slice(offset).startsWith(id+' 0 obj'));
   }
