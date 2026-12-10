@@ -1,5 +1,5 @@
 name: Android APK
-run-name: SMART PRINT PRO v1.6.3 Android build
+run-name: SMART PRINT PRO v1.6.4 Android build
 on:
   workflow_dispatch:
   push:
@@ -40,33 +40,33 @@ jobs:
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           test -s "$APK"
           "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
-          "$TOOLS/aapt" dump badging "$APK" | grep -F "package: name='ir.smartprintpro.app' versionCode='163' versionName='1.6.3'"
+          "$TOOLS/aapt" dump badging "$APK" | grep -F "package: name='ir.smartprintpro.app' versionCode='164' versionName='1.6.4'"
       - name: Name APK and generate checksum
         run: |
           set -euo pipefail
-          cp android/app/build/outputs/apk/debug/app-debug.apk SMART-PRINT-PRO-v1.6.3.apk
-          sha256sum SMART-PRINT-PRO-v1.6.3.apk > SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt
+          cp android/app/build/outputs/apk/debug/app-debug.apk SMART-PRINT-PRO-v1.6.4.apk
+          sha256sum SMART-PRINT-PRO-v1.6.4.apk > SMART-PRINT-PRO-v1.6.4-SHA256SUMS.txt
       - name: Upload temporary Actions artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SMART-PRINT-PRO-v1.6.3-installable
+          name: SMART-PRINT-PRO-v1.6.4-installable
           path: |
-            SMART-PRINT-PRO-v1.6.3.apk
-            SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt
+            SMART-PRINT-PRO-v1.6.4.apk
+            SMART-PRINT-PRO-v1.6.4-SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
       - name: Publish GitHub pre-release
-        if: github.ref == 'refs/heads/release/smart-print-pro-v1.6.3'
+        if: github.ref == 'refs/heads/release/smart-print-pro-v1.6.4'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.3
-          name: SMART PRINT PRO v1.6.3
+          tag_name: v1.6.4
+          name: SMART PRINT PRO v1.6.4
           target_commitish: ${{ github.sha }}
           draft: false
           prerelease: true
           generate_release_notes: false
           body: |
-            ## SMART PRINT PRO v1.6.3 — Android pre-release
+            ## SMART PRINT PRO v1.6.4 — Android pre-release
 
             **Status:** Public pre-release for testing. This is not the final stable release.
 
@@ -76,6 +76,8 @@ jobs:
             - Android USB Host discovery, permission flow, and bounded USB bulk-OUT transport for protocol-compatible devices (not a universal printer driver).
             - Experimental Bluetooth Classic SPP thermal-image path for selected YHK-style devices.
             - Offline Persian/English print-instruction analysis and printer preflight warnings.
+            - Capability-aware print routing engine: validates protocol, accepted document MIME type, printer readiness, and route-specific payload limits before selecting IPP, the experimental YHK path, or OS printing.
+            - Extensible driver contract so future brand/model-specific drivers can declare exact compatibility rather than relying on guessed protocols.
             - Original green printer launcher artwork preserved.
 
             ### Automated validation
@@ -90,5 +92,5 @@ jobs:
             Install on a clean test device where possible. Do not uninstall an existing installation until signing compatibility or a deliberate migration path has been verified.
           overwrite_files: true
           files: |
-            SMART-PRINT-PRO-v1.6.3.apk
-            SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt
+            SMART-PRINT-PRO-v1.6.4.apk
+            SMART-PRINT-PRO-v1.6.4-SHA256SUMS.txt
