@@ -64,3 +64,12 @@ cd android && ./gradlew assembleDebug
 - IPP responses contribute model identity and actual advertised formats/capabilities. Bluetooth device names are treated as candidates only; no protocol is inferred from a generic name.
 - The current assistant is an offline rules engine, not a generative LLM. It does not upload document contents or claim semantic PDF understanding. A true generative AI provider requires a secure server-side integration and a user-configured provider key.
 - Added unit tests for localized command parsing, printer capability warnings, device identity, and conservative protocol classification.
+
+
+## Advanced local preflight and paper-use advisor
+- Detects contradictory instructions (for example, color and monochrome or simplex and duplex) and surfaces a warning instead of silently presenting the result as unambiguous.
+- Offers action-oriented recommendations based on the selected file and reported printer capabilities.
+- Estimates PDF page count only when plain /Type /Page markers can be read from the file. This is a heuristic; compressed object streams and unusual PDFs can produce no estimate or an incomplete estimate.
+- Compares simplex paper use with configured duplex use. Savings are labelled confirmed only when the selected IPP printer explicitly reports automatic duplex capability; no savings claim is made for unknown USB/Bluetooth or system-print paths.
+- The AI label refers to an offline deterministic rules engine, not a trained generative model. Document contents remain on-device in this path.
+- The polish.css stylesheet adds a small responsive finishing layer for the app and recommendation panels and is included in the PWA offline cache.
