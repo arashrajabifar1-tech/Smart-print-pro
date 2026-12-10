@@ -1,11 +1,11 @@
-# نصب و دریافت SMART PRINT PRO 1.6.3
+# نصب و دریافت SMART PRINT PRO 1.6.4
 
 ## دانلود
 
-1. صفحهٔ [انتشار v1.6.3 در GitHub](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.6.3) را باز کن.
-2. در بخش Assets فایل `SMART-PRINT-PRO-v1.6.3.apk` را انتخاب کن.
+1. صفحهٔ [انتشار v1.6.4 در GitHub](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.6.4) را باز کن.
+2. در بخش Assets فایل `SMART-PRINT-PRO-v1.6.4.apk` را انتخاب کن.
 3. فایل را در Android باز کن و مراحل نصب را انجام بده.
-4. فایل `SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt` برای کنترل یکپارچگی دانلود در دسترس است.
+4. فایل `SMART-PRINT-PRO-v1.6.4-SHA256SUMS.txt` برای کنترل یکپارچگی دانلود در دسترس است.
 
 ## نصب آزمایشی در کنار نسخهٔ قبلی
 
@@ -17,6 +17,10 @@
 - برای نصب به‌روزرسانی روی همان برنامه، باید کلید امضای اصلی بازیابی و در CI استفاده شود، سپس fingerprint دو APK با هم تطبیق داده شود.
 - اگر کلید قبلی در دسترس نباشد، مهاجرت نیازمند پشتیبان‌گیری و تصمیم جداگانه است.
 
+## موتور چاپ در نسخهٔ ۱.۶.۴
+
+موتور مسیریابی مستقل، سازگاری قالب، وضعیت IPP و محدودیت حجم را پیش از ارسال ارزیابی می‌کند. اگر مسیر مستقیم برای مدل انتخابی معتبر نباشد، برنامه به چاپ سیستم‌عامل برمی‌گردد. این نسخه پشتیبانی همهٔ مدل‌ها را تضمین نمی‌کند؛ درایورهای اختصاصی باید جداگانه اضافه و روی سخت‌افزار واقعی آزموده شوند.
+
 ## پس از نصب
 
 - برای چاپ مستقیم، چاپگر باید IPP/IPPS را پشتیبانی کند و روی همان شبکهٔ محلی گوشی باشد.
@@ -26,6 +30,6 @@
 
 ## کنترل فایل و گزارش ساخت
 
-- [GitHub Release v1.6.3](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.6.3)
+- [GitHub Release v1.6.4](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.6.4)
 - [GitHub Actions](https://github.com/arashrajabifar1-tech/Smart-print-pro/actions)
 - [Printer validation checklist](PRINTER-VALIDATION.md)
