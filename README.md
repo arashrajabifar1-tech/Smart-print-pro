@@ -1,12 +1,12 @@
-# SMART PRINT PRO 1.6.3
+# SMART PRINT PRO 1.6.4
 
 **وضعیت:** پیش‌انتشار عمومی برای آزمایش (GitHub Pre-release)، نه نسخهٔ پایدار نهایی.
 
 
 ## دانلود مستقیم اندروید
 
-- **[دانلود مستقیم فایل APK نسخهٔ 1.6.3](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/download/v1.6.3/SMART-PRINT-PRO-v1.6.3.apk)**
-- [صفحهٔ انتشار و فایل‌های همراه](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.6.3)
+- **[دانلود مستقیم فایل APK نسخهٔ 1.6.4](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/download/v1.6.4/SMART-PRINT-PRO-v1.6.4.apk)**
+- [صفحهٔ انتشار و فایل‌های همراه](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.6.4)
 - [گزارش ساخت و آزمون GitHub Actions](https://github.com/arashrajabifar1-tech/Smart-print-pro/actions)
 
 فایل APK در Release قرار می‌گیرد تا دانلود آن به Artifact موقت Actions وابسته نباشد. Artifactهای Actions موقت‌اند؛ فایل ضمیمه‌شده به Release تا زمان حذف خود Release باقی می‌ماند.
@@ -15,15 +15,15 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | 1.6.3 |
-| Android versionCode | 163 |
+| نسخه | 1.6.4 |
+| Android versionCode | 164 |
 | Application ID | `ir.smartprintpro.app` |
 | چارچوب | Capacitor 9.1 |
 | خروجی | Android APK |
 | امضا | Debug signing (آزمایشی) |
 | آیکن | تصویر سبز پرینتر حفظ شده است |
 
-## قابلیت‌های نسخهٔ 1.6.3
+## قابلیت‌های نسخهٔ 1.6.4
 
 ### چاپ مستقیم شبکه‌ای IPP / IPPS
 - کشف سرویس‌های چاپ شبکه از طریق Android NSD، از جمله `_ipp._tcp` و `_ipps._tcp`.
@@ -37,6 +37,14 @@
 - ساخت PDF چندصفحه‌ای به‌صورت محلی؛ تصاویر اضافی به صفحات بعد منتقل می‌شوند و حذف نمی‌شوند.
 - رعایت اندازهٔ کاغذ، جهت، حاشیه، حالت رنگ و کیفیت انتخاب‌شده.
 - سقف‌های محافظتی: حداکثر ۳۶ تصویر، ۶۰ MiB مجموع ورودی، ۲۰ MiB برای هر تصویر، ۵۰ مگاپیکسل برای ابعاد هر تصویر و ۳۰ MiB برای PDF خروجی.
+
+### موتور مستقل و هوشمند مسیریابی چاپ
+- ماژول مستقل `www/print-engine.js` رابط کاربری را از تصمیم‌گیری چاپ جدا می‌کند.
+- پیش از ارسال، نوع فایل، MIME، سقف حجم، پروتکل دستگاه، وضعیت پذیرش کار و قالب‌های اعلام‌شدهٔ IPP بررسی می‌شود.
+- اولویت مسیرها: IPP سازگار، درایور اختصاصیِ دارای قرارداد سازگاری، مسیر بومیِ در دسترس و سپس چاپ سیستم‌عامل.
+- YHK فقط برای تصویر و دستگاه Bluetooth Classic SPP شناسایی‌شده به‌عنوان نامزد فعال می‌شود؛ USB و Bluetooth ناشناخته به‌صورت حدسی با ESC/POS ارسال نمی‌شوند.
+- درایور جدید می‌تواند با `canHandle` یا اعلام صریح `protocols/formats` ثبت شود؛ بدون این قرارداد، موتور آن را اجرا نمی‌کند.
+- ۱۱ آزمون تازه، انتخاب مسیر، قالب نامعتبر، چاپگر متوقف، سقف حجم، fallback و افزودن درایور سفارشی را بررسی می‌کند.
 
 ### اتصال USB
 - فهرست‌کردن دستگاه‌های USB، بررسی USB Host و درخواست مجوز اندروید.
@@ -64,7 +72,7 @@
 3. آماده‌سازی پروژهٔ اندروید و همگام‌سازی Capacitor.
 4. ساخت APK با Gradle `assembleDebug`.
 5. بررسی شناسهٔ بسته، versionName، versionCode و امضای APK.
-6. بارگذاری Artifact و انتشار همان APK در Release نسخهٔ پیش‌انتشار 1.6.3.
+6. بارگذاری Artifact و انتشار همان APK در Release نسخهٔ پیش‌انتشار 1.6.4.
 
 نتیجهٔ معتبر هر اجرا را در [GitHub Actions](https://github.com/arashrajabifar1-tech/Smart-print-pro/actions) ببین. موفقیت CI یعنی کد و بسته‌سازی از آزمون‌های خودکار عبور کرده‌اند؛ جای آزمایش واقعی روی چاپگر را نمی‌گیرد.
 
@@ -79,7 +87,7 @@
 
 ## وضعیت پشتیبانی چاپگرها
 
-| دستگاه / مسیر | وضعیت در 1.6.3 |
+| دستگاه / مسیر | وضعیت در 1.6.4 |
 |---|---|
 | چاپگر شبکه‌ای IPP/IPPS | مسیر مستقیم پیاده‌سازی شده؛ نیازمند آزمون با مدل واقعی |
 | چاپگر USB با زبان سازگار با دادهٔ خام/ESC-POS | مسیر bulk-OUT محدود؛ سازگاری باید برای مدل دقیق بررسی شود |
@@ -92,7 +100,7 @@
 
 ## توسعه
 
-- شاخهٔ توسعه: [`upgrade/smart-print-pro-1.6.3`](https://github.com/arashrajabifar1-tech/Smart-print-pro/tree/upgrade/smart-print-pro-1.6.3)
+- شاخهٔ توسعه: [`upgrade/smart-print-pro-1.6.4`](https://github.com/arashrajabifar1-tech/Smart-print-pro/tree/upgrade/smart-print-pro-1.6.4)
 - درخواست تغییرات: [PR #3](https://github.com/arashrajabifar1-tech/Smart-print-pro/pull/3)
 - نسخهٔ پایدار تاریخی 1.6.1 حفظ شده است؛ این پیش‌انتشار آن را حذف یا بازنویسی نمی‌کند.
 
@@ -106,4 +114,4 @@ bash scripts/prepare-android.sh
 cd android && ./gradlew --no-daemon assembleDebug
 ```
 
-**اصل انتشار:** تا زمان تأیید امضای پایدار و آزمون واقعی دستگاه‌ها، 1.6.3 با برچسب Pre-release باقی می‌ماند و نباید به‌عنوان نسخهٔ پایدار یا سازگار با نصب قبلی معرفی شود.
+**اصل انتشار:** تا زمان تأیید امضای پایدار و آزمون واقعی دستگاه‌ها، 1.6.4 با برچسب Pre-release باقی می‌ماند و نباید به‌عنوان نسخهٔ پایدار یا سازگار با نصب قبلی معرفی شود.
