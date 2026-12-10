@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="metaTheme" content="#0b1220">
 <meta name="color-scheme" id="metaScheme" content="dark">
-<meta name="application-name" content="SMART PRINT PRO">\n<meta name="description" content="SMART PRINT PRO 1.6.4: چاپ شبکه‌ای IPP، آماده‌سازی محلی فایل‌ها و ساخت PDF چندعکس.">
-<meta name="app-version" content="1.6.4">
+<meta name="application-name" content="SMART PRINT PRO">\n<meta name="description" content="SMART PRINT PRO 1.7.0: چاپ شبکه‌ای IPP، آماده‌سازی محلی فایل‌ها و ساخت PDF چندعکس.">
+<meta name="app-version" content="1.7.0">
 <script>try{var p=JSON.parse(localStorage.getItem("spp_prefs")||"null"),t=p&&p.appTheme||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-<title>SMART PRINT PRO v1.6.4 — دستیار هوشمند چاپ</title>
+<title>SMART PRINT PRO v1.7.0 — دستیار هوشمند چاپ</title>
 <style>
 :root{--bg:#0b1220;--bg2:#0e1728;--surface:#111d30;--surface2:#17253a;--surface3:#1c2d44;--line:rgba(180,202,233,.12);--text:#f3f7ff;--muted:#98a9c0;--mint:#65f0c1;--mint-ink:#05271e;--purple:#9a82ff;--amber:#ffc879;--red:#ff8190;--green:#82f4b3;--radius:22px;--shadow:0 18px 50px rgba(0,0,0,.22)}
 :root{--topbar-bg:rgba(11,18,32,.88);--sidebar-bg:rgba(17,29,48,.78);--card-bg:linear-gradient(145deg,rgba(20,34,55,.96),rgba(15,26,44,.96));--card-soft:rgba(17,29,48,.74);--upload-bg:radial-gradient(ellipse at 50% 0,rgba(101,240,193,.08),transparent 70%),rgba(9,20,34,.5);--input-bg:#0b1525;--field-line:rgba(177,197,225,.16);--stage-bg:#0a1322;--toast-bg:#19283e;--modal-bg:#101c2e;--mobnav-bg:rgba(10,17,30,.94);--backdrop:rgba(0,0,0,.68);--assist-bg:linear-gradient(150deg,rgba(112,89,218,.16),rgba(19,33,52,.9));--nav-ink:#a8b7cb;--faint:#71849e;--soft:#c8d4e5;--soft2:#d4deeb;--note-ink:#d9c4a5;--danger-ink:#ffb7c0;--tint-rgb:255,255,255;--glow1:rgba(93,139,255,.12);--glow2:rgba(101,240,193,.07)}
@@ -181,7 +181,7 @@ h1[tabindex="-1"]:focus{outline:none}
   <button class="nav-btn" data-action="go" data-view="templates"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-text">قالب‌های آماده</span></button>
   <button class="nav-btn" data-action="go" data-view="settings"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M2 14h4M10 8h4M18 16h4"/></svg></span><span class="nav-text">تنظیمات</span></button>
   <div class="sidebar-bottom"><strong>✦ چاپ با فکر</strong><p>فایل‌ها را آماده کن، تنظیمات را بررسی کن و از چاپ مستقیم IPP یا سرویس چاپ اندروید استفاده کن.</p></div>
-  <div class="footer-note">نسخهٔ ۱.۶.۴ · چاپ شبکهٔ IPP · PDF چندعکس</div>
+  <div class="footer-note">نسخهٔ ۱.۷.۰ · چاپ شبکهٔ IPP · PDF چندعکس</div>
 </aside>
 <main class="main">
 <section class="view active" id="view-home">
@@ -628,5 +628,3 @@ $('#defaultPaper').addEventListener('change',()=>{setSetting('paperSize',$('#def
 window.addEventListener('sppnative-ready',()=>{renderConn();refreshDiscUI();if(NB.has('usbDevices'))usbRequest()});window.addEventListener('sppnative-usb-change',()=>{if(NB.has('usbDevices'))usbRequest()});window.addEventListener('sppnative-usb-permission',e=>toast(e.detail&&e.detail.granted?'اجازهٔ دسترسی USB صادر شد.':'اجازهٔ دسترسی USB رد شد.',e.detail&&e.detail.granted?'':'error'));window.addEventListener('sppnative-share',e=>{try{const d=e.detail||{},bin=atob(d.base64||''),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);addFiles([new File([bytes],d.name||'shared-file',{type:d.mime||'application/octet-stream'})])}catch(err){toast('واردکردن فایل اشتراکی ناموفق بود.','error')}});loadPrefs();renderAll();initDiscovery();window.SPPi18n?.init();
 })();
 </script>
-</body>
-</html>

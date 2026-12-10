@@ -115,7 +115,7 @@ PDF، تصویر، متن و فایل‌های متنی جدولی|PDF, images, 
 جزوه|Booklet|كتيّب|Kitapçık
 فاکتور|Invoice|فاتورة|Fatura
 سفارشی|Custom|مخصص|Özel
-نسخهٔ ۱.۶.۴ · چاپ شبکهٔ IPP · PDF چندعکس|Version 1.6.4 · IPP network printing · Multi-photo PDF|الإصدار 1.6.4 · طباعة شبكة IPP · PDF متعدد الصور|Sürüm 1.6.4 · IPP ağ yazdırma · Çoklu fotoğraf PDF
+نسخهٔ ۱.۶.۴ · چاپ شبکهٔ IPP · PDF چندعکس|Version 1.7.0 · IPP network printing · Multi-photo PDF|الإصدار 1.7.0 · طباعة شبكة IPP · PDF متعدد الصور|Sürüm 1.7.0 · IPP ağ yazdırma · Çoklu fotoğraf PDF
 پیش‌نمایش PDF در مرورگر · چاپ از نمایشگر PDF|PDF preview in browser · print from PDF viewer|معاينة PDF في المتصفح · الطباعة من عارض PDF|Tarayıcıda PDF önizleme · PDF görüntüleyicisinden yazdır
 پیش‌نمایش تصویر و چاپ|Image preview and printing|معاينة الصور والطباعة|Görsel önizleme ve yazdırma
 نمایش متن و چاپ|Text preview and printing|معاينة النص والطباعة|Metin önizleme ve yazdırma
