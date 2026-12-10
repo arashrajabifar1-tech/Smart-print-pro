@@ -115,7 +115,7 @@ PDF، تصویر، متن و فایل‌های متنی جدولی|PDF, images, 
 جزوه|Booklet|كتيّب|Kitapçık
 فاکتور|Invoice|فاتورة|Fatura
 سفارشی|Custom|مخصص|Özel
-نسخهٔ ۱.۷.۰ · چاپ شبکهٔ IPP · PDF چندعکس|Version 1.7.0 · IPP network printing · Multi-photo PDF|الإصدار 1.7.0 · طباعة شبكة IPP · PDF متعدد الصور|Sürüm 1.7.0 · IPP ağ yazdırma · Çoklu fotoğraf PDF
+نسخهٔ ۱.۷.۱ · چاپ شبکهٔ IPP · PDF چندعکس|Version 1.7.1 · IPP network printing · Multi-photo PDF|الإصدار 1.7.1 · طباعة شبكة IPP · PDF متعدد الصور|Sürüm 1.7.1 · IPP ağ yazdırma · Çoklu fotoğraf PDF
 پیش‌نمایش PDF در مرورگر · چاپ از نمایشگر PDF|PDF preview in browser · print from PDF viewer|معاينة PDF في المتصفح · الطباعة من عارض PDF|Tarayıcıda PDF önizleme · PDF görüntüleyicisinden yazdır
 پیش‌نمایش تصویر و چاپ|Image preview and printing|معاينة الصور والطباعة|Görsel önizleme ve yazdırma
 نمایش متن و چاپ|Text preview and printing|معاينة النص والطباعة|Metin önizleme ve yazdırma
@@ -206,7 +206,7 @@ IPP پاسخ داد|IPP responded|استجاب IPP|IPP yanıt verdi
 هیچ مسیر چاپ فعالی در دسترس نیست.|No active print route is available.|لا يوجد مسار طباعة نشط متاح.|Kullanılabilir etkin yazdırma yolu yok.
 هیچ مسیر چاپی موفق نشد. جزئیات را در صف چاپ بررسی کن.|No print route succeeded. Check the print queue details.|لم ينجح أي مسار للطباعة. تحقق من التفاصيل في قائمة الطباعة.|Hiçbir yazdırma yolu başarılı olmadı. Ayrıntıları yazdırma kuyruğunda kontrol et.
 `;
-const EXTRA=String.raw`SMART PRINT PRO v1.7.0 — دستیار هوشمند چاپ|SMART PRINT PRO v1.7.0 — Smart Print Assistant|SMART PRINT PRO v1.7.0 — مساعد الطباعة الذكي|SMART PRINT PRO v1.7.0 — Akıllı Yazdırma Asistanı
+const EXTRA=String.raw`SMART PRINT PRO v1.7.1 — دستیار هوشمند چاپ|SMART PRINT PRO v1.7.1 — Smart Print Assistant|SMART PRINT PRO v1.7.1 — مساعد الطباعة الذكي|SMART PRINT PRO v1.7.1 — Akıllı Yazdırma Asistanı
 ✦ چاپ با فکر|Print thoughtfully|اطبع بذكاء|Akıllıca yazdır
 فایل‌ها را آماده کن، تنظیمات را بررسی کن و از چاپ مستقیم IPP یا سرویس چاپ اندروید استفاده کن.|Prepare your files, review settings, and print through direct IPP or Android system printing.|جهّز ملفاتك وراجع الإعدادات واطبع عبر IPP المباشر أو خدمة الطباعة في Android.|Dosyalarını hazırla, ayarları gözden geçir ve doğrudan IPP ya da Android sistem yazdırmasını kullan.
 ✦ دستیار AI|✦ AI Assistant|✦ مساعد الذكاء الاصطناعي|✦ Yapay zekâ asistanı

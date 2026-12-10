@@ -38,7 +38,7 @@ class SPPNativeBridge {
         setRequestProperty("Content-Type", "application/ipp")
         setRequestProperty("Accept", "application/ipp")
         setRequestProperty("Cache-Control", "no-store")
-        setRequestProperty("User-Agent", "SMART-PRINT-PRO/1.7.0")
+        setRequestProperty("User-Agent", "SMART-PRINT-PRO/1.7.1")
       }
       connection.outputStream.use { it.write(request) }
       val status = connection.responseCode
