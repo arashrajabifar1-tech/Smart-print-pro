@@ -44,6 +44,14 @@ test('preflight scores device state, format, color and duplex support',()=>{
   assert.equal(r.estimate.sheets,5);
 });
 
+test('text columns never reduce the calculated physical paper count',()=>{
+  const r=ai.analyzeRequest('متن را دوستونه چاپ کن',{pagesPerSheet:'2',sides:'simplex'},{file:{ext:'txt',size:2000,pageCount:8,pageCountEstimated:true}});
+  assert.equal(r.estimate.pages,8);
+  assert.equal(r.estimate.sheets,8);
+  assert.equal(r.estimate.textColumns,2);
+  assert.equal(r.estimate.approximate,true);
+});
+
 test('page range parser rejects invalid ranges',()=>{
   assert.equal(ai.pageRange('صفحه ۸ تا ۲'),null);
   assert.equal(ai.pageRange('صفحات ۲ تا ۸').to.toString(),'8');
