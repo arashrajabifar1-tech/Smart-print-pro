@@ -303,13 +303,27 @@ function currentSettings(){const c=$('#copies');const n=clampCopies(c.value);if(
 const norm=s=>String(s).toLowerCase().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0640]/g,'').replace(/[\u200c\u200e\u200f]/g,' ').replace(/\s+/g,' ').trim();
 const RULES=[['paperSize','A5',/\ba5\b|آ ?5|ای ?5/],['paperSize','Letter',/\bletter\b|لتر/],['paperSize','Legal',/\blegal\b|لگال/],['paperSize','A4',/\ba4\b|آ ?4|ای ?4/],['orientation','landscape',/افقی|landscape|چشم ?انداز/],['orientation','portrait',/عمودی|portrait/],['colorMode','bw',/سیاه ?و? ?سفید|تک ?رنگ|black ?(and|&)? ?white|monochrome|grayscale|\bbw\b/],['colorMode','color',/رنگی|\bcolou?r\b/],['sides','duplex',/دو ?رو|دو ?طرف|duplex|double ?sided?|two ?sided?/],['sides','simplex',/یک ?رو|یک ?طرف|simplex|single ?sided?/],['pagesPerSheet','4',/(چهار|4) ?(ستون|صفحه)|4 ?-?up/],['pagesPerSheet','2',/(دو|2) ?(ستون|صفحه)|2 ?-?up|کمترین ?برگ|کاغذ ?کمتر|صرفه ?جویی در کاغذ/],['pagesPerSheet','1',/تک ?ستون/],['marginSize','none',/بی ?حاشیه|بدون ?حاشیه|borderless/],['marginSize','narrow',/حاشیه ?(باریک|کم|کوچک)|narrow/],['marginSize','wide',/حاشیه ?(پهن|زیاد|بزرگ)|wide ?margin/],['marginSize','normal',/حاشیه ?(استاندارد|معمولی|عادی)/],['quality','high',/کیفیت ?(بالا|عالی)|high ?quality/],['quality','draft',/پیش ?نویس|draft|صرفه ?جویی در (تونر|جوهر)|(تونر|جوهر) ?کمتر/],['scaleMode','actual',/اندازه ?(اصلی|واقعی)|actual ?size/],['scaleMode','shrink',/کوچک ?سازی|shrink/],['scaleMode','fit',/متناسب ?با ?صفحه|fit ?to ?page/]];
 function applySettingsFromAI(prompt){const p=norm(prompt),seen=new Set(),diff=[];const apply=(k,v)=>{const before=$('#'+k).value;if(setSetting(k,v)){const now=$('#'+k).value,map=L[k][1];diff.push({label:L[k][0],from:(map&&map[before])||before,to:(map&&map[now])||now})}};RULES.forEach(([k,v,re])=>{if(seen.has(k)||!re.test(p))return;seen.add(k);apply(k,v)});const m=p.match(/(\d{1,3}) ?(?:نسخه|کپی|copies|copy)|(?:تعداد|نسخه|copies) ?:? ?(\d{1,3})/);if(m)apply('copies',clampCopies(m[1]||m[2]));currentSettings();return diff}
-function makeAIResult(prompt){
+async function makeAIResult(prompt){
   const f=selected();
   const base=currentSettings();
-  const context={
-    file:f?{name:f.name,ext:f.ext,size:f.size,pageCount:Number(f.pageCount||0)}:null,
-    printer:state.printer
-  };
+  let fileContext=f?{name:f.name,ext:f.ext,size:f.size,pageCount:Number(f.pageCount||0),pageCountEstimated:false}:null;
+  if(f&&fileContext.pageCount<=0){
+    try{
+      if(IMG.includes(f.ext)){fileContext.pageCount=1;fileContext.pageCountEstimated=true;}
+      else if(TXT.includes(f.ext)&&f.size<=1500000){
+        const source=await f.file.slice(0,1500000).text();
+        if(f.ext==='csv'){
+          const rows=source.split(/\\r\\n|\\n|\\r/).filter(x=>x.trim()).length;
+          fileContext.pageCount=Math.max(1,Math.ceil(rows/34));
+        }else{
+          const forced=source.split('\\f').filter(x=>x.trim()).length;
+          fileContext.pageCount=forced>1?forced:Math.max(1,Math.ceil(source.length/2200));
+        }
+        fileContext.pageCountEstimated=true;
+      }
+    }catch(e){fileContext.pageCount=0;fileContext.pageCountEstimated=false;}
+  }
+  const context={file:fileContext,printer:state.printer};
   const analysis=SPPPrintIntelligence.analyzeRequest(prompt,base,context);
   const changes=[];
   Object.entries(analysis.patch).forEach(([key,value])=>{
@@ -350,9 +364,10 @@ function makeAIResult(prompt){
   }else card.appendChild(node('p','muted','دستور مشخصی برای تغییر تنظیمات تشخیص داده نشد؛ تنظیمات فعلی حفظ شدند.'));
   const estimate=analysis.estimate;
   const estimateText=estimate.known
-    ? 'برآورد بر اساس '+digits(estimate.pages)+' صفحهٔ محتوایی و '+digits(estimate.sheets)+' برگ برای '+digits(estimate.copies)+' نسخه است؛ تعداد واقعی به سند و درایور وابسته است.'
-    : 'تعداد صفحات PDF/اسناد در این مرحله قابل اعتماد تشخیص داده نشد؛ برآورد برگ پس از خواندن واقعی سند کامل‌تر می‌شود.';
+    ? (estimate.approximate?'برآورد تقریبیِ محلی: ':'برآورد بر اساس تعداد صفحات ثبت‌شده: ')+digits(estimate.pages)+' صفحهٔ محتوایی و حدود '+digits(estimate.sheets)+' برگ برای '+digits(estimate.copies)+' نسخه؛ نتیجهٔ واقعی به فونت، حاشیه و درایور وابسته است.'
+    : 'تعداد صفحات PDF در این مرحله قابل اعتماد تشخیص داده نشد؛ PDF را می‌توان در پیش‌نمایش سیستم بررسی کرد.';
   card.appendChild(node('div','compatibility-summary',estimateText));
+  if(estimate.approximate)card.appendChild(node('p','muted','این برآورد از اندازه و متن فایل به دست آمده و شمارش واقعی صفحات خروجی نیست.'));
   const advice=SPPPrintIntelligence.printerAdvice(state.printer);
   card.appendChild(node('div','compatibility-summary','وضعیت چاپگر: '+advice.title+' — '+advice.detail));
   if(analysis.reasons.length){
