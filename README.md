@@ -1,4 +1,4 @@
-# SMART PRINT PRO 1.7.0
+# SMART PRINT PRO 1.7.1
 
 **وضعیت:** نسخهٔ جاری و مرجع محصول در GitHub؛ شمارهٔ نسخه فقط از package.json خوانده و در CI اعتبارسنجی می‌شود.
 
@@ -11,8 +11,8 @@
 
 ## دانلود مستقیم اندروید
 
-- **[دانلود مستقیم فایل APK نسخهٔ 1.7.0](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/download/v1.7.0/SMART-PRINT-PRO-v1.7.0.apk)**
-- [صفحهٔ انتشار و فایل‌های همراه](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.7.0)
+- **[دانلود مستقیم فایل APK نسخهٔ 1.7.1](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/download/v1.7.1/SMART-PRINT-PRO-v1.7.1.apk)**
+- [صفحهٔ انتشار و فایل‌های همراه](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.7.1)
 - [گزارش ساخت و آزمون GitHub Actions](https://github.com/arashrajabifar1-tech/Smart-print-pro/actions)
 
 فایل APK در Release قرار می‌گیرد تا دانلود آن به Artifact موقت Actions وابسته نباشد. Artifactهای Actions موقت‌اند؛ فایل ضمیمه‌شده به Release تا زمان حذف خود Release باقی می‌ماند.
@@ -21,15 +21,15 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | 1.7.0 |
-| Android versionCode | 170 |
+| نسخه | 1.7.1 |
+| Android versionCode | 171 |
 | Application ID | `ir.smartprintpro.app` |
 | چارچوب | Capacitor 9.1 |
 | خروجی | Android APK |
 | امضا | Debug signing (آزمایشی) |
 | آیکن | تصویر سبز پرینتر حفظ شده است |
 
-## قابلیت‌های نسخهٔ 1.7.0
+## قابلیت‌های نسخهٔ 1.7.1
 
 ### چاپ مستقیم شبکه‌ای IPP / IPPS
 - کشف سرویس‌های چاپ شبکه از طریق Android NSD، از جمله `_ipp._tcp` و `_ipps._tcp`.
@@ -78,7 +78,7 @@
 3. آماده‌سازی پروژهٔ اندروید و همگام‌سازی Capacitor.
 4. ساخت APK با Gradle `assembleDebug`.
 5. بررسی شناسهٔ بسته، versionName، versionCode و امضای APK.
-6. بارگذاری Artifact و انتشار همان APK در Release نسخهٔ جاری 1.7.0.
+6. بارگذاری Artifact و انتشار همان APK در Release نسخهٔ جاری 1.7.1.
 
 نتیجهٔ معتبر هر اجرا را در [GitHub Actions](https://github.com/arashrajabifar1-tech/Smart-print-pro/actions) ببین. موفقیت CI یعنی کد و بسته‌سازی از آزمون‌های خودکار عبور کرده‌اند؛ جای آزمایش واقعی روی چاپگر را نمی‌گیرد.
 
@@ -93,7 +93,7 @@
 
 ## وضعیت پشتیبانی چاپگرها
 
-| دستگاه / مسیر | وضعیت در 1.7.0 |
+| دستگاه / مسیر | وضعیت در 1.7.1 |
 |---|---|
 | چاپگر شبکه‌ای IPP/IPPS | مسیر مستقیم پیاده‌سازی شده؛ نیازمند آزمون با مدل واقعی |
 | چاپگر USB با زبان سازگار با دادهٔ خام/ESC-POS | مسیر bulk-OUT محدود؛ سازگاری باید برای مدل دقیق بررسی شود |
@@ -121,4 +121,4 @@ bash scripts/prepare-android.sh
 cd android && ./gradlew --no-daemon assembleDebug
 ```
 
-**اصل انتشار:** تا زمان تأیید امضای پایدار و آزمون واقعی دستگاه‌ها، 1.7.0 با برچسب Pre-release باقی می‌ماند و نباید به‌عنوان نسخهٔ پایدار یا سازگار با نصب قبلی معرفی شود.
+**اصل انتشار:** تا زمان تأیید امضای پایدار و آزمون واقعی دستگاه‌ها، 1.7.1 با برچسب Pre-release باقی می‌ماند و نباید به‌عنوان نسخهٔ پایدار یا سازگار با نصب قبلی معرفی شود.
