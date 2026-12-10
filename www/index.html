@@ -6,9 +6,9 @@
 <meta name="theme-color" id="metaTheme" content="#0b1220">
 <meta name="color-scheme" id="metaScheme" content="dark">
 <meta name="application-name" content="SMART PRINT PRO">
-<meta name="app-version" content="1.6.2">
+<meta name="app-version" content="1.6.3">
 <script>try{var p=JSON.parse(localStorage.getItem("spp_prefs")||"null"),t=p&&p.appTheme||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-<title>SMART PRINT PRO v1.6.2 — دستیار هوشمند چاپ</title>
+<title>SMART PRINT PRO v1.6.3 — دستیار هوشمند چاپ</title>
 <style>
 :root{--bg:#0b1220;--bg2:#0e1728;--surface:#111d30;--surface2:#17253a;--surface3:#1c2d44;--line:rgba(180,202,233,.12);--text:#f3f7ff;--muted:#98a9c0;--mint:#65f0c1;--mint-ink:#05271e;--purple:#9a82ff;--amber:#ffc879;--red:#ff8190;--green:#82f4b3;--radius:22px;--shadow:0 18px 50px rgba(0,0,0,.22)}
 :root{--topbar-bg:rgba(11,18,32,.88);--sidebar-bg:rgba(17,29,48,.78);--card-bg:linear-gradient(145deg,rgba(20,34,55,.96),rgba(15,26,44,.96));--card-soft:rgba(17,29,48,.74);--upload-bg:radial-gradient(ellipse at 50% 0,rgba(101,240,193,.08),transparent 70%),rgba(9,20,34,.5);--input-bg:#0b1525;--field-line:rgba(177,197,225,.16);--stage-bg:#0a1322;--toast-bg:#19283e;--modal-bg:#101c2e;--mobnav-bg:rgba(10,17,30,.94);--backdrop:rgba(0,0,0,.68);--assist-bg:linear-gradient(150deg,rgba(112,89,218,.16),rgba(19,33,52,.9));--nav-ink:#a8b7cb;--faint:#71849e;--soft:#c8d4e5;--soft2:#d4deeb;--note-ink:#d9c4a5;--danger-ink:#ffb7c0;--tint-rgb:255,255,255;--glow1:rgba(93,139,255,.12);--glow2:rgba(101,240,193,.07)}
@@ -205,7 +205,16 @@ h1[tabindex="-1"]:focus{outline:none}
     </div>
     <div class="card"><div class="card-head"><div><h2>فایل انتخاب‌شده</h2><p id="studioSelectedMeta">هنوز فایلی انتخاب نشده</p></div></div><div id="studioFileList" class="file-list"></div><div class="setting-note">برای چاپ پایدار روی مدل‌های مختلف، فایل PDF را ترجیح بده؛ DOC/DOCX را ابتدا با نرم‌افزار مناسب به PDF تبدیل کن.</div></div>
   </div>
-  <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>پیش‌نمایش چاپ</h2><p id="previewCaption">یک فایل انتخاب کن تا پیش‌نمایش اینجا ظاهر شود.</p></div><span id="previewBadge" class="badge">بدون فایل</span></div><div class="preview-stage" id="previewStage"><div class="preview-placeholder"><span class="bigicon">▤</span>هنوز فایلی برای نمایش انتخاب نشده است.</div></div></div>
+  <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>پیش‌نمایش چاپ</h2><p id="previewCaption">یک فایل انتخاب کن تا پیش‌نمایش اینجا ظاهر شود.</p></div><span id="previewBadge" class="badge">بدون فایل</span></div><div class="preview-stage" id="previewStage"><div class="preview-placeholder"><span class="bigicon">▤</span>هنوز فایلی برای نمایش انتخاب نشده است.</div></div>
+  <div class="card photo-sheet-card" style="margin-top:16px">
+    <div class="card-head"><div><h2>چیدمان چند عکس در یک برگ</h2><p>همهٔ تصاویر افزوده‌شده را به PDF چندصفحه‌ای و آمادهٔ چاپ تبدیل کن.</p></div><span class="badge">پردازش محلی</span></div>
+    <div class="photo-sheet-controls">
+      <div class="field"><label for="photoSheetLayout">تعداد عکس در هر برگ</label><select id="photoSheetLayout"><option value="1">۱ عکس · تمام‌صفحه</option><option value="2">۲ عکس</option><option value="4" selected>۴ عکس</option><option value="6">۶ عکس</option><option value="9">۹ عکس</option></select></div>
+      <div class="photo-sheet-summary"><strong>چاپ چندتصویری</strong><span>ترتیب تصاویر بر اساس فهرست فایل‌ها حفظ می‌شود. عکس‌های اضافه به صفحهٔ بعد منتقل می‌شوند.</span></div>
+    </div>
+    <div class="setting-note">برای جلوگیری از کندی گوشی، حداکثر ۳۶ تصویر، مجموعاً ۶۰ مگابایت ورودی و ۳۰ مگابایت PDF خروجی مجاز است. خروجی در کیفیت پیش‌نویس، استاندارد یا بالا طبق تنظیمات فعلی ساخته می‌شود.</div>
+    <div class="preview-actions"><button class="btn btn-primary" data-action="photoSheet" id="photoSheetButton">ساخت PDF چندعکسی</button><span class="compat-note" id="photoSheetStatus" role="status">برای شروع دست‌کم دو تصویر اضافه کن.</span></div>
+  </div></div>
 </section>
 <section class="view" id="view-assistant">
   <div class="hero"><div><div class="eyebrow"><span class="dot"></span> PRINT COPILOT</div><h1>از خواسته‌ات تا تنظیمات چاپ.</h1><p class="subline">درخواست چاپ را بنویس؛ موتور هوشمندی محلی تنظیمات، ریسک‌ها و سازگاری چاپگر را بررسی می‌کند.</p></div><span class="badge warn">بدون مدل ابری</span></div>
@@ -258,6 +267,7 @@ h1[tabindex="-1"]:focus{outline:none}
 <input class="file-input" id="fileInput" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.txt,.md,.csv,.json,.log,.html,.htm,.doc,.docx,.odt,.rtf,.xls,.xlsx,.ppt,.pptx">
 <div id="printNotice" aria-hidden="true">این صفحه رابط برنامه است و چاپ مستقیم آن محتوایی ندارد. فایل را در SMART PRINT PRO انتخاب کن و دکمهٔ «چاپ» را بزن.</div><div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-relevant="additions"></div>
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal" tabindex="-1"><div class="modal-head"><h2 id="modalTitle">اطلاعیه</h2><button class="icon-btn" data-action="closeModal" aria-label="بستن">×</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn btn-primary" data-action="closeModal">متوجه شدم</button></div></div></div>
+<script src="./photo-sheet.js"></script>
 <script src="./thermal-raster.js"></script>
 <script src="./printer-compat.js"></script>
 <script src="./print-intelligence.js"></script>
@@ -294,6 +304,82 @@ function renderStudio(){renderFileList('#studioFileList');const f=selected();$('
 function renderPreview(){const f=selected();const stage=$('#previewStage');stage.innerHTML='';$('#previewCaption').textContent=f?`${f.name} · ${formatStatus(f)}`:'یک فایل انتخاب کن تا پیش‌نمایش اینجا ظاهر شود.';$('#previewBadge').textContent=f?prettyExt(f.ext):'بدون فایل';$('#previewBadge').className='badge '+(f&&supportedPreview(f)?'ok':'warn');if(!f){const p=node('div','preview-placeholder');p.innerHTML='<span class="bigicon">▤</span>هنوز فایلی برای نمایش انتخاب نشده است.';stage.appendChild(p);return}if(!f.url&&(f.ext==='pdf'||IMG.includes(f.ext))){stage.appendChild(node('div','preview-placeholder','پیش‌نمایش ممکن نشد؛ فایل را دوباره اضافه کن.'));return}if(f.ext==='pdf'){const box=node('div','preview-placeholder');box.style.width='100%';box.innerHTML='<span class="bigicon">📄</span><strong style="color:var(--text)">پیش‌نمایش PDF</strong><p>نمایش مستقیم PDF به مرورگر بستگی دارد.</p>';const frame=node('iframe');frame.title='پیش‌نمایش PDF';frame.src=f.url+'#toolbar=1&navpanes=0';frame.style.cssText='display:block;width:100%;height:560px;border:0;border-radius:12px;background:#fff';stage.append(box,frame);return}if(['png','jpg','jpeg','webp','gif','bmp','svg'].includes(f.ext)){const im=node('img');im.src=f.url;im.alt=f.name;im.style.cssText='display:block;max-width:100%;max-height:610px;object-fit:contain;border-radius:6px';stage.appendChild(im);return}if(TXT.includes(f.ext)){const box=node('div','pv');box.textContent='در حال خواندن فایل…';stage.appendChild(box);f.file.text().then(t=>{if(state.selectedId!==f.id)return;const cut=t.length>40000;box.innerHTML=bodyHtml(f.ext,cut?t.slice(0,40000):t,currentSettings())+(cut?'<p>… فقط بخشی از متن نمایش داده شده است.</p>':'')}).catch(()=>{box.textContent='نمایش متن ممکن نشد.'});return}const p=node('div','preview-placeholder');p.innerHTML='<span class="bigicon">⇧</span><strong style="color:var(--text)">این قالب در مرورگر پیش‌نمایش نمی‌شود</strong><p>فایل را با برنامهٔ سازگار باز کن و به PDF تبدیل کن.</p>';stage.appendChild(p)}
 const QS={queued:['در صف',''],sending:['در حال ارسال',''],opened:['پنجرهٔ چاپ باز شد','ok'],printed:['ارسال شد','ok'],failed:['ناموفق','err']};
 function renderQueue(){const root=$('#queueList');root.innerHTML='';if(!state.queue.length){const e=node('div','empty');e.innerHTML='<span class="empty-icon">☷</span>صف خالی است.<br>یک فایل انتخاب کن و «افزودن به صف» را بزن.';root.appendChild(e);return}state.queue.forEach(q=>{const f=state.files.find(x=>x.id===q.fileId);if(!f)return;const row=node('div','queue-row');const info=node('div');const title=node('strong','',f.name);title.style.cssText='display:block;font-size:12px;overflow-wrap:anywhere';const meta=node('div','file-meta',`${prettyExt(f.ext)} · ${sizeText(f.size)} · ${q.added}`);const st=QS[q.status]||QS.queued;const m2=node('div','queue-meta');m2.appendChild(node('span','badge '+st[1],st[0]));if(q.driver)m2.appendChild(node('span','badge',q.driver));if(q.reason)m2.appendChild(node('span','queue-reason',q.reason));info.append(title,meta,m2);const controls=node('div','file-actions');const print=node('button','btn btn-primary small',q.status==='queued'?'چاپ':'چاپ دوباره');print.disabled=q.status==='sending';print.dataset.action='printFile';print.dataset.id=f.id;const rm=node('button','icon-btn','×');rm.dataset.action='removeQueue';rm.dataset.id=q.id;rm.title='حذف از صف';rm.setAttribute('aria-label','حذف از صف '+f.name);controls.append(print,rm);row.append(info,controls);root.appendChild(row)})}
+
+async function createPhotoSheet(){
+  const button=$('#photoSheetButton'),status=$('#photoSheetStatus');
+  if(state.photoSheetBusy)return;
+  const photos=state.files.slice().reverse().filter(item=>IMG.includes(item.ext));
+  if(photos.length<2){toast('برای ساخت برگهٔ چندعکسی، دست‌کم دو تصویر اضافه کن.','error');return}
+  if(photos.length>SPPPhotoSheet.MAX_IMAGES){toast('حداکثر ۳۶ تصویر در هر عملیات مجاز است.','error');return}
+  const totalBytes=photos.reduce((sum,item)=>sum+Number(item.size||0),0);
+  if(totalBytes>60*1024*1024||photos.some(item=>item.size>20*1024*1024)){toast('حجم تصاویر از سقف امن این ابزار بیشتر است؛ تصاویر را کوچک‌تر یا به چند مجموعه تقسیم کن.','error');return}
+  state.photoSheetBusy=true;
+  if(button)button.disabled=true;
+  if(status)status.textContent='در حال آماده‌سازی تصاویر…';
+  try{
+    const settings=currentSettings(),layout=SPPPhotoSheet.normalizeLayout($('#photoSheetLayout').value);
+    let [pageW,pageH]=PAPER[settings.paperSize]||PAPER.A4;
+    if(settings.orientation==='landscape')[pageW,pageH]=[pageH,pageW];
+    const margins=MARG[settings.marginSize]??12;
+    const requestedDpi=settings.quality==='draft'?110:settings.quality==='high'?180:144;
+    const pixelScale=Math.min(requestedDpi/25.4,Math.sqrt(4200000/(pageW*pageH)));
+    const pxPerMm=pixelScale;
+    const canvasWidth=Math.max(1,Math.round(pageW*pxPerMm));
+    const canvasHeight=Math.max(1,Math.round(pageH*pxPerMm));
+    const gap=Math.max(4,Math.round(4*pxPerMm));
+    const padding=Math.max(0,Math.round(margins*pxPerMm));
+    const printPages=SPPPhotoSheet.paginate(photos,layout);
+    const pdfPages=[];
+    for(let pageIndex=0;pageIndex<printPages.length;pageIndex++){
+      if(status)status.textContent='ساخت صفحهٔ '+digits(pageIndex+1)+' از '+digits(printPages.length)+'…';
+      const page=printPages[pageIndex],canvas=document.createElement('canvas');
+      canvas.width=canvasWidth;canvas.height=canvasHeight;
+      const ctx=canvas.getContext('2d',{alpha:false});
+      if(!ctx)throw new Error('canvas-unavailable');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvasWidth,canvasHeight);
+      const cols=page.columns,rows=page.rows;
+      const cellW=(canvasWidth-2*padding-gap*(cols-1))/cols;
+      const cellH=(canvasHeight-2*padding-gap*(rows-1))/rows;
+      if(cellW<40||cellH<40)throw new Error('photo-layout-too-small');
+      for(let i=0;i<page.items.length;i++){
+        const item=page.items[i],bitmap=await createImageBitmap(item.file);
+        try{
+          if(bitmap.width*bitmap.height>50000000)throw new Error('image-dimensions-too-large');
+          const col=i%cols,row=Math.floor(i/cols);
+          const x=padding+col*(cellW+gap),y=padding+row*(cellH+gap),inset=Math.max(3,Math.round(pxPerMm*1.4));
+          const fit=Math.min((cellW-2*inset)/bitmap.width,(cellH-2*inset)/bitmap.height);
+          const drawW=bitmap.width*fit,drawH=bitmap.height*fit;
+          ctx.fillStyle='#f3f5f7';ctx.fillRect(x,y,cellW,cellH);
+          ctx.fillStyle='#fff';ctx.fillRect(x+2,y+2,cellW-4,cellH-4);
+          ctx.save();
+          if(settings.colorMode==='bw')ctx.filter='grayscale(1)';
+          ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+          ctx.drawImage(bitmap,x+(cellW-drawW)/2,y+(cellH-drawH)/2,drawW,drawH);
+          ctx.restore();
+          ctx.strokeStyle='#d9e0e8';ctx.lineWidth=Math.max(1,Math.round(pxPerMm*.2));ctx.strokeRect(x+.5,y+.5,cellW-1,cellH-1);
+        }finally{if(typeof bitmap.close==='function')bitmap.close()}
+      }
+      const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('jpeg-encode-failed')),'image/jpeg',settings.quality==='draft'?.82:settings.quality==='high'?.94:.9));
+      pdfPages.push({jpegBytes:new Uint8Array(await jpeg.arrayBuffer()),width:canvasWidth,height:canvasHeight});
+      canvas.width=1;canvas.height=1;
+    }
+    const bytes=SPPPhotoSheet.buildPdfFromJpegs(pdfPages,{pageWidthPt:pageW*72/25.4,pageHeightPt:pageH*72/25.4});
+    const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+    const output=new File([bytes],'Smart-Print-Pro-Photo-Sheet-'+stamp+'.pdf',{type:'application/pdf',lastModified:Date.now()});
+    addFiles([output]);
+    if(status)status.textContent=digits(photos.length)+' تصویر در '+digits(printPages.length)+' صفحهٔ PDF آماده شد.';
+    toast('PDF چندعکسی ساخته شد؛ پیش‌نمایش را بازبینی و سپس چاپ کن.');
+  }catch(error){
+    const message=error&&error.message||'photo-sheet-failed';
+    const labels={'canvas-unavailable':'مرورگر امکان ساخت تصویر چاپی را فراهم نکرد.','jpeg-encode-failed':'تبدیل تصویر به PDF ناموفق بود.','photo-pdf-too-large':'PDF خروجی بیش از ۳۰ مگابایت شد؛ کیفیت یا تعداد تصاویر را کاهش بده.','image-dimensions-too-large':'یکی از تصاویر ابعاد بسیار بزرگی دارد؛ نسخهٔ کوچک‌تری از آن انتخاب کن.','createImageBitmap is not defined':'مرورگر این دستگاه پردازش تصویر لازم را پشتیبانی نمی‌کند.'};
+    toast(labels[message]||('ساخت PDF چندعکسی ناموفق بود: '+message),'error');
+    if(status)status.textContent='ساخت PDF ناموفق بود؛ تصاویر را بررسی و دوباره امتحان کن.';
+  }finally{
+    state.photoSheetBusy=false;
+    if(button)button.disabled=false;
+  }
+}
+
 function renderAll(){renderFileList('#homeFileList');renderQueue();renderStudio();updateStats();renderConn()}
 const views=['home','studio','assistant','queue','printers','templates','settings'];function go(view){if(!views.includes(view))return;if(view!=='printers')cancelScan();$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));$$('.nav-btn,.mobile-nav button').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(view==='studio')renderStudio();if(view==='queue')renderQueue();if(view==='home')renderFileList('#homeFileList');{const h=$('#view-'+view+' h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}window.scrollTo({top:0,behavior:'smooth'})}
 function addToQueue(id){const f=state.files.find(x=>x.id===id)||selected();if(!f){toast('ابتدا یک فایل انتخاب کن.','error');return}if(state.queue.some(q=>q.fileId===f.id)){toast('این فایل از قبل در صف است.');go('queue');return}state.queue.push({id:'q'+(idSeq++),fileId:f.id,added:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}),status:'queued'});renderAll();go('queue');toast('فایل به صف اضافه شد.')}
@@ -496,7 +582,7 @@ function initDiscovery(){renderDevices();$('#ipProto').addEventListener('change'
 
 function wifiHelp(){showModal('راهنمای اتصال Wi‑Fi',`<ol style="padding-right:20px;line-height:2"><li>چاپگر را روشن و به شبکهٔ Wi‑Fi متصل کن؛ اگر مدل پشتیبانی می‌کند، Wi‑Fi Direct را روشن کن.</li><li>گوشی/کامپیوتر را به همان شبکه وصل کن.</li><li>در اندروید به تنظیمات ← اتصالات/تنظیمات بیشتر ← چاپ برو و سرویس چاپ پیش‌فرض یا Mopria را فعال کن (نام منو بسته به دستگاه فرق می‌کند).</li><li>فایل را در این برنامه باز کن و چاپ را بزن؛ چاپگر را از پنجرهٔ چاپ سیستم انتخاب کن.</li></ol><p>اگر چاپگر در فهرست نبود، مدل و قابلیت شبکه/زبان چاپ آن باید بررسی شود.</p>`,[{label:'باشه',action:'closeModal',primary:true}])}
 function openPrintHelp(){showModal('راهنمای چاپ اندروید',`<p>در اندروید، چاپگرهای سازگار با سرویس چاپ سیستم‌عامل یا سرویس‌های چاپ نصب‌شده قابل انتخاب‌اند.</p><p>برای سازگاری گسترده، بهتر است ابتدا مسیر شبکه/Wi‑Fi Direct و سپس سرویس چاپ رسمی/سازگار مدل را آزمایش کنی. USB/OTG و Bluetooth عمومی از این صفحهٔ HTML تضمین نمی‌شوند.</p><p>این فایل می‌تواند محتوای قابل چاپ را آماده کند و پنجرهٔ چاپ را باز کند؛ دسترسی‌های عمیق چاپگر به اپ بومی نیاز دارد.</p>`,[{label:'متوجه شدم',action:'closeModal',primary:true}])}
-function handleAction(btn){const a=btn.dataset.action;const id=btn.dataset.id;switch(a){case'pick':$('#fileInput').click();break;case'go':go(btn.dataset.view);break;case'mode':state.mode=btn.dataset.mode;$$('.mode').forEach(x=>x.classList.toggle('selected',x===btn));$('#dropZone').scrollIntoView({behavior:'smooth',block:'center'});break;case'selectFile':selectFile(id);break;case'removeFile':removeFile(id);break;case'preview':if(!selected())toast('ابتدا فایل انتخاب کن.','error');else{go('studio');renderPreview();toast('پیش‌نمایش به‌روز شد.')}break;case'print':printSelected();break;case'printFile':printFile(id);break;case'addQueue':addSelectedToQueue();break;case'removeQueue':state.queue=state.queue.filter(q=>q.id!==id);renderAll();break;case'clearQueue':state.queue=[];renderAll();toast('صف چاپ پاک شد.');break;case'askAI':{const p=$('#aiPrompt').value.trim();if(!p){toast('درخواستت را بنویس تا تحلیل شود.','error');$('#aiPrompt').focus();return}makeAIResult(p);break}case'prompt':$('#aiPrompt').value=btn.dataset.prompt;$('#aiPrompt').focus();break;case'template':applyTemplate(btn.dataset.template);break;case'closeModal':closeModal();break;case'confirmPrint':{const f=state.files.find(x=>x.id===btn.dataset.value);closeModal();if(f)executePrint(f,currentSettings());break}case'usbRequest':usbRequest();break;case'btRequest':btRequest();break;case'addManual':addManual();break;case'nativeScan':nativeScan('discoverPrinters');break;case'nativeSweep':nativeScan('scanSubnet');break;case'useDevice':useDevice(id);break;case'removeDevice':removeDevice(id);break;case'useSystem':useSystem();break;case'probeDevice':probeDevice(id);break;case'testPage':testPage(id);break;case'bluetoothTest':bluetoothTestPage(id);break;case'usbTest':usbTestPage(id);break;case'wifiHelp':wifiHelp();break;case'openPrintHelp':openPrintHelp();break;case'savePrefs':savePrefs();break;case'exportPrefs':exportPrefs();break;case'clearAll':showModal('حذف فایل‌های این نشست',`<p>همهٔ فایل‌های افزوده‌شده و صف چاپ این نشست پاک می‌شود. این کار برگشت‌پذیر نیست؛ فایل‌های اصلی در حافظهٔ دستگاه حذف نمی‌شوند.</p>`,[{label:'انصراف',action:'closeModal'},{label:'پاک‌کردن همه',action:'confirmClearAll',primary:true}]);break;case'confirmClearAll':clearAll();break;case'resetPrefs':resetPrefs();break}}
+function handleAction(btn){const a=btn.dataset.action;const id=btn.dataset.id;switch(a){case'pick':$('#fileInput').click();break;case'go':go(btn.dataset.view);break;case'mode':state.mode=btn.dataset.mode;$$('.mode').forEach(x=>x.classList.toggle('selected',x===btn));$('#dropZone').scrollIntoView({behavior:'smooth',block:'center'});break;case'selectFile':selectFile(id);break;case'removeFile':removeFile(id);break;case'photoSheet':createPhotoSheet();break;case'preview':if(!selected())toast('ابتدا فایل انتخاب کن.','error');else{go('studio');renderPreview();toast('پیش‌نمایش به‌روز شد.')}break;case'print':printSelected();break;case'printFile':printFile(id);break;case'addQueue':addSelectedToQueue();break;case'removeQueue':state.queue=state.queue.filter(q=>q.id!==id);renderAll();break;case'clearQueue':state.queue=[];renderAll();toast('صف چاپ پاک شد.');break;case'askAI':{const p=$('#aiPrompt').value.trim();if(!p){toast('درخواستت را بنویس تا تحلیل شود.','error');$('#aiPrompt').focus();return}makeAIResult(p);break}case'prompt':$('#aiPrompt').value=btn.dataset.prompt;$('#aiPrompt').focus();break;case'template':applyTemplate(btn.dataset.template);break;case'closeModal':closeModal();break;case'confirmPrint':{const f=state.files.find(x=>x.id===btn.dataset.value);closeModal();if(f)executePrint(f,currentSettings());break}case'usbRequest':usbRequest();break;case'btRequest':btRequest();break;case'addManual':addManual();break;case'nativeScan':nativeScan('discoverPrinters');break;case'nativeSweep':nativeScan('scanSubnet');break;case'useDevice':useDevice(id);break;case'removeDevice':removeDevice(id);break;case'useSystem':useSystem();break;case'probeDevice':probeDevice(id);break;case'testPage':testPage(id);break;case'bluetoothTest':bluetoothTestPage(id);break;case'usbTest':usbTestPage(id);break;case'wifiHelp':wifiHelp();break;case'openPrintHelp':openPrintHelp();break;case'savePrefs':savePrefs();break;case'exportPrefs':exportPrefs();break;case'clearAll':showModal('حذف فایل‌های این نشست',`<p>همهٔ فایل‌های افزوده‌شده و صف چاپ این نشست پاک می‌شود. این کار برگشت‌پذیر نیست؛ فایل‌های اصلی در حافظهٔ دستگاه حذف نمی‌شوند.</p>`,[{label:'انصراف',action:'closeModal'},{label:'پاک‌کردن همه',action:'confirmClearAll',primary:true}]);break;case'confirmClearAll':clearAll();break;case'resetPrefs':resetPrefs();break}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){e.preventDefault();handleAction(b)}});
 $('#fileInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
 const dz=$('#dropZone');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('dragover')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('dragover')}));dz.addEventListener('drop',e=>addFiles(e.dataTransfer?.files));dz.addEventListener('click',e=>{if(!e.target.closest('button'))$('#fileInput').click()});document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{if(!e.target.closest('#dropZone'))e.preventDefault()});
