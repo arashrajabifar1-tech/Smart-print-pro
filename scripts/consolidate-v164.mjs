@@ -96,7 +96,7 @@ await api('/releases/' + currentRelease.id, 'PATCH', {
   name: 'SMART PRINT PRO v1.6.4',
   draft: false,
   prerelease: false,
-  make_latest: true,
+  make_latest: 'true',
   body: releaseBody
 });
 console.log('Promoted v1.6.4 as the current official GitHub release.');
