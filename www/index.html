@@ -126,6 +126,39 @@ h1[tabindex="-1"]:focus{outline:none}
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .disc-row{flex-wrap:wrap}.disc-row .file-actions{flex-wrap:wrap}
 @media(max-width:1000px){.disc-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* SMART PRINT PRO product polish: hierarchy, accessible density and intelligent-preflight surfaces */
+:root{--surface-elevated:rgba(255,255,255,.035);--focus-ring:rgba(101,240,193,.28)}
+.card{box-shadow:0 10px 28px rgba(0,0,0,.055);transition:border-color .18s,box-shadow .18s}
+.card:hover{border-color:rgba(101,240,193,.2);box-shadow:0 14px 32px rgba(0,0,0,.085)}
+.hero{align-items:center;margin-bottom:25px}
+.hero .subline{max-width:720px;line-height:1.9}
+.eyebrow{letter-spacing:.7px}
+.assistant-box{background:linear-gradient(145deg,rgba(112,89,218,.13),rgba(19,33,52,.9));border-color:rgba(154,130,255,.24)}
+.ai-intel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:13px}
+.ai-score-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+.ai-score{width:62px;height:62px;flex:0 0 62px;border-radius:18px;display:grid;place-items:center;background:conic-gradient(var(--mint) calc(var(--score,0)*1%),rgba(140,160,190,.15) 0);position:relative;color:var(--text);font-size:19px;font-weight:900;direction:ltr}
+.ai-score:before{content:"";position:absolute;inset:5px;border-radius:14px;background:var(--surface);z-index:0}
+.ai-score span{position:relative;z-index:1}
+.ai-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.ai-metric{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-elevated);min-width:0}
+.ai-metric small{display:block;color:var(--muted);font-size:10px}
+.ai-metric strong{display:block;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.ai-insight-list{display:grid;gap:7px;margin:10px 0 14px}
+.ai-insight{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:var(--surface-elevated);border:1px solid var(--line);font-size:11px;line-height:1.8;color:var(--soft)}
+.ai-insight:before{content:"✓";color:var(--mint);font-weight:900;flex:0 0 auto}
+.ai-insight.warning:before{content:"!";color:var(--amber)}
+.ai-insight.warning{border-color:rgba(255,200,121,.2)}
+.ai-engine-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(154,130,255,.25);background:rgba(154,130,255,.08);color:var(--purple);padding:5px 9px;border-radius:99px;font-size:10px}
+.printer-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.printer-bank-item{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface-elevated);min-width:0}
+.printer-bank-item strong{display:block;font-size:12px;margin-bottom:4px}
+.printer-bank-item span{font-size:10px;color:var(--muted);line-height:1.7;display:block}
+.identity-confidence{font-size:10px;color:var(--muted);direction:ltr;white-space:nowrap}
+.compatibility-summary{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-elevated);font-size:11px;line-height:1.8;color:var(--soft);margin:12px 0}
+@media(max-width:900px){.ai-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.printer-bank{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero{align-items:flex-start;flex-direction:column}.hero .btn{width:100%}.card{padding:16px}.ai-score{width:54px;height:54px;flex-basis:54px}.printer-bank{grid-template-columns:1fr}.ai-metric-grid{gap:7px}.ai-metric{padding:10px}}
+@media(prefers-reduced-motion:reduce){.card,.btn,.view{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -174,10 +207,10 @@ h1[tabindex="-1"]:focus{outline:none}
   <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>پیش‌نمایش چاپ</h2><p id="previewCaption">یک فایل انتخاب کن تا پیش‌نمایش اینجا ظاهر شود.</p></div><span id="previewBadge" class="badge">بدون فایل</span></div><div class="preview-stage" id="previewStage"><div class="preview-placeholder"><span class="bigicon">▤</span>هنوز فایلی برای نمایش انتخاب نشده است.</div></div></div>
 </section>
 <section class="view" id="view-assistant">
-  <div class="hero"><div><div class="eyebrow"><span class="dot"></span> PRINT COPILOT</div><h1>از خواسته‌ات تا تنظیمات چاپ.</h1><p class="subline">درخواستت را طبیعی بنویس؛ دستیار محلی از روی واژه‌ها تنظیمات مناسب را پیشنهاد می‌دهد.</p></div><span class="badge warn">بدون مدل ابری</span></div>
+  <div class="hero"><div><div class="eyebrow"><span class="dot"></span> PRINT COPILOT</div><h1>از خواسته‌ات تا تنظیمات چاپ.</h1><p class="subline">درخواست چاپ را بنویس؛ موتور هوشمندی محلی تنظیمات، ریسک‌ها و سازگاری چاپگر را بررسی می‌کند.</p></div><span class="badge warn">بدون مدل ابری</span></div>
   <div class="grid assistant-layout">
     <div class="card"><div class="assistant-box"><div class="assistant-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 6.2L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-1.8L12 3Z"/><path d="M19 16v5M16.5 18.5h5"/></svg></div><h2>دستیار هوشمند چاپ</h2><p class="muted" style="font-size:12px;margin-bottom:4px">مثلاً: «گزارش را روی A4، سیاه‌وسفید، دورو و در کمترین تعداد برگ چاپ کن»</p><textarea id="aiPrompt" aria-label="درخواست چاپ" placeholder="چه چیزی می‌خواهی چاپ کنی؟ دستور چاپ را اینجا بنویس…"></textarea><div class="suggestions assistant-presets" aria-label="درخواست‌های آماده"><button class="chip assistant-preset" data-action="prompt" data-prompt="این فایل را روی کاغذ A4، عمودی و با حاشیه استاندارد چاپ کن."><span class="preset-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h7"/></svg></span><span class="preset-label">تنظیم A4</span></button><button class="chip assistant-preset" data-action="prompt" data-prompt="برای صرفه‌جویی در کاغذ، چاپ دورو را پیشنهاد بده و متن را دو ستونه کن."><span class="preset-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 16v4h14v-4"/></svg></span><span class="preset-label">صرفه‌جویی در کاغذ</span></button><button class="chip assistant-preset" data-action="prompt" data-prompt="تنظیمات چاپ سیاه‌وسفید و کیفیت پیش‌نویس را پیشنهاد بده."><span class="preset-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7Z"/><path d="M9 10h.01M15 10h.01M10 14h4"/></svg></span><span class="preset-label">صرفه‌جویی در تونر</span></button><button class="chip assistant-preset" data-action="prompt" data-prompt="فایل را برای چاپ فارسی بررسی کن و حاشیه و جهت مناسب پیشنهاد بده."><span class="preset-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h6M8 16h8"/><path d="m15 11 1 1 2-2"/></svg></span><span class="preset-label">بررسی چاپ فارسی</span></button></div><button class="btn btn-purple assistant-submit" data-action="askAI"><span class="ask-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.2L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-1.8L12 3Z"/><path d="M19 16v5M16.5 18.5h5"/></svg></span><span>تحلیل درخواست و پیشنهاد تنظیمات</span></button></div><div id="aiResult" style="margin-top:16px"><div class="empty"><span class="empty-icon">✧</span>پیشنهادها بعد از تحلیل درخواست اینجا نمایش داده می‌شوند.</div></div></div>
-    <div class="card"><div class="card-head"><div><h2>چه کارهایی انجام می‌دهد؟</h2><p>کمک‌یار قانون‌محور داخل فایل</p></div></div><div class="file-list"><div class="file-item"><div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h7"/></svg></div><div class="file-info"><div class="file-name">تفسیر دستور چاپ</div><div class="file-meta">تشخیص A4، دورو، سیاه‌وسفید، تعداد برگ و جهت</div></div></div><div class="file-item"><div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div><div class="file-info"><div class="file-name">پیشنهاد کم‌هزینه‌تر</div><div class="file-meta">توصیهٔ چاپ چندصفحه‌ای و کیفیت پیش‌نویس</div></div></div><div class="file-item"><div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12"/><path d="m3 5 1.3 1.3L6.5 4M3 12l1.3 1.3L6.5 11M3 19l1.3 1.3L6.5 18"/></svg></div><div class="file-info"><div class="file-name">چک‌لیست قبل از چاپ</div><div class="file-meta">بررسی نوع فایل، سازگاری مسیر و گزینه‌های تنظیمات</div></div></div></div><div class="setting-note">این نسخه به سرویس هوش مصنوعی آنلاین وصل نیست و محتوای PDF را به‌طور معنایی نمی‌خواند. دستیار فعلی دستورها را به‌صورت محلی تحلیل می‌کند؛ برای مدل AI واقعی باید بعداً یک سرویس امن یا مدل روی دستگاه اضافه شود.</div></div>
+    <div class="card"><div class="card-head"><div><h2>چه کارهایی انجام می‌دهد؟</h2><p>موتور تصمیم‌یار آفلاین</p></div></div><div class="file-list"><div class="file-item"><div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h7"/></svg></div><div class="file-info"><div class="file-name">تفسیر دستور چاپ</div><div class="file-meta">تشخیص A4، دورو، سیاه‌وسفید، تعداد برگ و جهت</div></div></div><div class="file-item"><div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div><div class="file-info"><div class="file-name">پیشنهاد کم‌هزینه‌تر</div><div class="file-meta">توصیهٔ چاپ چندصفحه‌ای و کیفیت پیش‌نویس</div></div></div><div class="file-item"><div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12"/><path d="m3 5 1.3 1.3L6.5 4M3 12l1.3 1.3L6.5 11M3 19l1.3 1.3L6.5 18"/></svg></div><div class="file-info"><div class="file-name">چک‌لیست قبل از چاپ</div><div class="file-meta">بررسی نوع فایل، سازگاری مسیر و گزینه‌های تنظیمات</div></div></div></div><div class="setting-note">موتور فعلی بدون اینترنت، دستورهای فارسی/انگلیسی و قابلیت‌های چاپگر را تحلیل می‌کند، امتیاز آمادگی، هشدارهای ناسازگاری و پیشنهاد صرفه‌جویی می‌دهد. این موتور مدل زبانی مولد نیست و محتوای PDF را معنایی نمی‌خواند؛ اتصال به مدل مولد واقعی به سرویس امن و کلید سمت سرور نیاز دارد.</div></div>
   </div>
 </section>
 <section class="view" id="view-queue">
@@ -192,6 +225,15 @@ h1[tabindex="-1"]:focus{outline:none}
 <section class="card soft" aria-labelledby="dUsbT"><h3 id="dUsbT">USB</h3><p class="compat-note">فقط دستگاه‌هایی که قبلاً مجاز شده‌اند خودکار فهرست می‌شوند. شناسایی دستگاه به‌تنهایی به معنی امکان چاپ نیست و به پروتکل یا درایور مناسب نیاز دارد.</p><div class="preview-actions"><button class="btn small" id="btnUsb" data-action="usbRequest">انتخاب دستگاه USB چاپگر</button></div><div id="usbStatus" class="compat-note"></div></section>
 <section class="card soft" aria-labelledby="dBtT"><h3 id="dBtT">Bluetooth</h3><p class="compat-note">کشف BLE به معنی پشتیبانی از چاپ نیست؛ بسیاری از چاپگرها از Bluetooth Classic یا پروفایل اختصاصی استفاده می‌کنند.</p><div class="preview-actions"><button class="btn small" id="btnBt" data-action="btRequest">جست‌وجوی دستگاه Bluetooth</button></div><div id="btStatus" class="compat-note"></div></section>
 <section class="card soft" aria-labelledby="dSysT"><h3 id="dSysT">چاپ سیستم</h3><p class="compat-note">همیشه در دسترس است؛ چاپگر و گزینه‌های نهایی در پنجرهٔ چاپ سیستم‌عامل انتخاب می‌شوند.</p><div class="preview-actions"><button class="btn small" data-action="useSystem">استفاده از چاپ سیستم</button><button class="btn small" data-action="wifiHelp">راهنمای Wi‑Fi</button></div></section>
+</div>
+<div class="card soft" style="margin-top:14px" aria-labelledby="printerBankTitle">
+  <div class="card-head"><div><h2 id="printerBankTitle">بانک شناسایی و سازگاری</h2><p>شناسهٔ USB، نام سازنده، پاسخ IPP و پروفایل بلوتوث به‌صورت جداگانه ارزیابی می‌شوند.</p></div><span class="badge ok">آفلاین</span></div>
+  <div class="printer-bank">
+    <div class="printer-bank-item"><strong>HP · Canon · Epson · Brother</strong><span>تشخیص سازنده از VID؛ مدل دقیق فقط با شناسهٔ محصول یا پاسخ درایور معتبر می‌شود.</span></div>
+    <div class="printer-bank-item"><strong>Samsung ML-1610</strong><span>شناسهٔ 04E8:3268 · زبان SPL2 · آزمون ESC/POS مسدود است.</span></div>
+    <div class="printer-bank-item"><strong>چاپگرهای شبکه</strong><span>خواندن نام مدل، قالب‌های سند، رنگی‌بودن، دورو و وضعیت پذیرش از IPP.</span></div>
+  </div>
+  <p class="compat-note" style="margin-top:12px">این بانک از ادعای پشتیبانی بر اساس نام یا سازنده خودداری می‌کند؛ شناسایی سازنده با تأیید امکان چاپ یکسان نیست.</p>
 </div>
 <h3 style="margin-top:18px">دستگاه‌های پیداشده</h3><div id="deviceList" aria-live="polite"></div></div>
   <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>چاپ از طریق سیستم‌عامل</h2><p>مسیر عمومی برای استفاده با برندها و مدل‌های گوناگون</p></div></div><ol style="padding-right:20px;margin:0;color:var(--muted);font-size:12px;line-height:2.2"><li>چاپگر را روشن کن و با Wi‑Fi یا روش پشتیبانی‌شده به دستگاه متصل کن.</li><li>در اندروید، سرویس چاپ پیش‌فرض یا سرویس سازگار مثل Mopria را در تنظیمات چاپ فعال کن.</li><li>در کامپیوتر، درایور چاپگر و چاپگر را در تنظیمات سیستم‌عامل نصب/اضافه کن.</li><li>در SMART PRINT PRO فایل را انتخاب کن و «چاپ» را بزن؛ سپس چاپگر و گزینه‌های نهایی را در پنجرهٔ سیستم انتخاب کن.</li></ol><div class="setting-note">هیچ صفحهٔ HTML واحدی نمی‌تواند به‌طور قابل‌اعتماد همهٔ چاپگرها را از طریق USB، Bluetooth و Wi‑Fi مستقیماً کنترل کند. این نسخه از مسیر عمومی چاپ مرورگر/سیستم‌عامل استفاده می‌کند و برای اتصال مستقیم واقعی باید ماژول بومی و پشتیبانی پروتکل‌های مشخص به آن اضافه شود.</div><div class="preview-actions"><button class="btn" data-action="openPrintHelp">راهنمای چاپ اندروید</button><button class="btn" data-action="go" data-view="studio">بازگشت به استودیو</button></div></div>
@@ -217,6 +259,7 @@ h1[tabindex="-1"]:focus{outline:none}
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal" tabindex="-1"><div class="modal-head"><h2 id="modalTitle">اطلاعیه</h2><button class="icon-btn" data-action="closeModal" aria-label="بستن">×</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn btn-primary" data-action="closeModal">متوجه شدم</button></div></div></div>
 <script src="./thermal-raster.js"></script>
 <script src="./printer-compat.js"></script>
+<script src="./print-intelligence.js"></script>
 <script>
 'use strict';
 (function(){
@@ -260,7 +303,78 @@ function currentSettings(){const c=$('#copies');const n=clampCopies(c.value);if(
 const norm=s=>String(s).toLowerCase().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0640]/g,'').replace(/[\u200c\u200e\u200f]/g,' ').replace(/\s+/g,' ').trim();
 const RULES=[['paperSize','A5',/\ba5\b|آ ?5|ای ?5/],['paperSize','Letter',/\bletter\b|لتر/],['paperSize','Legal',/\blegal\b|لگال/],['paperSize','A4',/\ba4\b|آ ?4|ای ?4/],['orientation','landscape',/افقی|landscape|چشم ?انداز/],['orientation','portrait',/عمودی|portrait/],['colorMode','bw',/سیاه ?و? ?سفید|تک ?رنگ|black ?(and|&)? ?white|monochrome|grayscale|\bbw\b/],['colorMode','color',/رنگی|\bcolou?r\b/],['sides','duplex',/دو ?رو|دو ?طرف|duplex|double ?sided?|two ?sided?/],['sides','simplex',/یک ?رو|یک ?طرف|simplex|single ?sided?/],['pagesPerSheet','4',/(چهار|4) ?(ستون|صفحه)|4 ?-?up/],['pagesPerSheet','2',/(دو|2) ?(ستون|صفحه)|2 ?-?up|کمترین ?برگ|کاغذ ?کمتر|صرفه ?جویی در کاغذ/],['pagesPerSheet','1',/تک ?ستون/],['marginSize','none',/بی ?حاشیه|بدون ?حاشیه|borderless/],['marginSize','narrow',/حاشیه ?(باریک|کم|کوچک)|narrow/],['marginSize','wide',/حاشیه ?(پهن|زیاد|بزرگ)|wide ?margin/],['marginSize','normal',/حاشیه ?(استاندارد|معمولی|عادی)/],['quality','high',/کیفیت ?(بالا|عالی)|high ?quality/],['quality','draft',/پیش ?نویس|draft|صرفه ?جویی در (تونر|جوهر)|(تونر|جوهر) ?کمتر/],['scaleMode','actual',/اندازه ?(اصلی|واقعی)|actual ?size/],['scaleMode','shrink',/کوچک ?سازی|shrink/],['scaleMode','fit',/متناسب ?با ?صفحه|fit ?to ?page/]];
 function applySettingsFromAI(prompt){const p=norm(prompt),seen=new Set(),diff=[];const apply=(k,v)=>{const before=$('#'+k).value;if(setSetting(k,v)){const now=$('#'+k).value,map=L[k][1];diff.push({label:L[k][0],from:(map&&map[before])||before,to:(map&&map[now])||now})}};RULES.forEach(([k,v,re])=>{if(seen.has(k)||!re.test(p))return;seen.add(k);apply(k,v)});const m=p.match(/(\d{1,3}) ?(?:نسخه|کپی|copies|copy)|(?:تعداد|نسخه|copies) ?:? ?(\d{1,3})/);if(m)apply('copies',clampCopies(m[1]||m[2]));currentSettings();return diff}
-function makeAIResult(prompt){const changes=applySettingsFromAI(prompt);const s=currentSettings();const f=selected();const result=$('#aiResult');result.innerHTML='';const card=node('div','card soft');card.style.cssText='padding:17px;border-color:rgba(101,240,193,.2)';const head=node('div','card-head');const h=node('div');h.append(node('h3','', 'پیشنهاد تنظیمات آماده است'),node('p','muted','این تحلیل محلی و مبتنی بر کلیدواژه‌هاست؛ نه مدل هوش مصنوعی ابری.'));head.appendChild(h);head.appendChild(node('span','badge ok','پیشنهاد محلی'));card.appendChild(head);const rows=[['کاغذ',s.paperSize],['جهت',s.orientation==='landscape'?'افقی':'عمودی'],['رنگ',s.colorMode==='bw'?'سیاه‌وسفید':'رنگی'],['چاپ دو رو',s.sides==='duplex'?'در صورت پشتیبانی':'یک‌رو'],['ستون متن',({1:'تک‌ستونه',2:'دوستونه',4:'چهارستونه'})[s.pagesPerSheet]||s.pagesPerSheet],['حاشیه',({normal:'استاندارد',narrow:'باریک',wide:'پهن',none:'بدون حاشیه (اگر پشتیبانی شود)'})[s.marginSize]],['کیفیت پیشنهادی',({standard:'استاندارد',draft:'پیش‌نویس',high:'بالا'})[s.quality]],['نسخه‌ها',s.copies]];const grid=node('div','settings-grid');grid.style.marginBottom='15px';rows.forEach(([k,v])=>{const cell=node('div','stat');cell.append(node('small','',k),node('div','',String(v)));cell.lastChild.style.cssText='font-size:14px;font-weight:800;margin-top:4px;overflow-wrap:anywhere';grid.appendChild(cell)});card.appendChild(grid);const list=node('div','');list.style.cssText='font-size:12px;color:var(--muted);margin-bottom:13px';if(changes.length){const ul=node('ul');ul.style.cssText='margin:4px 0 0;padding-inline-start:18px';changes.forEach(c=>ul.appendChild(node('li','',`${c.label}: از «${c.from}» به «${c.to}»`)));list.append(node('strong','','تغییرات اعمال‌شده:'),ul)}else list.textContent='تغییر مشخصی از درخواست تشخیص داده نشد؛ تنظیمات فعلی حفظ شده‌اند.';card.appendChild(list);const fNote=node('p','muted',f?`فایل فعال: ${f.name}. ${supportedPreview(f)?'می‌توانی پیش‌نمایش را بررسی کنی.':'برای مشاهده و چاپ، بهتر است ابتدا فایل را به PDF تبدیل کنی.'}`:'هنوز فایلی انتخاب نشده است؛ ابتدا فایل اضافه کن.');fNote.style.fontSize='11px';card.appendChild(fNote);const actions=node('div','preview-actions');const preview=node('button','btn btn-primary','بازبینی پیش‌نمایش');preview.dataset.action='preview';const q=node('button','btn','افزودن فایل به صف');q.dataset.action='addQueue';actions.append(preview,q);card.appendChild(actions);result.appendChild(card);toast('تحلیل محلی انجام شد؛ گزینه‌های چاپ را بازبینی کن.');persist();if(selected())renderPreview()}
+function makeAIResult(prompt){
+  const f=selected();
+  const base=currentSettings();
+  const context={
+    file:f?{name:f.name,ext:f.ext,size:f.size,pageCount:Number(f.pageCount||0)}:null,
+    printer:state.printer
+  };
+  const analysis=SPPPrintIntelligence.analyzeRequest(prompt,base,context);
+  const changes=[];
+  Object.entries(analysis.patch).forEach(([key,value])=>{
+    const previous=base[key];
+    if(setSetting(key,value)){
+      const meta=L[key]||[key];
+      const pretty=v=>meta[1]&&meta[1][v]!==undefined?meta[1][v]:v===true?'فعال':v===false?'غیرفعال':String(v);
+      changes.push({label:meta[0],from:pretty(previous),to:pretty(value)});
+    }
+  });
+  const settings=currentSettings(),result=$('#aiResult');result.replaceChildren();
+  const card=node('div','card soft');card.classList.add('ai-result-card');
+  const head=node('div','ai-intel-head');
+  const scoreWrap=node('div','ai-score-wrap');
+  const score=node('div','ai-score');score.style.setProperty('--score',String(analysis.score));score.appendChild(node('span','',digits(analysis.score)));
+  const title=node('div');title.append(node('h3','','گزارش هوشمند پیش از چاپ'),node('p','muted','تحلیل محلیِ درخواست، فایل و قابلیت چاپگر؛ بدون ارسال سند به سرور.'));
+  scoreWrap.append(score,title);
+  const tag=node('span','ai-engine-tag','موتور محلی · '+digits(analysis.confidence)+'٪ اطمینان تشخیص');
+  head.append(scoreWrap,tag);card.appendChild(head);
+  const metrics=node('div','ai-metric-grid');
+  const metricData=[
+    ['کاغذ',settings.paperSize],
+    ['جهت',settings.orientation==='landscape'?'افقی':'عمودی'],
+    ['رنگ',settings.colorMode==='bw'?'سیاه‌وسفید':'رنگی'],
+    ['تعداد نسخه',settings.copies],
+    ['چاپ',settings.sides==='duplex'?'دورو (در صورت پشتیبانی)':'یک‌رو'],
+    ['کیفیت',({draft:'پیش‌نویس',standard:'استاندارد',high:'بالا'})[settings.quality]||settings.quality],
+    ['حاشیه',({normal:'استاندارد',narrow:'باریک',wide:'پهن',none:'بدون حاشیه'})[settings.marginSize]||settings.marginSize],
+    ['چیدمان متن',({1:'تک‌ستونه',2:'دوستونه',4:'چهارستونه'})[settings.pagesPerSheet]||settings.pagesPerSheet]
+  ];
+  metricData.forEach(([label,value])=>{const m=node('div','ai-metric');m.append(node('small','',label),node('strong','',String(value)));metrics.appendChild(m)});
+  card.appendChild(metrics);
+  if(changes.length){
+    const titleChanges=node('strong','','تغییرات تنظیمات');card.appendChild(titleChanges);
+    const list=node('div','ai-insight-list');
+    changes.forEach(c=>list.appendChild(node('div','ai-insight',c.label+': «'+c.from+'» ← «'+c.to+'»')));
+    card.appendChild(list);
+  }else card.appendChild(node('p','muted','دستور مشخصی برای تغییر تنظیمات تشخیص داده نشد؛ تنظیمات فعلی حفظ شدند.'));
+  const estimate=analysis.estimate;
+  const estimateText=estimate.known
+    ? 'برآورد بر اساس '+digits(estimate.pages)+' صفحهٔ محتوایی و '+digits(estimate.sheets)+' برگ برای '+digits(estimate.copies)+' نسخه است؛ تعداد واقعی به سند و درایور وابسته است.'
+    : 'تعداد صفحات PDF/اسناد در این مرحله قابل اعتماد تشخیص داده نشد؛ برآورد برگ پس از خواندن واقعی سند کامل‌تر می‌شود.';
+  card.appendChild(node('div','compatibility-summary',estimateText));
+  const advice=SPPPrintIntelligence.printerAdvice(state.printer);
+  card.appendChild(node('div','compatibility-summary','وضعیت چاپگر: '+advice.title+' — '+advice.detail));
+  if(analysis.reasons.length){
+    const reasons=node('div','ai-insight-list');
+    analysis.reasons.forEach(x=>reasons.appendChild(node('div','ai-insight',x)));
+    card.appendChild(reasons);
+  }
+  if(analysis.warnings.length){
+    const warnings=node('div','ai-insight-list');
+    analysis.warnings.forEach(x=>warnings.appendChild(node('div','ai-insight warning',x)));
+    card.appendChild(warnings);
+  }
+  if(f)card.appendChild(node('p','muted',supportedPreview(f)?'فایل انتخاب‌شده: '+f.name+' · پیش‌نمایش را قبل از ارسال بررسی کن.':'فایل انتخاب‌شده: '+f.name+' · تبدیل به PDF برای چاپ مطمئن‌تر پیشنهاد می‌شود.'));
+  else card.appendChild(node('p','muted','هنوز فایلی انتخاب نشده؛ پس از افزودن فایل، بررسی پیش از چاپ دقیق‌تر می‌شود.'));
+  const note=node('p','muted','این موتور هوشمندی محلی و قانون‌محور است، نه مدل زبانی مولد؛ PDF را از نظر معنایی نمی‌خواند و هیچ چاپی را بدون تأیید کاربر آغاز نمی‌کند.');
+  note.style.cssText='font-size:10px;line-height:1.9;margin-top:12px';card.appendChild(note);
+  const actions=node('div','preview-actions');
+  const preview=node('button','btn btn-primary','بازبینی پیش‌نمایش');preview.dataset.action='preview';
+  const add=node('button','btn','افزودن فایل به صف');add.dataset.action='addQueue';
+  actions.append(preview,add);card.appendChild(actions);result.appendChild(card);
+  persist();if(f)renderPreview();toast('گزارش محلی پیش از چاپ آماده شد؛ هشدارها را بررسی کن.');
+}
 const PAPER={A4:[210,297],A5:[148,210],Letter:[216,279],Legal:[216,356]},MARG={normal:12,narrow:6,wide:20,none:0};
 function getPrintCSS(s){const sz=PAPER[s.paperSize]?s.paperSize:'A4',o=s.orientation==='landscape'?'landscape':'portrait',m=MARG[s.marginSize]??12,fs=s.quality==='draft'?10:12,font=s.fitPersian?'Tahoma,"Noto Sans Arabic",Arial,sans-serif':'Arial,sans-serif';return `@page{size:${sz} ${o};margin:${m}mm}*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#111}body{font:${fs}pt/1.75 ${font}}img{max-width:100%;height:auto}pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;unicode-bidi:plaintext;orphans:3;widows:3}.pg{break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}.cols{column-gap:8mm}table{border-collapse:collapse;width:100%;font-size:${fs-1}pt}thead{display:table-header-group}tr{break-inside:avoid}th,td{border:1px solid #888;padding:2px 6px;text-align:start;overflow-wrap:anywhere}th{background:#eee}${s.colorMode==='bw'?'html{filter:grayscale(1)}':''}`}
 function pageBox(s){let [w,h]=PAPER[s.paperSize]||PAPER.A4;if(s.orientation==='landscape')[w,h]=[h,w];const m=MARG[s.marginSize]??12;return{w:w-2*m,h:h-2*m-3}}
