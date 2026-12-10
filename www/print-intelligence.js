@@ -42,7 +42,7 @@
   }
   function pageRange(text){
     const t=normalize(text);
-    const m=t.match(/(?:صفحه(?:ها)?|pages?)\\s*[:：]?\\s*(\\d{1,4})\\s*(?:تا|ال[یي]|-|to)\\s*(\\d{1,4})/);
+    const m=t.match(/(?:صفحه(?:ها|ات)?|صفحات|pages?)\\s*[:：]?\\s*(\\d{1,4})\\s*(?:تا|ال[یي]|-|to)\\s*(\\d{1,4})/);
     if(!m)return null;
     const a=Number(m[1]),b=Number(m[2]);
     if(a<1||b<a||b>9999)return null;
