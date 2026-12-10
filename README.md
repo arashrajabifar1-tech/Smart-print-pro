@@ -1,84 +1,110 @@
 # SMART PRINT PRO 1.6.3
 
-نسخهٔ اندرویدی اصلاح‌شدهٔ SMART PRINT PRO با مسیر چاپ مستقیم شبکه‌ای IPP.
+**وضعیت:** پیش‌انتشار عمومی برای آزمایش (GitHub Pre-release)، نه نسخهٔ پایدار نهایی.
 
-## Android APK
-- Capacitor 9.1 Android wrapper.
-- Android launcher icon uses the supplied green printer artwork.
-- Version name: 1.6.3; version code: 163.
-- Build: GitHub Actions `assembleDebug`.
-- Checks: inline JavaScript syntax, UI landmarks, native bridge contract, Node tests, and Android Gradle build.
+<text></text>
 
-## USB ESC/POS (new in 1.6.2 candidate)
-- Adds explicit Android USB permission flow and bulk-OUT transport with bounded 8 MiB jobs and chunked transfers.
-- Adds a test action only for USB printer-class interfaces; it sends ESC/POS bytes and does not claim support for vendor-specific laser languages.
+## دانلود مستقیم اندروید
 
-## Bluetooth SPP (new in 1.6.2 candidate)
-- Lists Android-paired Bluetooth Classic devices.
-- Adds a bounded (1 MiB) RFCOMM SPP transport for paired devices.
-- Adds an explicit ESC/POS test action in the device list; it is only for SPP-compatible ESC/POS printers. A successful transfer confirms bytes were sent, not that paper physically printed.
-- Bluetooth LE devices and vendor-specific Bluetooth profiles are not treated as generic printers.
+- **[دانلود مستقیم فایل APK نسخهٔ 1.6.3](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/download/v1.6.3/SMART-PRINT-PRO-v1.6.3.apk)**
+- [صفحهٔ انتشار و فایل‌های همراه](https://github.com/arashrajabifar1-tech/Smart-print-pro/releases/tag/v1.6.3)
+- [گزارش ساخت و آزمون GitHub Actions](https://github.com/arashrajabifar1-tech/Smart-print-pro/actions)
 
-## 1.6.2 candidate validation
-- Aligns the Capacitor plugin method names with the web discovery adapter for USB, paired Bluetooth, and Android NSD IPP discovery.
-- USB/Bluetooth enumeration is discovery only; no generic USB or Bluetooth print transport is claimed.
-- The generic Android PrintManager fallback remains the supported path for system-compatible printers. Direct Samsung ML-1610 USB printing is not implemented in this candidate.
+فایل APK در Release قرار می‌گیرد تا دانلود آن به Artifact موقت Actions وابسته نباشد. Artifactهای Actions موقت‌اند؛ فایل ضمیمه‌شده به Release تا زمان حذف خود Release باقی می‌ماند.
 
-## Direct printing
-- Adds a native Android WebView bridge for IPP Print-Job and printer capability requests.
-- The native transport accepts only private, link-local, or loopback printer addresses and does not follow redirects.
-- Android network discovery resolves advertised IPP resource paths; manual IPP host/port entry remains available.
-- Direct IPP requires an IPP-capable printer on the same local network. USB and Bluetooth device detection alone does not guarantee a usable print protocol; unsupported printers continue to use Android system printing.
+## نسخه و بستهٔ اندروید
 
-A successful build verifies packaging and compilation, not physical paper output. A real printer on the same network is required for end-to-end validation.
+| مورد | مقدار |
+|---|---|
+| نسخه | 1.6.3 |
+| Android versionCode | 163 |
+| Application ID | `ir.smartprintpro.app` |
+| چارچوب | Capacitor 9.1 |
+| خروجی | Android APK |
+| امضا | Debug signing (آزمایشی) |
+| آیکن | تصویر سبز پرینتر حفظ شده است |
 
-## Build locally
+## قابلیت‌های نسخهٔ 1.6.3
+
+### چاپ مستقیم شبکه‌ای IPP / IPPS
+- کشف سرویس‌های چاپ شبکه از طریق Android NSD، از جمله `_ipp._tcp` و `_ipps._tcp`.
+- امکان وارد کردن دستی میزبان، درگاه و مسیر منبع چاپگر.
+- بررسی قابلیت‌های چاپگر از طریق IPP `Get-Printer-Attributes` و ارسال کار چاپ از طریق `Print-Job`.
+- ارتباط بومی اندروید فقط به نشانی‌های محلی/خصوصی، link-local یا loopback محدود است و redirect را دنبال نمی‌کند.
+- چاپ مستقیم فقط برای چاپگر شبکه‌ای سازگار با IPP/IPPS و قالبی که چاپگر اعلام کرده پشتیبانی می‌شود. در بقیهٔ موارد از Android System Print استفاده کن.
+
+### چیدمان چند عکس در یک برگ
+- چیدمان ۱، ۲، ۴، ۶ یا ۹ عکس در هر برگ.
+- ساخت PDF چندصفحه‌ای به‌صورت محلی؛ تصاویر اضافی به صفحات بعد منتقل می‌شوند و حذف نمی‌شوند.
+- رعایت اندازهٔ کاغذ، جهت، حاشیه، حالت رنگ و کیفیت انتخاب‌شده.
+- سقف‌های محافظتی: حداکثر ۳۶ تصویر، ۶۰ MiB مجموع ورودی، ۲۰ MiB برای هر تصویر، ۵۰ مگاپیکسل برای ابعاد هر تصویر و ۳۰ MiB برای PDF خروجی.
+
+### اتصال USB
+- فهرست‌کردن دستگاه‌های USB، بررسی USB Host و درخواست مجوز اندروید.
+- انتقال خام از مسیر USB bulk-OUT برای دستگاه‌هایی که زبان چاپ آن‌ها با دادهٔ ارسالی سازگار است؛ سقف هر کار ۸ MiB است.
+- این مسیر درایور عمومی برای همهٔ چاپگرها نیست. شناسایی USB به‌تنهایی به معنی سازگاری چاپ نیست.
+- **Samsung ML-1610:** شناسهٔ USB آن به پروتکل اختصاصی Samsung SPL2 نگاشت شده، اما درایور SPL2 در این نسخه وجود ندارد؛ چاپ مستقیم USB این مدل پشتیبانی نمی‌شود.
+
+### Bluetooth Classic SPP
+- نمایش دستگاه‌های جفت‌شدهٔ Bluetooth Classic و ارسال داده از مسیر RFCOMM/SPP برای دستگاه سازگار؛ سقف هر کار ۱ MiB است.
+- مسیر تصویر حرارتی YHK یک قابلیت آزمایشی است؛ تشخیص نام دستگاه فقط یک حدس اولیه است، نه اثبات مدل یا پروتکل.
+- برای YHK، مسیر آزمایشی تصویر تک‌رنگ ۳۸۴ نقطه‌ای وجود دارد. BLE/GATT و چاپ عمومی PDF از این درایور پشتیبانی نمی‌شود.
+- موفقیت انتقال داده به سوکت، اثبات خروج کاغذ چاپ‌شده نیست.
+
+### دستیار و آماده‌سازی چاپ
+- تحلیل آفلاین دستورهای فارسی و انگلیسی برای تنظیمات چاپ.
+- هشدار تعارض تنظیمات و بررسی اولیهٔ قابلیت‌های گزارش‌شدهٔ چاپگر.
+- تخمین تعداد صفحات فقط در مواردی که ساختار PDF قابل خواندن باشد؛ تخمین قطعی برای همهٔ PDFها نیست.
+- منطق دستیار در این مسیر موتور قواعد آفلاین است، نه مدل مولد ابری؛ فایل‌ها در این مسیر برای تحلیل به سرور ارسال نمی‌شوند.
+
+## ساخت و آزمون خودکار
+
+گردش‌کار GitHub Actions این مراحل را اجرا می‌کند:
+1. بررسی نحوی JavaScript و کنترل اجزای رابط و پل بومی.
+2. اجرای آزمون‌های واحد Node.js.
+3. آماده‌سازی پروژهٔ اندروید و همگام‌سازی Capacitor.
+4. ساخت APK با Gradle `assembleDebug`.
+5. بررسی شناسهٔ بسته، versionName، versionCode و امضای APK.
+6. بارگذاری Artifact و انتشار همان APK در Release نسخهٔ پیش‌انتشار 1.6.3.
+
+نتیجهٔ معتبر هر اجرا را در [GitHub Actions](https://github.com/arashrajabifar1-tech/Smart-print-pro/actions) ببین. موفقیت CI یعنی کد و بسته‌سازی از آزمون‌های خودکار عبور کرده‌اند؛ جای آزمایش واقعی روی چاپگر را نمی‌گیرد.
+
+## نصب و سازگاری با نسخهٔ قبلی
+
+> **هشدار مهم:** APK این پیش‌انتشار با کلید Debug امضا می‌شود. یکسان بودن گواهی امضای آن با APK نسخهٔ 1.6.1 هنوز تأیید نشده است؛ بنابراین نصب به‌صورت به‌روزرسانی روی نسخهٔ موجود تضمین‌شده نیست.
+
+- اگر نسخهٔ 1.6.1 روی گوشی اصلی نصب است، فعلاً آن را حذف نکن.
+- برای آزمایش کم‌خطر، APK را روی گوشی دوم یا دستگاهی نصب کن که نسخهٔ قبلی Smart Print Pro روی آن نصب نیست.
+- اگر اندروید خطای ناسازگاری امضا یا `App not installed` نشان داد، برنامهٔ قدیمی را حذف نکن؛ ابتدا باید کلید امضای نسخهٔ قبلی بازیابی شود یا مسیر مهاجرت با پشتیبان‌گیری و رضایت خودت طراحی شود.
+- برای راهنمای مرحله‌به‌مرحله، [راهنمای نصب و عیب‌یابی](docs/INSTALLATION.md) را ببین.
+
+## وضعیت پشتیبانی چاپگرها
+
+| دستگاه / مسیر | وضعیت در 1.6.3 |
+|---|---|
+| چاپگر شبکه‌ای IPP/IPPS | مسیر مستقیم پیاده‌سازی شده؛ نیازمند آزمون با مدل واقعی |
+| چاپگر USB با زبان سازگار با دادهٔ خام/ESC-POS | مسیر bulk-OUT محدود؛ سازگاری باید برای مدل دقیق بررسی شود |
+| Samsung ML-1610 USB | پشتیبانی مستقیم ندارد؛ درایور SPL2 پیاده‌سازی نشده |
+| YHK 061F Bluetooth | مسیر تصویری SPP آزمایشی؛ خروجی فیزیکی هنوز تأیید نشده |
+| سایر دستگاه‌های Bluetooth | صرفاً شناسایی/کشف، مگر پروتکل سازگار مشخص و آزمایش شود |
+| چاپ سیستم اندروید | مسیر جایگزین برای سرویس‌ها و چاپگرهای پشتیبانی‌شده توسط Android |
+
+جزئیات و چک‌لیست آزمون: [Printer validation](docs/PRINTER-VALIDATION.md).
+
+## توسعه
+
+- شاخهٔ توسعه: [`upgrade/smart-print-pro-1.6.3`](https://github.com/arashrajabifar1-tech/Smart-print-pro/tree/upgrade/smart-print-pro-1.6.3)
+- درخواست تغییرات: [PR #3](https://github.com/arashrajabifar1-tech/Smart-print-pro/pull/3)
+- نسخهٔ پایدار تاریخی 1.6.1 حفظ شده است؛ این پیش‌انتشار آن را حذف یا بازنویسی نمی‌کند.
+
+## ساخت محلی
+
 ```bash
 npm install
 npm run check
 npm test
 bash scripts/prepare-android.sh
-cd android && ./gradlew assembleDebug
+cd android && ./gradlew --no-daemon assembleDebug
 ```
 
-
-## USB printer identification safety
-- Identifies USB vendor/product ID `04E8:3268` as Samsung ML-1610 / SPL2.
-- Hides the generic ESC/POS test action for this model; the current build does not implement SPL2 printing.
-- Other USB printer-class devices remain protocol-unverified until their command language is confirmed. USB detection is never treated as proof of print support.
-
-
-## YHK Cat Thermal Printer — experimental Classic SPP path
-- Recognizes paired Bluetooth names matching `YHK-XXXX` or `YHK XXXX` as SPP candidates; this is a heuristic and does not prove the firmware profile.
-- For image files, the experimental renderer converts the image to a 384-dot monochrome raster, applies bounded dithering/blank-row cropping, then sends the YHK-specific start and raster commands over Bluetooth Classic RFCOMM/SPP. The native sender separates and paces the reset/start/raster/feed sequence to match the observed command timing.
-- The device-list test action sends a thermal raster test pattern rather than a generic text-only ESC/POS snippet.
-- BLE/GATT firmware variants, PDFs, and non-image direct jobs are not supported by this experimental driver. Use the Android system print route for other formats.
-- Successful Bluetooth transport only confirms bytes were written to the socket; it does not confirm paper output. Validate the exact YHK 061F hardware before claiming compatibility.
-
-
-
-## Local Print Intelligence and Printer Recognition
-- The offline Print Intelligence engine parses Persian and English print instructions (paper, orientation, color, duplex, margins, quality, copies, and supported text layout), then explains its recommendations.
-- Preflight reports include a conservative readiness score, confidence indicator, compatibility warnings, device-state checks, and sheet estimates only when page counts are known.
-- The USB vendor table recognizes common manufacturer IDs (HP, Canon, Epson, Brother, Samsung) without inventing exact model support. Samsung ML-1610 is an exact SPL2 mapping; other unknown models remain unverified.
-- IPP responses contribute model identity and actual advertised formats/capabilities. Bluetooth device names are treated as candidates only; no protocol is inferred from a generic name.
-- The current assistant is an offline rules engine, not a generative LLM. It does not upload document contents or claim semantic PDF understanding. A true generative AI provider requires a secure server-side integration and a user-configured provider key.
-- Added unit tests for localized command parsing, printer capability warnings, device identity, and conservative protocol classification.
-
-
-## Advanced local preflight and paper-use advisor
-- Detects contradictory instructions (for example, color and monochrome or simplex and duplex) and surfaces a warning instead of silently presenting the result as unambiguous.
-- Offers action-oriented recommendations based on the selected file and reported printer capabilities.
-- Estimates PDF page count only when plain /Type /Page markers can be read from the file. This is a heuristic; compressed object streams and unusual PDFs can produce no estimate or an incomplete estimate.
-- Compares simplex paper use with configured duplex use. Savings are labelled confirmed only when the selected IPP printer explicitly reports automatic duplex capability; no savings claim is made for unknown USB/Bluetooth or system-print paths.
-- The AI label refers to an offline deterministic rules engine, not a trained generative model. Document contents remain on-device in this path.
-- The polish.css stylesheet adds a small responsive finishing layer for the app and recommendation panels and is included in the PWA offline cache.
-
-
-## Multi-photo sheet PDF composer — v1.6.3 candidate
-- Selects all image files already added to the current session and lays them out as 1, 2, 4, 6, or 9 images per paper sheet.
-- Creates a multi-page PDF locally on the device; images overflow to additional pages without being dropped.
-- Honors the selected paper size, orientation, margin, color mode, and draft/standard/high raster quality.
-- Uses a bounded JPEG-in-PDF writer with byte-accurate cross-reference offsets, a maximum of 36 source images, a 60 MiB combined input cap, and a 30 MiB output cap.
-- The PDF can use an IPP path when the printer advertises PDF support; otherwise use Android/system printing. This feature does not imply direct support for every USB or Bluetooth printer language.
-- Automated tests cover pagination, ordering, PDF structure, xref offsets, invalid inputs, and safety limits. Physical print quality and paper output still require a printer test.
+**اصل انتشار:** تا زمان تأیید امضای پایدار و آزمون واقعی دستگاه‌ها، 1.6.3 با برچسب Pre-release باقی می‌ماند و نباید به‌عنوان نسخهٔ پایدار یا سازگار با نصب قبلی معرفی شود.
