@@ -3,7 +3,7 @@ import vm from 'node:vm';
 
 const read = path => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const html = read('www/index.html');
-if (!html.includes('app-version" content="1.6.3"')) throw new Error('Expected app version 1.6.2');
+if (!html.includes('app-version" content="1.6.3"')) throw new Error('Expected app version 1.6.3');
 
 const inlineScripts = [];
 let cursor = 0;
@@ -76,4 +76,4 @@ if (!html.includes('SPPPhotoSheet.paginate(photos,layout)') || !html.includes('S
 if (!photoSheet.includes('buildPdfFromJpegs') || !photoSheet.includes('MAX_IMAGES') || !photoSheet.includes('MAX_PDF_BYTES')) throw new Error('Multi-photo PDF engine safety limits are missing');
 if (!html.includes("case'photoSheet':createPhotoSheet();break")) throw new Error('Photo sheet action is not wired to the UI');
 
-console.log('SMART PRINT PRO 1.6.2: UI, native printer transports, protocol recognition, AI preflight, PDF heuristics and offline cache checks passed.');
+console.log('SMART PRINT PRO 1.6.3: UI, native printer transports, protocol recognition, AI preflight, multi-photo PDF engine and offline cache checks passed.');
