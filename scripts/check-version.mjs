@@ -19,6 +19,14 @@ const install = read('docs/INSTALLATION.md');
 const sw = read('www/sw.js');
 const prepare = read('scripts/prepare-android.sh');
 const workflow = read('.github/workflows/android-apk.yml');
+const printerValidation = read('docs/PRINTER-VALIDATION.md');
+const activeSources = [html, manifest, native, readme, install, printerValidation, sw, workflow];
+const staleLabels = ['2.4.0', '1.6.0', '1.6.1', '1.6.2', '1.6.3', '0.3.1', '0.3.2'];
+for (const oldVersion of staleLabels) {
+  if (activeSources.some(source => source.includes(oldVersion))) {
+    fail('A superseded app version (' + oldVersion + ') remains in an active app, release, or documentation file.');
+  }
+}
 
 const required = [
   [html, '<meta name="app-version" content="' + version + '">', 'HTML app-version meta'],
