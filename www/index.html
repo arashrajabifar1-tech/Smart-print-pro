@@ -276,7 +276,7 @@ h1[tabindex="-1"]:focus{outline:none}
 <script>
 'use strict';
 (function(){
-const $=(s,r=document)=>r.querySelector(s), $=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const APP_VERSION=document.querySelector('meta[name="app-version"]')?.content;
 if(!APP_VERSION)throw new Error('Missing canonical app version metadata');
 const IMG=['png','jpg','jpeg','webp','gif','bmp','svg'],TXT=['txt','md','csv','json','log','html','htm'];
