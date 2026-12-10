@@ -32,3 +32,17 @@ test('locale formatting and print labels remain consistent',()=>{
  assert.equal(i18n.t('صف چاپ','en'),'Print Queue');
  assert.equal(i18n.t('صف چاپ','tr'),'Yazdırma kuyruğu');
 });
+
+test('key screen content is translated in all supported languages',()=>{
+ assert.equal(i18n.t('جهت صفحه','en'),'Page orientation');
+ assert.equal(i18n.t('جهت صفحه','ar'),'اتجاه الصفحة');
+ assert.equal(i18n.t('جهت صفحه','tr'),'Sayfa yönü');
+ assert.equal(i18n.t('کشف mDNS (بومی)','en'),'Discover mDNS (native)');
+ assert.equal(i18n.t('چاپگرهای شبکه','ar'),'طابعات الشبكة');
+ assert.match(i18n.t('ظاهر، رفتار و اطلاعات موقت برنامه را مدیریت کن.','tr'),/uygulamanın görünümünü/i);
+});
+test('translations preserve original text as the source for language changes',()=>{
+ assert.equal(i18n.t('حالت دو رو','en'),'Duplex mode');
+ assert.equal(i18n.t('حالت دو رو','tr'),'Çift taraflı yazdırma');
+ assert.equal(i18n.t('رنگ','fa'),'رنگ');
+});

@@ -70,6 +70,13 @@ const topbar = html.slice(html.indexOf('<header class="topbar">'), html.indexOf(
 if (topbar.includes('data-action="pick"')) throw new Error('Duplicate add-file action remains in the header');
 for (const locale of ["fa:{locale:'fa-IR',dir:'rtl'}","en:{locale:'en-US',dir:'ltr'}","ar:{locale:'ar',dir:'rtl'}","tr:{locale:'tr-TR',dir:'ltr'}"]) if (!i18n.includes(locale)) throw new Error('A supported language or text direction is missing: ' + locale);
 if (!i18n.includes('MutationObserver') || !i18n.includes('spp_language')) throw new Error('Live and persistent language switching is missing');
+
+const translationBlocks = [...i18n.matchAll(/String\.raw`([\s\S]*?)`;/g)].map(match => match[1]);
+const translationKeys = new Set(translationBlocks.flatMap(block => block.split('\n').map(line => line.split('|')[0]).filter(Boolean)));
+const visibleMarkup = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '').replace(/<svg\b[\s\S]*?<\/svg>/gi, '');
+const untranslated = [...visibleMarkup.matchAll(/>([^<>]+)</g)].map(match => match[1].trim()).filter(value => /[\u0600-\u06FF]/.test(value) && !translationKeys.has(value) && !['فارسی','العربية','۰'].includes(value));
+if (untranslated.length) throw new Error('Untranslated Persian UI strings: ' + untranslated.slice(0, 12).join(' | '));
+
 if (!i18nCss.includes('font-weight:950') || !i18nCss.includes('html[dir="ltr"]')) throw new Error('Typography and bidirectional layout styling is incomplete');
 if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
 if (!sw.includes('spp-v' + appVersionCode)) throw new Error('Service worker cache key does not match Android versionCode');
