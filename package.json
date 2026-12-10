@@ -1,10 +1,10 @@
 {
   "name": "smart-print-pro",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check www/app.js && node --check www/ink-saver.js && node --check www/print-core.js && node --check www/sw.js && node scripts/check-html.mjs && node --check www/printer-compat.js && node --check www/thermal-raster.js && node --check www/print-intelligence.js",
+    "check": "node --check www/app.js && node --check www/ink-saver.js && node --check www/print-core.js && node --check www/sw.js && node scripts/check-html.mjs && node --check www/printer-compat.js && node --check www/thermal-raster.js && node --check www/print-intelligence.js && node --check www/photo-sheet.js",
     "test": "node --test tests/*.test.cjs",
     "android": "npx cap sync android"
   },
