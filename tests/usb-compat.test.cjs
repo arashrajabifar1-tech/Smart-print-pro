@@ -9,7 +9,7 @@ test('Samsung ML-1610 exact USB identifier is safely mapped to SPL2',()=>{
 });
 
 test('known USB manufacturers are identified without inventing exact model',()=>{
-  for(const [id,name] of [[0x03f0,'HP'],[0x04a9,'Canon'],[0x04b8,'Epson'],[0x04f9,'Brother']]){
+  for(const [id,name] of [[0x03f0,'HP'],[0x040a,'Kodak'],[0x043d,'Lexmark'],[0x0482,'Kyocera'],[0x04a5,'BenQ'],[0x04a9,'Canon'],[0x04b8,'Epson'],[0x04c8,'Konica'],[0x04f9,'Brother'],[0x0550,'Fuji Xerox'],[0x05ca,'Ricoh']]){
     const r=compat.classifyUsb({vendorId:id,productId:1,printerInterface:true});assert.equal(r.manufacturer,name);assert.equal(r.model,'');assert.equal(r.compatibility,'protocol-unverified');
   }
 });
