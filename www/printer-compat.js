@@ -1,7 +1,7 @@
 (function(root){
   'use strict';
   const SAMSUNG_VENDOR_ID=0x04e8, ML1610_PRODUCT_ID=0x3268;
-  const USB_VENDORS=Object.freeze({0x03f0:'HP',0x04a9:'Canon',0x04b8:'Epson',0x04e8:'Samsung',0x04f9:'Brother'});
+  const USB_VENDORS=Object.freeze({0x03f0:'HP',0x040a:'Kodak',0x043d:'Lexmark',0x04a5:'BenQ',0x04a9:'Canon',0x04b8:'Epson',0x04c8:'Konica',0x04e8:'Samsung',0x04f9:'Brother',0x0482:'Kyocera',0x0550:'Fuji Xerox',0x05ca:'Ricoh'});
   const NETWORK_BRANDS=[
     [/\bhp\b|hewlett[ -]?packard/i,'HP'],[/canon/i,'Canon'],[/epson/i,'Epson'],
     [/brother/i,'Brother'],[/samsung/i,'Samsung'],[/xerox/i,'Xerox'],
