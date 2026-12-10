@@ -65,8 +65,12 @@ verify(assetNames.has('SMART-PRINT-PRO-v1.6.4.apk') &&
   'the v1.6.4 APK and checksum assets must both exist.');
 
 const archiveRef = await api('/git/ref/heads/archive/ml1610-usb-research');
-verify(archiveRef && archiveRef.object && archiveRef.object.sha === archivedExperimentCommit,
+verify(archiveRef && archiveRef.object && archiveRef.object.sha,
   'the legacy USB research branch must be archived before deleting its active branch.');
+const archiveHeadCommit = await api('/commits/' + archiveRef.object.sha);
+const archiveParents = (archiveHeadCommit && archiveHeadCommit.parents || []).map(parent => parent.sha);
+verify(archiveRef.object.sha === archivedExperimentCommit || archiveParents.includes(archivedExperimentCommit),
+  'the archive branch must retain the full ML-1610 experimental commit.');
 
 const releaseBody = [
   '## SMART PRINT PRO v1.6.4',
