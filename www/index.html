@@ -160,6 +160,7 @@ h1[tabindex="-1"]:focus{outline:none}
 @media(max-width:600px){.hero{align-items:flex-start;flex-direction:column}.hero .btn{width:100%}.card{padding:16px}.ai-score{width:54px;height:54px;flex-basis:54px}.printer-bank{grid-template-columns:1fr}.ai-metric-grid{gap:7px}.ai-metric{padding:10px}}
 @media(prefers-reduced-motion:reduce){.card,.btn,.view{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="./polish.css">
 </head>
 <body>
 <div class="app">
@@ -309,8 +310,8 @@ async function makeAIResult(prompt){
   let fileContext=f?{name:f.name,ext:f.ext,size:f.size,pageCount:Number(f.pageCount||0),pageCountEstimated:false}:null;
   if(f&&fileContext.pageCount<=0){
     try{
-      if(IMG.includes(f.ext)){fileContext.pageCount=1;fileContext.pageCountEstimated=true;}
-      else if(TXT.includes(f.ext)&&f.size<=1500000){
+      if(IMG.includes(f.ext)){fileContext.pageCount=1;fileContext.pageCountEstimated=true;fileContext.pageCountSource='image';}
+      else if(f.ext==='pdf'&&f.size<=12*1024*1024){const bytes=await f.file.slice(0,12*1024*1024).arrayBuffer();const raw=new TextDecoder('latin1').decode(bytes);const count=SPPPrintIntelligence.estimatePdfPagesFromText(raw);if(count){fileContext.pageCount=count;fileContext.pageCountEstimated=true;fileContext.pageCountSource='pdf-object-scan';}}else if(TXT.includes(f.ext)&&f.size<=1500000){
         const source=await f.file.slice(0,1500000).text();
         if(f.ext==='csv'){
           const rows=source.split(/\r\n|\n|\r/).filter(x=>x.trim()).length;
@@ -341,7 +342,7 @@ async function makeAIResult(prompt){
   const score=node('div','ai-score');score.style.setProperty('--score',String(analysis.score));score.appendChild(node('span','',digits(analysis.score)));
   const title=node('div');title.append(node('h3','','گزارش هوشمند پیش از چاپ'),node('p','muted','تحلیل محلیِ درخواست، فایل و قابلیت چاپگر؛ بدون ارسال سند به سرور.'));
   scoreWrap.append(score,title);
-  const tag=node('span','ai-engine-tag','موتور محلی · '+digits(analysis.confidence)+'٪ اطمینان تشخیص');
+  const tag=node('span','ai-engine-tag','موتور محلی · '+digits(analysis.coverage)+'٪ پوشش قواعد تشخیص');
   head.append(scoreWrap,tag);card.appendChild(head);
   const metrics=node('div','ai-metric-grid');
   const metricData=[
@@ -367,10 +368,10 @@ async function makeAIResult(prompt){
     ? (estimate.approximate?'برآورد تقریبیِ محلی: ':'برآورد بر اساس تعداد صفحات ثبت‌شده: ')+digits(estimate.pages)+' صفحهٔ محتوایی و حدود '+digits(estimate.sheets)+' برگ برای '+digits(estimate.copies)+' نسخه؛ نتیجهٔ واقعی به فونت، حاشیه و درایور وابسته است.'
     : 'تعداد صفحات PDF در این مرحله قابل اعتماد تشخیص داده نشد؛ PDF را می‌توان در پیش‌نمایش سیستم بررسی کرد.';
   card.appendChild(node('div','compatibility-summary',estimateText));
-  if(estimate.approximate)card.appendChild(node('p','muted','این برآورد از اندازه و متن فایل به دست آمده و شمارش واقعی صفحات خروجی نیست.'));
+  if(estimate.approximate){const note=fileContext&&fileContext.pageCountSource==='pdf-object-scan'?'تخمین PDF از شمارش نشانگرهای سادهٔ صفحه در ساختار قابل‌خواندن فایل به دست آمده است؛ فایل‌های فشرده یا دارای object stream ممکن است قابل‌شمارش نباشند.':'این برآورد از نمونهٔ فایل به دست آمده و شمارش قطعی صفحات خروجی نیست.';card.appendChild(node('p','muted',note));}const paperUse=analysis.paperUse;if(paperUse&&paperUse.known){const text='مصرف کاغذ: حالت یک‌رو حدود '+digits(paperUse.baselineSimplexSheets)+' برگ؛ تنظیم فعلی حدود '+digits(paperUse.configuredSheets)+' برگ. '+(paperUse.duplexSupported?'پشتیبانی دوروی خودکار از IPP تأیید شده و صرفه‌جویی برآوردی '+digits(paperUse.confirmedSavedSheets)+' برگ است.':'صرفه‌جویی دورو قطعی محاسبه نمی‌شود، چون پشتیبانی دوروی خودکار از چاپگر تأیید نشده است.');card.appendChild(node('div','paper-optimization',text));}
   const advice=SPPPrintIntelligence.printerAdvice(state.printer);
   card.appendChild(node('div','compatibility-summary','وضعیت چاپگر: '+advice.title+' — '+advice.detail));
-  if(analysis.reasons.length){
+  if(analysis.recommendations&&analysis.recommendations.length){const recommendations=node('div','ai-recommendations');recommendations.appendChild(node('strong','','پیشنهادهای قابل‌اقدام'));analysis.recommendations.forEach(item=>{const row=node('div','ai-recommendation '+(item.level||'info'));row.append(node('strong','',item.title),node('span','',item.detail));recommendations.appendChild(row)});card.appendChild(recommendations);}if(analysis.reasons.length){
     const reasons=node('div','ai-insight-list');
     analysis.reasons.forEach(x=>reasons.appendChild(node('div','ai-insight',x)));
     card.appendChild(reasons);
