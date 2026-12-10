@@ -206,6 +206,7 @@ h1[tabindex="-1"]:focus{outline:none}
     <div class="card"><div class="card-head"><div><h2>فایل انتخاب‌شده</h2><p id="studioSelectedMeta">هنوز فایلی انتخاب نشده</p></div></div><div id="studioFileList" class="file-list"></div><div class="setting-note">برای چاپ پایدار روی مدل‌های مختلف، فایل PDF را ترجیح بده؛ DOC/DOCX را ابتدا با نرم‌افزار مناسب به PDF تبدیل کن.</div></div>
   </div>
   <div class="card" style="margin-top:16px"><div class="card-head"><div><h2>پیش‌نمایش چاپ</h2><p id="previewCaption">یک فایل انتخاب کن تا پیش‌نمایش اینجا ظاهر شود.</p></div><span id="previewBadge" class="badge">بدون فایل</span></div><div class="preview-stage" id="previewStage"><div class="preview-placeholder"><span class="bigicon">▤</span>هنوز فایلی برای نمایش انتخاب نشده است.</div></div>
+  </div>
   <div class="card photo-sheet-card" style="margin-top:16px">
     <div class="card-head"><div><h2>چیدمان چند عکس در یک برگ</h2><p>همهٔ تصاویر افزوده‌شده را به PDF چندصفحه‌ای و آمادهٔ چاپ تبدیل کن.</p></div><span class="badge">پردازش محلی</span></div>
     <div class="photo-sheet-controls">
@@ -214,7 +215,7 @@ h1[tabindex="-1"]:focus{outline:none}
     </div>
     <div class="setting-note">برای جلوگیری از کندی گوشی، حداکثر ۳۶ تصویر، مجموعاً ۶۰ مگابایت ورودی و ۳۰ مگابایت PDF خروجی مجاز است. خروجی در کیفیت پیش‌نویس، استاندارد یا بالا طبق تنظیمات فعلی ساخته می‌شود.</div>
     <div class="preview-actions"><button class="btn btn-primary" data-action="photoSheet" id="photoSheetButton">ساخت PDF چندعکسی</button><span class="compat-note" id="photoSheetStatus" role="status">برای شروع دست‌کم دو تصویر اضافه کن.</span></div>
-  </div></div>
+  </div>
 </section>
 <section class="view" id="view-assistant">
   <div class="hero"><div><div class="eyebrow"><span class="dot"></span> PRINT COPILOT</div><h1>از خواسته‌ات تا تنظیمات چاپ.</h1><p class="subline">درخواست چاپ را بنویس؛ موتور هوشمندی محلی تنظیمات، ریسک‌ها و سازگاری چاپگر را بررسی می‌کند.</p></div><span class="badge warn">بدون مدل ابری</span></div>
@@ -308,6 +309,7 @@ function renderQueue(){const root=$('#queueList');root.innerHTML='';if(!state.qu
 async function createPhotoSheet(){
   const button=$('#photoSheetButton'),status=$('#photoSheetStatus');
   if(state.photoSheetBusy)return;
+  if(typeof createImageBitmap!=='function'){toast('مرورگر این دستگاه ابزار پردازش تصویر لازم را ندارد.','error');return}
   const photos=state.files.slice().reverse().filter(item=>IMG.includes(item.ext));
   if(photos.length<2){toast('برای ساخت برگهٔ چندعکسی، دست‌کم دو تصویر اضافه کن.','error');return}
   if(photos.length>SPPPhotoSheet.MAX_IMAGES){toast('حداکثر ۳۶ تصویر در هر عملیات مجاز است.','error');return}
