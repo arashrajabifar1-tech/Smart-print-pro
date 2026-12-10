@@ -54,3 +54,13 @@ cd android && ./gradlew assembleDebug
 - The device-list test action sends a thermal raster test pattern rather than a generic text-only ESC/POS snippet.
 - BLE/GATT firmware variants, PDFs, and non-image direct jobs are not supported by this experimental driver. Use the Android system print route for other formats.
 - Successful Bluetooth transport only confirms bytes were written to the socket; it does not confirm paper output. Validate the exact YHK 061F hardware before claiming compatibility.
+
+
+
+## Local Print Intelligence and Printer Recognition
+- The offline Print Intelligence engine parses Persian and English print instructions (paper, orientation, color, duplex, margins, quality, copies, and supported text layout), then explains its recommendations.
+- Preflight reports include a conservative readiness score, confidence indicator, compatibility warnings, device-state checks, and sheet estimates only when page counts are known.
+- The USB vendor table recognizes common manufacturer IDs (HP, Canon, Epson, Brother, Samsung) without inventing exact model support. Samsung ML-1610 is an exact SPL2 mapping; other unknown models remain unverified.
+- IPP responses contribute model identity and actual advertised formats/capabilities. Bluetooth device names are treated as candidates only; no protocol is inferred from a generic name.
+- The current assistant is an offline rules engine, not a generative LLM. It does not upload document contents or claim semantic PDF understanding. A true generative AI provider requires a secure server-side integration and a user-configured provider key.
+- Added unit tests for localized command parsing, printer capability warnings, device identity, and conservative protocol classification.
