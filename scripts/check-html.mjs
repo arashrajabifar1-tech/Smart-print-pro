@@ -10,6 +10,7 @@ const faVersion = appVersion.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d
 const html = read('www/index.html');
 if (!html.includes('app-version\" content=\"' + appVersion + '\"')) throw new Error('HTML app version does not match package.json');
 if (!html.includes('نسخهٔ ' + faVersion)) throw new Error('Visible app version does not match package.json');
+if (!html.includes("v:APP_VERSION") || !html.includes("version:APP_VERSION")) throw new Error('Saved/exported settings must use the canonical app version');
 
 const inlineScripts = [];
 let cursor = 0;
