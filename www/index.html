@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="metaTheme" content="#0b1220">
 <meta name="color-scheme" id="metaScheme" content="dark">
-<meta name="application-name" content="SMART PRINT PRO">\n<meta name="description" content="SMART PRINT PRO 1.6.3: چاپ شبکه‌ای IPP، آماده‌سازی محلی فایل‌ها و ساخت PDF چندعکس.">
-<meta name="app-version" content="1.6.3">
+<meta name="application-name" content="SMART PRINT PRO">\n<meta name="description" content="SMART PRINT PRO 1.6.4: چاپ شبکه‌ای IPP، آماده‌سازی محلی فایل‌ها و ساخت PDF چندعکس.">
+<meta name="app-version" content="1.6.4">
 <script>try{var p=JSON.parse(localStorage.getItem("spp_prefs")||"null"),t=p&&p.appTheme||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
-<title>SMART PRINT PRO v1.6.3 — دستیار هوشمند چاپ</title>
+<title>SMART PRINT PRO v1.6.4 — دستیار هوشمند چاپ</title>
 <style>
 :root{--bg:#0b1220;--bg2:#0e1728;--surface:#111d30;--surface2:#17253a;--surface3:#1c2d44;--line:rgba(180,202,233,.12);--text:#f3f7ff;--muted:#98a9c0;--mint:#65f0c1;--mint-ink:#05271e;--purple:#9a82ff;--amber:#ffc879;--red:#ff8190;--green:#82f4b3;--radius:22px;--shadow:0 18px 50px rgba(0,0,0,.22)}
 :root{--topbar-bg:rgba(11,18,32,.88);--sidebar-bg:rgba(17,29,48,.78);--card-bg:linear-gradient(145deg,rgba(20,34,55,.96),rgba(15,26,44,.96));--card-soft:rgba(17,29,48,.74);--upload-bg:radial-gradient(ellipse at 50% 0,rgba(101,240,193,.08),transparent 70%),rgba(9,20,34,.5);--input-bg:#0b1525;--field-line:rgba(177,197,225,.16);--stage-bg:#0a1322;--toast-bg:#19283e;--modal-bg:#101c2e;--mobnav-bg:rgba(10,17,30,.94);--backdrop:rgba(0,0,0,.68);--assist-bg:linear-gradient(150deg,rgba(112,89,218,.16),rgba(19,33,52,.9));--nav-ink:#a8b7cb;--faint:#71849e;--soft:#c8d4e5;--soft2:#d4deeb;--note-ink:#d9c4a5;--danger-ink:#ffb7c0;--tint-rgb:255,255,255;--glow1:rgba(93,139,255,.12);--glow2:rgba(101,240,193,.07)}
@@ -180,7 +180,7 @@ h1[tabindex="-1"]:focus{outline:none}
   <button class="nav-btn" data-action="go" data-view="templates"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-text">قالب‌های آماده</span></button>
   <button class="nav-btn" data-action="go" data-view="settings"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M2 14h4M10 8h4M18 16h4"/></svg></span><span class="nav-text">تنظیمات</span></button>
   <div class="sidebar-bottom"><strong>✦ چاپ با فکر</strong><p>فایل‌ها را آماده کن، تنظیمات را بررسی کن و از چاپ مستقیم IPP یا سرویس چاپ اندروید استفاده کن.</p></div>
-  <div class="footer-note">نسخهٔ ۱.۶.۳ · چاپ شبکهٔ IPP · PDF چندعکس</div>
+  <div class="footer-note">نسخهٔ ۱.۶.۴ · چاپ شبکهٔ IPP · PDF چندعکس</div>
 </aside>
 <main class="main">
 <section class="view active" id="view-home">
@@ -272,6 +272,7 @@ h1[tabindex="-1"]:focus{outline:none}
 <script src="./thermal-raster.js"></script>
 <script src="./printer-compat.js"></script>
 <script src="./print-intelligence.js"></script>
+<script src="./print-engine.js"></script>
 <script>
 'use strict';
 (function(){
@@ -533,8 +534,33 @@ async function executePrint(f,s){
   const mark=(st,reason,driver)=>{state.queue.forEach(q=>{if(q.fileId===f.id){q.status=st;q.reason=reason||'';q.driver=driver||''}});renderQueue()};
   mark('sending');let job;
   try{job=await buildJob(f,s)}catch(e){mark('failed',reasonText(e));if(e.message==='unsupported')showModal('قالب فایل پشتیبانی مستقیم ندارد',`<p>فایل ${escapeHtml(f.name)} در این نسخه قابل تبدیل مستقیم برای چاپ نیست.</p><p>آن را با برنامهٔ اصلی باز کن و به PDF ذخیره/صادر کن؛ سپس PDF را دوباره وارد کن.</p>`);else toast(reasonText(e),'error');return}
-  const fails=[];
-  for(const d of DRIVERS){if(!d.isAvailable(state.printer))continue;try{const r=await d.print(job,state.printer);mark(r.status,fails.join('؛ '),d.label);if(r.status==='printed')toast(d.id==='ipp'?`کار به چاپگر تحویل شد${r.jobId?' (شمارهٔ کار '+digits(r.jobId)+')':''}؛ پایان چاپ تأیید نمی‌شود.`:d.id==='yhk-spp'?`دادهٔ تصویر به YHK از مسیر Bluetooth SPP ارسال شد (${digits(r.bytesSent||0)} بایت)؛ خروج کاغذ فیزیکی باید بررسی شود.`:'کار چاپ به سرویس چاپ بومی تحویل داده شد.');else toast(fails.length?'چاپ مستقیم ناموفق بود؛ از چاپ سیستم استفاده شد.':state.printer?('چاپ مستقیم به «'+state.printer.name+'» هنوز فعال نیست؛ از پنجرهٔ چاپ سیستم استفاده شد.'):f.ext==='pdf'?'نمایشگر PDF باز شد؛ چاپ را از داخل آن شروع کن.':'پنجرهٔ چاپ سیستم باز شد؛ چاپگر و گزینه‌ها را همان‌جا بررسی کن.');return}catch(e){if(d.id!=='system'){fails.push(d.label+': '+reasonText(e));continue}mark('failed',reasonText(e),d.label);if(e.message==='popup-blocked')showModal('مرورگر پنجره را مسدود کرد','<p>اجازهٔ بازکردن پنجره را بده و دوباره تلاش کن.</p>');else toast(reasonText(e),'error');return}}
+  const plan=window.SPPPrintEngine.createPlan({file:f,printer:state.printer,drivers:DRIVERS});
+  const skipped=plan.skipped.map(x=>x.reason);
+  const failures=[];
+  if(!plan.ready){mark('failed','هیچ مسیر چاپ فعالی در دسترس نیست.');toast('موتور چاپ مسیر قابل اجرا پیدا نکرد.','error');return}
+  for(const route of plan.routes){
+    const d=route.driver;
+    try{
+      const r=await d.print(job,state.printer);
+      const diagnostics=skipped.concat(failures).filter(Boolean);
+      mark(r.status,diagnostics.join('؛ '),d.label);
+      if(r.status==='printed')toast(d.id==='ipp'?`کار به چاپگر تحویل شد${r.jobId?' (شمارهٔ کار '+digits(r.jobId)+')':''}؛ پایان چاپ تأیید نمی‌شود.`:d.id==='yhk-spp'?`دادهٔ تصویر به YHK از مسیر Bluetooth SPP ارسال شد (${digits(r.bytesSent||0)} بایت)؛ خروج کاغذ فیزیکی باید بررسی شود.`:'کار چاپ به سرویس چاپ تحویل داده شد.');
+      else if(r.status==='native-dialog')toast('درخواست چاپ به پنجرهٔ چاپ بومی اندروید تحویل شد.');
+      else if(d.id==='system'){
+        const base=f.ext==='pdf'?'نمایشگر PDF باز شد؛ چاپ را از داخل آن شروع کن.':'پنجرهٔ چاپ سیستم باز شد؛ چاپگر و گزینه‌ها را همان‌جا بررسی کن.';
+        toast(diagnostics.length?'مسیر مستقیم برای این فایل قابل استفاده نبود؛ '+base+' '+diagnostics[0]:state.printer?'چاپ مستقیم برای این چاپگر فعال نیست؛ '+base:base);
+      }else toast('مسیر چاپ اجرا شد.');
+      return;
+    }catch(e){
+      if(d.id!=='system'){failures.push(d.label+': '+reasonText(e));continue}
+      mark('failed',reasonText(e),d.label);
+      if(e.message==='popup-blocked')showModal('مرورگر پنجره را مسدود کرد','<p>اجازهٔ بازکردن پنجره را بده و دوباره تلاش کن.</p>');
+      else toast(reasonText(e),'error');
+      return;
+    }
+  }
+  mark('failed',skipped.concat(failures).join('؛ ')||'هیچ مسیر چاپی قابل اجرا نبود.');
+  toast('هیچ مسیر چاپی موفق نشد. جزئیات را در صف چاپ بررسی کن.','error');
 }
 function printSelected(){printFile(state.selectedId)}
 function addSelectedToQueue(){addToQueue(state.selectedId)}
@@ -583,7 +609,7 @@ const onUsbDisconnect=e=>{if(!e||!e.device)return;const id=usbDev(e.device).id;i
 function initDiscovery(){renderDevices();$('#ipProto').addEventListener('change',()=>{$('#ipPort').placeholder=String(PROTO_PORT[$('#ipProto').value])});['#ipHost','#ipPort'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addManual()}}));const us=$('#usbStatus'),bs=$('#btStatus');if(NB.has('usbDevices'))us.textContent='Android USB Host فعال است؛ دستگاه‌های متصل با شناسه VID/PID فهرست می‌شوند.';else if(navigator.usb&&navigator.usb.getDevices){us.textContent='WebUSB پشتیبانی می‌شود؛ دستگاه‌های مجاز‌شده خودکار فهرست می‌شوند.';navigator.usb.getDevices().then(l=>l.forEach(d=>addDevice(usbDev(d)))).catch(()=>{});if(navigator.usb.addEventListener){navigator.usb.addEventListener('connect',onUsbConnect);navigator.usb.addEventListener('disconnect',onUsbDisconnect)}}else us.textContent='WebUSB در این مرورگر یا محیط موجود نیست (HTTPS و مرورگر مبتنی بر Chromium لازم است).';bs.textContent=NB.has('bluetoothDevices')?'Android Bluetooth Classic: دستگاه‌های جفت‌شده قابل فهرست‌اند؛ برای چاپ مستقیم، پروفایل SPP لازم است.':navigator.bluetooth&&navigator.bluetooth.requestDevice?'Web Bluetooth پشتیبانی می‌شود؛ فقط پس از کلیک شما جست‌وجو انجام می‌شود.':'Web Bluetooth در این مرورگر یا محیط موجود نیست.';window.addEventListener('pagehide',()=>{try{if(navigator.usb&&navigator.usb.removeEventListener){navigator.usb.removeEventListener('connect',onUsbConnect);navigator.usb.removeEventListener('disconnect',onUsbDisconnect)}}catch(e){}});refreshDiscUI()}
 
 function wifiHelp(){showModal('راهنمای اتصال Wi‑Fi',`<ol style="padding-right:20px;line-height:2"><li>چاپگر را روشن و به شبکهٔ Wi‑Fi متصل کن؛ اگر مدل پشتیبانی می‌کند، Wi‑Fi Direct را روشن کن.</li><li>گوشی/کامپیوتر را به همان شبکه وصل کن.</li><li>در اندروید به تنظیمات ← اتصالات/تنظیمات بیشتر ← چاپ برو و سرویس چاپ پیش‌فرض یا Mopria را فعال کن (نام منو بسته به دستگاه فرق می‌کند).</li><li>فایل را در این برنامه باز کن و چاپ را بزن؛ چاپگر را از پنجرهٔ چاپ سیستم انتخاب کن.</li></ol><p>اگر چاپگر در فهرست نبود، مدل و قابلیت شبکه/زبان چاپ آن باید بررسی شود.</p>`,[{label:'باشه',action:'closeModal',primary:true}])}
-function openPrintHelp(){showModal('راهنمای چاپ اندروید',`<p>در اندروید، چاپگرهای سازگار با سرویس چاپ سیستم‌عامل یا سرویس‌های چاپ نصب‌شده قابل انتخاب‌اند.</p><p>برای سازگاری گسترده، بهتر است ابتدا مسیر شبکه/Wi‑Fi Direct و سپس سرویس چاپ رسمی/سازگار مدل را آزمایش کنی. USB/OTG و Bluetooth عمومی از این صفحهٔ HTML تضمین نمی‌شوند.</p><p>این فایل می‌تواند محتوای قابل چاپ را آماده کند و پنجرهٔ چاپ را باز کند؛ دسترسی‌های عمیق چاپگر به اپ بومی نیاز دارد.</p>`,[{label:'متوجه شدم',action:'closeModal',primary:true}])}
+function openPrintHelp(){showModal('موتور چاپ و مسیرهای اتصال',`<p><b>رابط برنامه:</b> HTML/CSS/JavaScript برای نمایش، صف فایل‌ها، پیش‌نمایش و آماده‌سازی محتواست؛ این رابط به‌تنهایی درایور چاپگر نیست.</p><p><b>مغز چاپ:</b> موتور مستقل JavaScript قابلیت فایل و چاپگر را بررسی می‌کند، مسیر سازگار را اولویت‌بندی می‌کند و از ارسال حدسیِ قالب یا پروتکل نامعلوم جلوگیری می‌کند.</p><p><b>لایهٔ بومی Android:</b> در APK، کد Kotlin/Capacitor برای کشف USB و Bluetooth Classic، انتقال محدود USB/SPP و ارتباط IPP شبکه به کار می‌رود. این مسیرها فقط برای پروتکل‌های مشخص و سازگار فعال‌اند.</p><p><b>مسیر عمومی:</b> هرجا درایور مستقیم معتبر وجود نداشته باشد، پنجرهٔ چاپ مرورگر/سیستم‌عامل باز می‌شود تا سرویس نصب‌شده و درایور سازنده انتخاب شوند.</p><p>هیچ ادعای پشتیبانی همگانی برای همهٔ مدل‌ها وجود ندارد؛ برای نمونه Samsung ML-1610 به درایور اختصاصی SPL2 نیاز دارد که هنوز در این نسخه پیاده‌سازی نشده است.</p>`,[{label:'متوجه شدم',action:'closeModal',primary:true}])}
 function handleAction(btn){const a=btn.dataset.action;const id=btn.dataset.id;switch(a){case'pick':$('#fileInput').click();break;case'go':go(btn.dataset.view);break;case'mode':state.mode=btn.dataset.mode;$$('.mode').forEach(x=>x.classList.toggle('selected',x===btn));$('#dropZone').scrollIntoView({behavior:'smooth',block:'center'});break;case'selectFile':selectFile(id);break;case'removeFile':removeFile(id);break;case'photoSheet':createPhotoSheet();break;case'preview':if(!selected())toast('ابتدا فایل انتخاب کن.','error');else{go('studio');renderPreview();toast('پیش‌نمایش به‌روز شد.')}break;case'print':printSelected();break;case'printFile':printFile(id);break;case'addQueue':addSelectedToQueue();break;case'removeQueue':state.queue=state.queue.filter(q=>q.id!==id);renderAll();break;case'clearQueue':state.queue=[];renderAll();toast('صف چاپ پاک شد.');break;case'askAI':{const p=$('#aiPrompt').value.trim();if(!p){toast('درخواستت را بنویس تا تحلیل شود.','error');$('#aiPrompt').focus();return}makeAIResult(p);break}case'prompt':$('#aiPrompt').value=btn.dataset.prompt;$('#aiPrompt').focus();break;case'template':applyTemplate(btn.dataset.template);break;case'closeModal':closeModal();break;case'confirmPrint':{const f=state.files.find(x=>x.id===btn.dataset.value);closeModal();if(f)executePrint(f,currentSettings());break}case'usbRequest':usbRequest();break;case'btRequest':btRequest();break;case'addManual':addManual();break;case'nativeScan':nativeScan('discoverPrinters');break;case'nativeSweep':nativeScan('scanSubnet');break;case'useDevice':useDevice(id);break;case'removeDevice':removeDevice(id);break;case'useSystem':useSystem();break;case'probeDevice':probeDevice(id);break;case'testPage':testPage(id);break;case'bluetoothTest':bluetoothTestPage(id);break;case'usbTest':usbTestPage(id);break;case'wifiHelp':wifiHelp();break;case'openPrintHelp':openPrintHelp();break;case'savePrefs':savePrefs();break;case'exportPrefs':exportPrefs();break;case'clearAll':showModal('حذف فایل‌های این نشست',`<p>همهٔ فایل‌های افزوده‌شده و صف چاپ این نشست پاک می‌شود. این کار برگشت‌پذیر نیست؛ فایل‌های اصلی در حافظهٔ دستگاه حذف نمی‌شوند.</p>`,[{label:'انصراف',action:'closeModal'},{label:'پاک‌کردن همه',action:'confirmClearAll',primary:true}]);break;case'confirmClearAll':clearAll();break;case'resetPrefs':resetPrefs();break}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){e.preventDefault();handleAction(b)}});
 $('#fileInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
