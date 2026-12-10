@@ -2,8 +2,14 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const read = path => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const packageMeta = JSON.parse(read('package.json'));
+const appVersion = packageMeta.version;
+const parts = appVersion.split('.').map(Number);
+const appVersionCode = parts[0] * 100 + parts[1] * 10 + parts[2];
+const faVersion = appVersion.replace(/\\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const html = read('www/index.html');
-if (!html.includes('app-version" content="1.6.4"')) throw new Error('Expected app version 1.6.4');
+if (!html.includes('app-version\" content=\"' + appVersion + '\"')) throw new Error('HTML app version does not match package.json');
+if (!html.includes('نسخهٔ ' + faVersion)) throw new Error('Visible app version does not match package.json');
 
 const inlineScripts = [];
 let cursor = 0;
@@ -37,7 +43,7 @@ const workflow = read('.github/workflows/android-apk.yml');
 
 if (!native.includes('fun ipp(endpoint: String, requestBase64: String)')) throw new Error('Missing native IPP transport');
 if (!native.includes('isSiteLocalAddress') || !native.includes('instanceFollowRedirects = false')) throw new Error('IPP transport must stay LAN-scoped and reject redirects');
-if (!native.includes('SMART-PRINT-PRO/1.6.4') || native.includes('SMART-PRINT-PRO/1.6.1')) throw new Error('Native IPP User-Agent is stale or out of sync with app version');
+if (!native.includes('SMART-PRINT-PRO/' + appVersion)) throw new Error('Native IPP User-Agent is stale or out of sync with package.json');
 if (!activity.includes('addJavascriptInterface(SPPNativeBridge(), "SPPNative")')) throw new Error('Native IPP bridge is not attached to WebView');
 
 for (const method of ['getUsbDevices','requestUsbPermission','sendUsbRaw','getBluetoothDevices','discoverNetworkPrinters','sendBluetoothRaw']) {
@@ -56,9 +62,9 @@ for (const asset of ['./printer-compat.js','./thermal-raster.js','./print-intell
 }
 if (!html.includes('<link rel="stylesheet" href="./polish.css">')) throw new Error('Product polish stylesheet is not linked');
 if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
-if (!sw.includes('spp-v036')) throw new Error('Service worker cache version was not bumped for v1.6.4');
-if (!workflow.includes('prerelease: true') || !workflow.includes('SMART-PRINT-PRO-v1.6.4.apk') || !workflow.includes('SMART-PRINT-PRO-v1.6.4-SHA256SUMS.txt')) throw new Error('v1.6.4 GitHub pre-release asset configuration is incomplete');
-if (html.includes('نسخهٔ ۱.۶.۰') || html.includes('نسخهٔ ۱.۶.۱')) throw new Error('Stale app version remains in visible UI metadata');
+if (!sw.includes('spp-v' + appVersionCode)) throw new Error('Service worker cache key does not match Android versionCode');
+if (!workflow.includes(\"startsWith(github.ref, 'refs/tags/v')\") || !workflow.includes('steps.version.outputs.version') || !workflow.includes('steps.version.outputs.version_code')) throw new Error('GitHub release workflow is not bound to package.json version outputs');
+if (!html.includes('<title>SMART PRINT PRO v' + appVersion)) throw new Error('Visible app title does not match package.json version');
 if (!polish.includes('.ai-recommendation') || !polish.includes('.paper-optimization') || !polish.includes('.photo-sheet-controls')) throw new Error('AI or photo sheet styles are missing');
 
 if (!compat.includes('0x04e8') || !compat.includes('0x3268') || !compat.includes("'samsung-spl2'")) throw new Error('Samsung ML-1610 SPL2 classification is missing');
@@ -82,4 +88,4 @@ if (!html.includes('SPPPhotoSheet.paginate(photos,layout)') || !html.includes('S
 if (!photoSheet.includes('buildPdfFromJpegs') || !photoSheet.includes('MAX_IMAGES') || !photoSheet.includes('MAX_PDF_BYTES')) throw new Error('Multi-photo PDF engine safety limits are missing');
 if (!html.includes("case'photoSheet':createPhotoSheet();break")) throw new Error('Photo sheet action is not wired to the UI');
 
-console.log('SMART PRINT PRO 1.6.4: UI, native printer transports, capability-aware routing engine, protocol recognition, AI preflight, multi-photo PDF engine and offline cache checks passed.');
+console.log('SMART PRINT PRO ' + appVersion + ': UI, native printer transports, capability-aware routing engine, protocol recognition, AI preflight, multi-photo PDF engine and offline cache checks passed.');
