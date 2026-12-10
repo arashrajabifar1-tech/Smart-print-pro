@@ -65,4 +65,4 @@ Limits: up to 36 images, 60 MiB total input, 20 MiB per image, 50 megapixels per
 
 ## Release gates
 
-Do not claim model-level hardware support until the exact model and transport have been physically tested. Do not label the APK as update-compatible with v1.6.1 until both APK signing certificates have been compared and match.
+Do not claim model-level hardware support until the exact model and transport have been physically tested. Do not label the APK as update-compatible with an existing installation until both APK signing certificates have been compared and match.
