@@ -1,4 +1,4 @@
-name: Android debug APK
+name: Android APK
 run-name: SMART PRINT PRO v1.6.3 Android build
 on:
   workflow_dispatch:
@@ -26,25 +26,36 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - run: npm install --no-audit --no-fund
-      - run: npm run check && npm test
-      - run: bash scripts/prepare-android.sh
-      - working-directory: android
+      - name: Run JavaScript checks and unit tests
+        run: npm run check && npm test
+      - name: Prepare Android project
+        run: bash scripts/prepare-android.sh
+      - name: Build Android debug APK
+        working-directory: android
         run: ./gradlew --no-daemon assembleDebug
       - name: Verify APK package metadata and signature
         run: |
+          set -euo pipefail
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          test -s "$APK"
           "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
           "$TOOLS/aapt" dump badging "$APK" | grep -F "package: name='ir.smartprintpro.app' versionCode='163' versionName='1.6.3'"
-      - name: Name the installable APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk SMART-PRINT-PRO-v1.6.3-candidate.apk
-      - uses: actions/upload-artifact@v4
+      - name: Name APK and generate checksum
+        run: |
+          set -euo pipefail
+          cp android/app/build/outputs/apk/debug/app-debug.apk SMART-PRINT-PRO-v1.6.3.apk
+          sha256sum SMART-PRINT-PRO-v1.6.3.apk > SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt
+      - name: Upload temporary Actions artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: SMART-PRINT-PRO-v1.6.3-candidate
-          path: SMART-PRINT-PRO-v1.6.3-candidate.apk
+          name: SMART-PRINT-PRO-v1.6.3-installable
+          path: |
+            SMART-PRINT-PRO-v1.6.3.apk
+            SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
-      - name: Publish GitHub release
+      - name: Publish GitHub pre-release
         if: github.ref == 'refs/heads/release/smart-print-pro-v1.6.3'
         uses: softprops/action-gh-release@v2
         with:
@@ -52,12 +63,32 @@ jobs:
           name: SMART PRINT PRO v1.6.3
           target_commitish: ${{ github.sha }}
           draft: false
-          prerelease: false
+          prerelease: true
           generate_release_notes: false
           body: |
-            SMART PRINT PRO Android APK v1.6.3 candidate with direct LAN IPP printing.
-            The supplied green printer launcher artwork is preserved.
-            Built by GitHub Actions after JavaScript checks, project unit tests, Android preparation, and Gradle assembleDebug.
-            The APK is debug-signed for installation/testing. Direct printing requires a compatible IPP printer on the same local network; other devices may use Android system print.
+            ## SMART PRINT PRO v1.6.3 — Android pre-release
+
+            **Status:** Public pre-release for testing. This is not the final stable release.
+
+            ### What is included
+            - Native LAN IPP/IPPS Print-Job and printer capability probing for compatible network printers.
+            - On-device multi-photo PDF sheets: 1, 2, 4, 6, or 9 images per page with automatic multi-page overflow.
+            - Android USB Host discovery, permission flow, and bounded USB bulk-OUT transport for protocol-compatible devices (not a universal printer driver).
+            - Experimental Bluetooth Classic SPP thermal-image path for selected YHK-style devices.
+            - Offline Persian/English print-instruction analysis and printer preflight warnings.
+            - Original green printer launcher artwork preserved.
+
+            ### Automated validation
+            This release asset is produced only after JavaScript/UI/native-contract checks, the project unit tests, Android preparation, Gradle assembleDebug, and APK package/signature verification succeed. See the Actions run linked from this release.
+
+            ### Important limitations
+            - The APK is debug-signed. Matching signing identity with the historical v1.6.1 APK has not been verified; in-place update compatibility is not guaranteed.
+            - Samsung ML-1610 uses proprietary SPL2. A dedicated SPL2 driver is not included, so direct USB printing for this model is not supported.
+            - YHK Bluetooth printing is experimental. Data transfer does not prove successful paper output.
+            - Physical end-to-end printer tests are not claimed by this automated build.
+
+            Install on a clean test device where possible. Do not uninstall an existing installation until signing compatibility or a deliberate migration path has been verified.
           overwrite_files: true
-          files: SMART-PRINT-PRO-v1.6.3-candidate.apk
+          files: |
+            SMART-PRINT-PRO-v1.6.3.apk
+            SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt
