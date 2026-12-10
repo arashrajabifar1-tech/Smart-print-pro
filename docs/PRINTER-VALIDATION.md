@@ -1,4 +1,4 @@
-# Printer validation — SMART PRINT PRO 1.6.4
+# Printer validation — SMART PRINT PRO 1.7.0
 
 This checklist distinguishes code/transport implementation from verified physical output. A successful Android build or a successful byte transfer is not proof that a printer produced a page.
 

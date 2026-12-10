@@ -6,6 +6,7 @@ const vm=require('node:vm');
 const source=fs.readFileSync(path.join(__dirname,'../www/i18n.js'),'utf8');
 const sandbox={};vm.runInNewContext(source,sandbox,{filename:'i18n.js'});
 const i18n=sandbox.SPPi18n;
+
 test('all supported locales and writing directions',()=>{
  assert.deepEqual(Array.from(i18n.locales),['fa','en','ar','tr']);
  assert.equal(i18n.direction,'rtl');
@@ -13,17 +14,21 @@ test('all supported locales and writing directions',()=>{
  assert.equal(i18n.t('خانه','ar'),'الرئيسية');
  assert.equal(i18n.t('خانه','tr'),'Ana sayfa');
 });
-test('translations can be switched from any existing locale',()=>{
+
+test('translation lookup is reversible across language changes',()=>{
  assert.equal(i18n.t('Home','ar'),'الرئيسية');
  assert.equal(i18n.t('الرئيسية','tr'),'Ana sayfa');
- assert.equal(i18n.t('my-report.pdf','en'),'my-report.pdf');
+ assert.equal(i18n.t('custom-file.pdf','en'),'custom-file.pdf');
 });
-test('dynamic file and size messages are localized',()=>{
+
+test('dynamic file counts and byte units are localized',()=>{
  assert.match(i18n.t('۳ فایل اضافه شد.','en'),/3 file/);
  assert.match(i18n.t('۱۲۴ بایت','en'),/124 bytes/);
+ assert.match(i18n.t('۲ تصویر در ۱ صفحهٔ PDF آماده شد.','tr'),/2 görsel/);
 });
+
 test('locale formatting and print labels remain consistent',()=>{
  assert.equal(i18n.formatNumber(42,'en'),'42');
  assert.equal(i18n.t('صف چاپ','en'),'Print Queue');
- assert.equal(i18n.t('صف چاپ','tr'),'Print Queue'.replace('Print Queue','Print Queue')==='x'?'x':'Print Queue');
+ assert.equal(i18n.t('صف چاپ','tr'),'Yazdırma kuyruğu');
 });

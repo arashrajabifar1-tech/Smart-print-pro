@@ -40,6 +40,8 @@ const photoSheet = read('www/photo-sheet.js');
 const engine = read('www/print-engine.js');
 const sw = read('www/sw.js');
 const polish = read('www/polish.css');
+const i18n = read('www/i18n.js');
+const i18nCss = read('www/i18n.css');
 const workflow = read('.github/workflows/android-apk.yml');
 
 if (!native.includes('fun ipp(endpoint: String, requestBase64: String)')) throw new Error('Missing native IPP transport');
@@ -57,11 +59,18 @@ for (const service of ['_ipp._tcp.','_ipps._tcp.','_printer._tcp.','_pdl-datastr
   if (!plugin.includes(service)) throw new Error('Network discovery is missing ' + service);
 }
 
-for (const asset of ['./printer-compat.js','./thermal-raster.js','./print-intelligence.js','./photo-sheet.js','./print-engine.js']) {
+for (const asset of ['./i18n.js','./printer-compat.js','./thermal-raster.js','./print-intelligence.js','./photo-sheet.js','./print-engine.js']) {
   if (!html.includes('<script src="' + asset + '"></script>')) throw new Error('HTML does not load ' + asset);
   if (!sw.includes(asset)) throw new Error('Offline cache is missing ' + asset);
 }
 if (!html.includes('<link rel="stylesheet" href="./polish.css">')) throw new Error('Product polish stylesheet is not linked');
+if (!html.includes('<link rel="stylesheet" href="./i18n.css">') || !sw.includes("'./i18n.css'")) throw new Error('Multilingual stylesheet is not linked and cached');
+for (const id of ['languageSelect','languageSelectSettings']) if (!html.includes('id="' + id + '"')) throw new Error('Missing language selector: ' + id);
+const topbar = html.slice(html.indexOf('<header class="topbar">'), html.indexOf('</header>'));
+if (topbar.includes('data-action="pick"')) throw new Error('Duplicate add-file action remains in the header');
+for (const locale of ["fa:{locale:'fa-IR',dir:'rtl'}","en:{locale:'en-US',dir:'ltr'}","ar:{locale:'ar',dir:'rtl'}","tr:{locale:'tr-TR',dir:'ltr'}"]) if (!i18n.includes(locale)) throw new Error('A supported language or text direction is missing: ' + locale);
+if (!i18n.includes('MutationObserver') || !i18n.includes('spp_language')) throw new Error('Live and persistent language switching is missing');
+if (!i18nCss.includes('font-weight:950') || !i18nCss.includes('html[dir="ltr"]')) throw new Error('Typography and bidirectional layout styling is incomplete');
 if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
 if (!sw.includes('spp-v' + appVersionCode)) throw new Error('Service worker cache key does not match Android versionCode');
 if (!workflow.includes("startsWith(github.ref, 'refs/tags/v')") || !workflow.includes('steps.version.outputs.version') || !workflow.includes('steps.version.outputs.version_code')) throw new Error('GitHub release workflow is not bound to package.json version outputs');

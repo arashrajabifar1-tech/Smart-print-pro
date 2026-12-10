@@ -3,8 +3,7 @@ run-name: SMART PRINT PRO build — ${{ github.ref_name }}
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'release/**', 'upgrade/**']
-    tags: ['v*']
+    branches: [main]
 permissions:
   contents: write
 concurrency:
@@ -74,11 +73,11 @@ jobs:
             SMART-PRINT-PRO-v${{ steps.version.outputs.version }}-SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
-      - name: Publish GitHub release for version tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish GitHub release for the verified main build
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: v${{ steps.version.outputs.version }}
           name: SMART PRINT PRO v${{ steps.version.outputs.version }}
           target_commitish: ${{ github.sha }}
           draft: false
@@ -103,3 +102,26 @@ jobs:
           files: |
             SMART-PRINT-PRO-v${{ steps.version.outputs.version }}.apk
             SMART-PRINT-PRO-v${{ steps.version.outputs.version }}-SHA256SUMS.txt
+
+      - name: Remove superseded stable releases and tags
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: \${{ github.token }}
+          CURRENT_VERSION: v\${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          echo "Keeping \${CURRENT_VERSION}; deleting only older stable vX.Y.Z releases after the new APK was published."
+          mapfile -t OLD_RELEASES < <(gh release list --repo "\${GITHUB_REPOSITORY}" --limit 100 --json tagName --jq '.[].tagName' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)
+          for tag in "\${OLD_RELEASES[@]}"; do
+            if [[ "$tag" != "$CURRENT_VERSION" ]]; then
+              echo "Removing superseded release $tag"
+              gh release delete "$tag" --repo "\${GITHUB_REPOSITORY}" --yes --cleanup-tag
+            fi
+          done
+          mapfile -t OLD_TAGS < <(gh api --paginate "repos/\${GITHUB_REPOSITORY}/git/matching-refs/tags" --jq '.[].ref' | sed 's#^refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)
+          for tag in "\${OLD_TAGS[@]}"; do
+            if [[ "$tag" != "$CURRENT_VERSION" ]]; then
+              echo "Removing obsolete stable tag $tag"
+              gh api --method DELETE "repos/\${GITHUB_REPOSITORY}/git/refs/tags/\${tag}" || true
+            fi
+          done
