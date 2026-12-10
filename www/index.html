@@ -313,10 +313,10 @@ async function makeAIResult(prompt){
       else if(TXT.includes(f.ext)&&f.size<=1500000){
         const source=await f.file.slice(0,1500000).text();
         if(f.ext==='csv'){
-          const rows=source.split(/\\r\\n|\\n|\\r/).filter(x=>x.trim()).length;
+          const rows=source.split(/\r\n|\n|\r/).filter(x=>x.trim()).length;
           fileContext.pageCount=Math.max(1,Math.ceil(rows/34));
         }else{
-          const forced=source.split('\\f').filter(x=>x.trim()).length;
+          const forced=source.split('\f').filter(x=>x.trim()).length;
           fileContext.pageCount=forced>1?forced:Math.max(1,Math.ceil(source.length/2200));
         }
         fileContext.pageCountEstimated=true;
