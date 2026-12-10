@@ -1,11 +1,11 @@
-# SMART PRINT PRO 1.6.2
+# SMART PRINT PRO 1.6.3
 
 نسخهٔ اندرویدی اصلاح‌شدهٔ SMART PRINT PRO با مسیر چاپ مستقیم شبکه‌ای IPP.
 
 ## Android APK
 - Capacitor 9.1 Android wrapper.
 - Android launcher icon uses the supplied green printer artwork.
-- Version name: 1.6.2; version code: 162.
+- Version name: 1.6.3; version code: 163.
 - Build: GitHub Actions `assembleDebug`.
 - Checks: inline JavaScript syntax, UI landmarks, native bridge contract, Node tests, and Android Gradle build.
 
@@ -73,3 +73,12 @@ cd android && ./gradlew assembleDebug
 - Compares simplex paper use with configured duplex use. Savings are labelled confirmed only when the selected IPP printer explicitly reports automatic duplex capability; no savings claim is made for unknown USB/Bluetooth or system-print paths.
 - The AI label refers to an offline deterministic rules engine, not a trained generative model. Document contents remain on-device in this path.
 - The polish.css stylesheet adds a small responsive finishing layer for the app and recommendation panels and is included in the PWA offline cache.
+
+
+## Multi-photo sheet PDF composer — v1.6.3 candidate
+- Selects all image files already added to the current session and lays them out as 1, 2, 4, 6, or 9 images per paper sheet.
+- Creates a multi-page PDF locally on the device; images overflow to additional pages without being dropped.
+- Honors the selected paper size, orientation, margin, color mode, and draft/standard/high raster quality.
+- Uses a bounded JPEG-in-PDF writer with byte-accurate cross-reference offsets, a maximum of 36 source images, a 60 MiB combined input cap, and a 30 MiB output cap.
+- The PDF can use an IPP path when the printer advertises PDF support; otherwise use Android/system printing. This feature does not imply direct support for every USB or Bluetooth printer language.
+- Automated tests cover pagination, ordering, PDF structure, xref offsets, invalid inputs, and safety limits. Physical print quality and paper output still require a printer test.
