@@ -6,7 +6,7 @@ const packageMeta = JSON.parse(read('package.json'));
 const appVersion = packageMeta.version;
 const parts = appVersion.split('.').map(Number);
 const appVersionCode = parts[0] * 100 + parts[1] * 10 + parts[2];
-const faVersion = appVersion.replace(/\\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const faVersion = appVersion.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const html = read('www/index.html');
 if (!html.includes('app-version\" content=\"' + appVersion + '\"')) throw new Error('HTML app version does not match package.json');
 if (!html.includes('نسخهٔ ' + faVersion)) throw new Error('Visible app version does not match package.json');
