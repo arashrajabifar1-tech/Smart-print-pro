@@ -20,9 +20,10 @@ test('economy intent suggests duplex and draft without overriding explicit color
 });
 
 test('image intent suggests high quality and supports page layout parsing',()=>{
-  const r=ai.analyzeRequest('عکس را با کیفیت بالا و ۲ صفحه در هر برگ چاپ کن',{quality:'standard',pagesPerSheet:'1'});
+  const r=ai.analyzeRequest('عکس را با کیفیت بالا و متن را دوستونه چاپ کن',{quality:'standard',pagesPerSheet:'1'});
   assert.equal(r.settings.quality,'high');
   assert.equal(r.settings.pagesPerSheet,'2');
+  assert.ok(r.reasons.some(x=>x.includes('فایل‌های متنی')));
 });
 
 test('unsafe unsupported page range and booklet claims are disclosed',()=>{
