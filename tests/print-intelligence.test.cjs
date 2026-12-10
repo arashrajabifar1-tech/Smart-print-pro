@@ -42,6 +42,8 @@ test('preflight scores device state, format, color and duplex support',()=>{
   assert.ok(r.warnings.some(x=>x.includes('دورو')));
   assert.ok(r.warnings.some(x=>x.includes('PDF')));
   assert.equal(r.estimate.sheets,5);
+  assert.equal(r.paperUse.confirmedSheets,10);
+  assert.equal(r.paperUse.confirmedSavedSheets,0);
 });
 
 test('text columns never reduce the calculated physical paper count',()=>{
@@ -60,4 +62,42 @@ test('page range parser rejects invalid ranges',()=>{
 test('Samsung and YHK printer advice is precise and conservative',()=>{
   assert.equal(ai.printerAdvice({driverFamily:'samsung-spl2'}).level,'warning');
   assert.equal(ai.printerAdvice({driverFamily:'yhk-spp-candidate'}).level,'experimental');
+});
+
+test('contradictory user instructions are detected and lower the preflight score',()=>{
+  const conflicts=ai.detectIntentConflicts('چاپ رنگی و سیاه‌وسفید، هم دورو و هم یک‌رو، آ4 و آ5');
+  assert.ok(conflicts.some(x=>x.key==='colorMode'));
+  assert.ok(conflicts.some(x=>x.key==='sides'));
+  assert.ok(conflicts.some(x=>x.key==='paperSize'));
+  const r=ai.analyzeRequest('چاپ رنگی و سیاه‌وسفید',{colorMode:'color'},{file:{ext:'pdf',size:500,pageCount:2}});
+  assert.ok(r.warnings.some(x=>x.includes('تعارض')));
+  assert.ok(r.score<95);
+  assert.equal(r.recommendations[0].level,'warning');
+});
+
+test('PDF page estimate counts uncompressed page objects but excludes the Pages tree',()=>{
+  const pdf='%PDF-1.4\n1 0 obj << /Type /Pages /Count 2 >> endobj\n2 0 obj << /Type /Page >> endobj\n3 0 obj << /Type /Page /Parent 1 0 R >> endobj';
+  assert.equal(ai.estimatePdfPagesFromText(pdf),2);
+  assert.equal(ai.estimatePdfPagesFromText('%PDF-1.7\n/Type /Pages /Count 99'),null);
+  assert.equal(ai.estimatePdfPagesFromText(''),null);
+});
+
+test('paper savings are called confirmed only when IPP advertises duplex support',()=>{
+  const file={ext:'pdf',size:1000,pageCount:5};
+  const supported=ai.analyzeRequest('چاپ دورو',{sides:'duplex',copies:'2'},{file,printer:{protocol:'ipp',ipp:{duplex:true,formats:['application/pdf'],accepting:true,stateNum:3}}});
+  assert.equal(supported.paperUse.baselineSimplexSheets,10);
+  assert.equal(supported.paperUse.configuredSheets,6);
+  assert.equal(supported.paperUse.confirmedSheets,6);
+  assert.equal(supported.paperUse.confirmedSavedSheets,4);
+  const unknown=ai.analyzeRequest('چاپ دورو',{sides:'duplex',copies:'2'},{file,printer:{protocol:'ipp',ipp:{formats:['application/pdf'],accepting:true,stateNum:3}}});
+  assert.equal(unknown.paperUse.confirmedSheets,10);
+  assert.equal(unknown.paperUse.confirmedSavedSheets,0);
+  assert.ok(unknown.recommendations.some(x=>x.title==='دورو هنوز تأیید نشده'));
+});
+
+test('recommendations do not claim direct Samsung or YHK document support',()=>{
+  const samsung=ai.analyzeRequest('چاپ کن',{},{file:{ext:'pdf',size:1000,pageCount:1},printer:{protocol:'usb',driverFamily:'samsung-spl2'}});
+  assert.ok(samsung.recommendations.some(x=>x.title==='درایور اختصاصی لازم است'));
+  const yhk=ai.analyzeRequest('چاپ کن',{},{file:{ext:'pdf',size:1000,pageCount:1},printer:{protocol:'bluetooth',driverFamily:'yhk-spp-candidate'}});
+  assert.ok(yhk.recommendations.some(x=>x.title==='قالب مناسب چاپ حرارتی'));
 });
