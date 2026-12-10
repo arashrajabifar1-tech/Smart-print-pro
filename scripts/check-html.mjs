@@ -73,7 +73,7 @@ if (!i18n.includes('MutationObserver') || !i18n.includes('spp_language')) throw 
 if (!i18nCss.includes('font-weight:950') || !i18nCss.includes('html[dir="ltr"]')) throw new Error('Typography and bidirectional layout styling is incomplete');
 if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
 if (!sw.includes('spp-v' + appVersionCode)) throw new Error('Service worker cache key does not match Android versionCode');
-if (!workflow.includes("startsWith(github.ref, 'refs/tags/v')") || !workflow.includes('steps.version.outputs.version') || !workflow.includes('steps.version.outputs.version_code')) throw new Error('GitHub release workflow is not bound to package.json version outputs');
+if (!workflow.includes("github.ref == 'refs/heads/main'") || !workflow.includes('tag_name: v${{ steps.version.outputs.version }}') || !workflow.includes('steps.version.outputs.version') || !workflow.includes('steps.version.outputs.version_code')) throw new Error('GitHub release workflow must publish the canonical package version from the verified main build');
 if (!html.includes('<title>SMART PRINT PRO v' + appVersion)) throw new Error('Visible app title does not match package.json version');
 if (!polish.includes('.ai-recommendation') || !polish.includes('.paper-optimization') || !polish.includes('.photo-sheet-controls')) throw new Error('AI or photo sheet styles are missing');
 
