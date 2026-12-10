@@ -359,7 +359,7 @@ async function createPhotoSheet(){
           ctx.strokeStyle='#d9e0e8';ctx.lineWidth=Math.max(1,Math.round(pxPerMm*.2));ctx.strokeRect(x+.5,y+.5,cellW-1,cellH-1);
         }finally{if(typeof bitmap.close==='function')bitmap.close()}
       }
-      const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('jpeg-encode-failed')),'image/jpeg',settings.quality==='draft'?.82:settings.quality==='high'?.94:.9));
+      const jpeg=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('jpeg-encode-failed')),'image/jpeg',settings.quality==='draft' ? 0.82 : settings.quality==='high' ? 0.94 : 0.9));
       pdfPages.push({jpegBytes:new Uint8Array(await jpeg.arrayBuffer()),width:canvasWidth,height:canvasHeight});
       canvas.width=1;canvas.height=1;
     }
