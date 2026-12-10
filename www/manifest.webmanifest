@@ -1,7 +1,7 @@
 {
   "name": "Smart Print Pro",
   "short_name": "Smart Print",
-  "description": "SMART PRINT PRO 1.6.3 — network IPP printing, local print preparation, and multi-photo PDF sheets.",
+  "description": "SMART PRINT PRO 1.6.4 — capability-aware print routing, native Android printer transports, and multi-photo PDF sheets.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
