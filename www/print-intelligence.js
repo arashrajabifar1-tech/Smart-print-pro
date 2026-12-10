@@ -54,10 +54,10 @@
       if(re.test(t)&&!(key in patch)){patch[key]=value;matched.push(key);}
     }
     const copies=parseCopies(t);if(copies!==null){patch.copies=String(copies);matched.push('copies')}
-    const nup=t.match(/(?:هر\s*برگ|در\s*یک\s*برگ|pages?\s*per\s*sheet|n\s*[- ]?up)\s*[:：]?\s*([124])/);
-    const nup2=t.match(/([124])\s*(?:صفحه)\s*(?:در|تو)\s*(?:هر\s*)?برگ/);
-    const nupValue=nup?nup[1]:nup2?nup2[1]:null;
-    if(nupValue){patch.pagesPerSheet=nupValue;matched.push('pagesPerSheet');reasons.push('چیدمان چندصفحه‌ای فقط برای محتوای متنی/قالب‌های پشتیبانی‌شده اعمال می‌شود؛ صفحه‌بندی PDF ممکن است به برنامهٔ نمایش‌دهنده وابسته باشد.')}
+    const columnMatch=t.match(/(?:متن\s*(?:را\s*)?)?(تک|دو|چهار|1|2|4)\s*(?:ستونه|ستون|column)/);
+    const columnWords={تک:'1',دو:'2',چهار:'4'};
+    const columnValue=columnMatch?(columnWords[columnMatch[1]]||columnMatch[1]):null;
+    if(columnValue){patch.pagesPerSheet=columnValue;matched.push('pagesPerSheet');reasons.push('چیدمان ستون‌ها فقط روی فایل‌های متنی اعمال می‌شود و به معنی چند صفحه در یک برگ نیست.')}
     if(/صرفه\s*جویی|کمترین\s*کاغذ|کاغذ\s*کمتر|eco|save\s*paper/.test(t)){
       if(!('sides'in patch)){patch.sides='duplex';matched.push('sides')}
       if(!('quality'in patch)){patch.quality='draft';matched.push('quality')}
@@ -99,15 +99,15 @@
     if(patch.sides==='duplex')reasons.push('چاپ دورو به‌عنوان تنظیم پیشنهادی ثبت شد؛ در صورت نبود واحد دورو باید دستی انجام شود.');
     if(patch.colorMode==='bw')reasons.push('حالت سیاه‌وسفید برای کاهش مصرف رنگ انتخاب شد.');
     const pageCount=Number(file&&file.pageCount||0);
-    const copies=Number(merged.copies||1),sides=merged.sides==='duplex'?2:1,nup=Math.max(1,Number(merged.pagesPerSheet||1));
-    const sheets=pageCount>0?Math.ceil(pageCount/(sides*nup))*copies:null;
+    const copies=Number(merged.copies||1),sides=merged.sides==='duplex'?2:1,columns=Math.max(1,Number(merged.pagesPerSheet||1));
+    const sheets=pageCount>0?Math.ceil(pageCount/sides)*copies:null;
     const estimatedPages=pageCount>0?pageCount*copies:null;
     const confidence=Math.min(98,Math.max(35,45+matched.length*8+(file?8:0)+(printer?8:0)));
     return {
       settings:merged,patch,matched:[...new Set(matched)],reasons,warnings,
       score:Math.max(0,Math.min(100,score)),confidence,
       pageRange:range,
-      estimate:{pages:estimatedPages,sheets,known:pageCount>0,copies,sidesPerSheet:sides,layoutPerSheet:nup},
+      estimate:{pages:estimatedPages,sheets,known:pageCount>0,copies,sidesPerSheet:sides,textColumns:columns},
       engine:'local-rules-v2'
     };
   }
