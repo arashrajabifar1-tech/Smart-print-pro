@@ -32,6 +32,7 @@ const intelligence = read('www/print-intelligence.js');
 const photoSheet = read('www/photo-sheet.js');
 const sw = read('www/sw.js');
 const polish = read('www/polish.css');
+const workflow = read('.github/workflows/android-apk.yml');
 
 if (!native.includes('fun ipp(endpoint: String, requestBase64: String)')) throw new Error('Missing native IPP transport');
 if (!native.includes('isSiteLocalAddress') || !native.includes('instanceFollowRedirects = false')) throw new Error('IPP transport must stay LAN-scoped and reject redirects');
@@ -55,6 +56,7 @@ for (const asset of ['./printer-compat.js','./thermal-raster.js','./print-intell
 if (!html.includes('<link rel="stylesheet" href="./polish.css">')) throw new Error('Product polish stylesheet is not linked');
 if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
 if (!sw.includes('spp-v035')) throw new Error('Service worker cache version was not bumped for v1.6.3');
+if (!workflow.includes('prerelease: true') || !workflow.includes('SMART-PRINT-PRO-v1.6.3.apk') || !workflow.includes('SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt')) throw new Error('v1.6.3 GitHub pre-release asset configuration is incomplete');
 if (html.includes('نسخهٔ ۱.۶.۰') || html.includes('نسخهٔ ۱.۶.۱')) throw new Error('Stale app version remains in visible UI metadata');
 if (!polish.includes('.ai-recommendation') || !polish.includes('.paper-optimization') || !polish.includes('.photo-sheet-controls')) throw new Error('AI or photo sheet styles are missing');
 
