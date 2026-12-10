@@ -1,5 +1,5 @@
 name: Android APK
-run-name: SMART PRINT PRO v1.6.4 Android build
+run-name: SMART PRINT PRO v1.6.4 — Engine validation and pre-release
 on:
   workflow_dispatch:
   push:
