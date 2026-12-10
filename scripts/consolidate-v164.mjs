@@ -123,12 +123,4 @@ for (const branch of oldBranches) {
   }
 }
 
-await api('', 'PATCH', {
-  description: 'SMART PRINT PRO v1.6.4 — capability-aware Android printer app with a web/PWA interface.',
-  homepage: 'https://github.com/' + ownerRepo + '/releases/latest'
-});
-await api('/topics', 'PUT', {
-  names: ['smart-print-pro', 'android', 'printer', 'printing', 'ipp', 'capacitor', 'pwa']
-});
-
 console.log('Consolidation complete. main is canonical; historical commits remain in Git; ML-1610 USB research remains in archive/ml1610-usb-research.');
