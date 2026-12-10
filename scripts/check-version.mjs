@@ -5,12 +5,12 @@ const read = file => fs.readFileSync(path.resolve(file), 'utf8');
 const fail = message => { throw new Error('[version-check] ' + message); };
 const pkg = JSON.parse(read('package.json'));
 const version = String(pkg.version || '');
-const match = version.match(/^(\\d+)\\.(\\d+)\\.(\\d+)$/);
+const match = version.match(/^(\d+)\.(\d+)\.(\d+)$/);
 if (!match) fail('package.json must contain a stable semantic version.');
 
 const major = Number(match[1]), minor = Number(match[2]), patch = Number(match[3]);
 const versionCode = major * 100 + minor * 10 + patch;
-const fa = value => String(value).replace(/\\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const fa = value => String(value).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const html = read('www/index.html');
 const manifest = read('www/manifest.webmanifest');
 const native = read('android-native/SPPNativeBridge.kt');
