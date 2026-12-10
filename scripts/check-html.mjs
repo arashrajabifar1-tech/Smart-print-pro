@@ -40,6 +40,10 @@ if(!html.includes('SPPPrintIntelligence.analyzeRequest(prompt,base,context)')) t
 if(!html.includes('ai-score') || !html.includes('ai-insight warning')) throw new Error('AI preflight visual report is missing');
 if(!html.includes('بانک شناسایی و سازگاری')) throw new Error('Printer identification bank UI is missing');
 if(!intelligence.includes('printerAdvice') || !intelligence.includes('confidence')) throw new Error('Printer-aware preflight analysis is incomplete');
+const serviceWorker=fs.readFileSync(new URL('../www/sw.js',import.meta.url),'utf8');
+for(const asset of ['./printer-compat.js','./thermal-raster.js','./print-intelligence.js']) if(!serviceWorker.includes(asset)) throw new Error('Offline cache is missing '+asset);
+if(!serviceWorker.includes('spp-v032')) throw new Error('Service worker cache version was not bumped');
+
 
 
 console.log('HTML v1.6.2: inline JavaScript syntax, core UI, and Capacitor discovery contract checks passed.');
