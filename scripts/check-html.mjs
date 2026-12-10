@@ -30,6 +30,7 @@ const compat = read('www/printer-compat.js');
 const thermal = read('www/thermal-raster.js');
 const intelligence = read('www/print-intelligence.js');
 const sw = read('www/sw.js');
+const polish = read('www/polish.css');
 
 if (!native.includes('fun ipp(endpoint: String, requestBase64: String)')) throw new Error('Missing native IPP transport');
 if (!native.includes('isSiteLocalAddress') || !native.includes('instanceFollowRedirects = false')) throw new Error('IPP transport must stay LAN-scoped and reject redirects');
@@ -49,7 +50,10 @@ for (const asset of ['./printer-compat.js','./thermal-raster.js','./print-intell
   if (!html.includes('<script src="' + asset + '"></script>')) throw new Error('HTML does not load ' + asset);
   if (!sw.includes(asset)) throw new Error('Offline cache is missing ' + asset);
 }
-if (!sw.includes('spp-v032')) throw new Error('Service worker cache version was not bumped');
+if (!html.includes('<link rel="stylesheet" href="./polish.css">')) throw new Error('Product polish stylesheet is not linked');
+if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
+if (!sw.includes('spp-v033')) throw new Error('Service worker cache version was not bumped');
+if (!polish.includes('.ai-recommendation') || !polish.includes('.paper-optimization')) throw new Error('New AI report surfaces are not styled');
 
 if (!compat.includes('0x04e8') || !compat.includes('0x3268') || !compat.includes("'samsung-spl2'")) throw new Error('Samsung ML-1610 SPL2 classification is missing');
 if (!compat.includes('YHK[-_') || !compat.includes('hewlett')) throw new Error('Printer brand/name matching rules are missing');
@@ -64,6 +68,8 @@ if (!thermal.includes('0x1d, 0x76, 0x30, 0x00') || !thermal.includes('SPPYhkRast
 if (!html.includes('SPPPrintIntelligence.analyzeRequest(prompt,base,context)')) throw new Error('AI assistant is not wired to the intelligence engine');
 if (!html.includes('ai-score') || !html.includes('ai-insight warning')) throw new Error('AI preflight visual report is missing');
 if (!html.includes('بانک شناسایی و سازگاری')) throw new Error('Printer identification bank UI is missing');
-if (!intelligence.includes('printerAdvice') || !intelligence.includes('confidence')) throw new Error('Printer-aware preflight analysis is incomplete');
+if (!intelligence.includes('printerAdvice') || !intelligence.includes('confidence') || !intelligence.includes('detectIntentConflicts') || !intelligence.includes('estimatePdfPagesFromText')) throw new Error('Printer-aware preflight analysis is incomplete');
+if (!html.includes('estimatePdfPagesFromText(raw)') || !html.includes('پوشش قواعد تشخیص')) throw new Error('PDF estimate or transparent rules coverage is not displayed');
+if (!html.includes('analysis.recommendations') || !html.includes('paperUse.confirmedSavedSheets')) throw new Error('Actionable recommendations or paper-use insights are not rendered');
 
 console.log('SMART PRINT PRO 1.6.2: UI, native printer transports, protocol recognition, intelligence module and offline cache checks passed.');
