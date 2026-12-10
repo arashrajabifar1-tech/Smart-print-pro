@@ -53,7 +53,7 @@
     for(const [key,value,re] of RULES){
       if(re.test(t)&&!(key in patch)){patch[key]=value;matched.push(key);}
     }
-    const copies=parseCopies(t);if(copies!==null){patch.copies=String(copies);matched.push('copies')}
+    const requestedCopies=parseCopies(t);if(requestedCopies!==null){patch.copies=String(requestedCopies);matched.push('copies')}
     const columnMatch=t.match(/(?:متن\s*(?:را\s*)?)?(تک|دو|چهار|1|2|4)\s*(?:ستونه|ستون|column)/);
     const columnWords={تک:'1',دو:'2',چهار:'4'};
     const columnValue=columnMatch?(columnWords[columnMatch[1]]||columnMatch[1]):null;
