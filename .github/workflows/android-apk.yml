@@ -65,7 +65,7 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk "$APK_NAME"
           sha256sum "$APK_NAME" > "SMART-PRINT-PRO-v${APP_VERSION}-SHA256SUMS.txt"
       - name: Upload temporary Actions artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: SMART-PRINT-PRO-v${{ steps.version.outputs.version }}-installable
           path: |
