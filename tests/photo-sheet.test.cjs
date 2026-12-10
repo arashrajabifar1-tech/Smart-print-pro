@@ -55,7 +55,7 @@ test('PDF builder preserves all pages and builds byte-accurate cross-reference o
   const markerAt=source.lastIndexOf(marker);
   assert.ok(markerAt>=0);
   const start=Number(source.slice(markerAt+marker.length).split('\n')[0]);
-  assert.equal(source.slice(start,start+7),'xref\n0 1');
+  assert.equal(source.slice(start,start+7),'xref\n0 ');
   const rows=source.slice(start).split('\n');
   for(let id=1;id<=11;id++){
     const entry=rows[2+id];
