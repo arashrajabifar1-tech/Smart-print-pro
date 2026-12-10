@@ -1,0 +1,39 @@
+name: Consolidate SMART PRINT PRO v1.6.4
+run-name: Consolidate canonical SMART PRINT PRO v1.6.4
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/consolidate-v164.mjs'
+      - '.github/workflows/consolidate-release.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: smart-print-pro-version-consolidation
+  cancel-in-progress: false
+
+jobs:
+  verify-and-consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Verify canonical version, app checks and tests
+        run: npm run check && npm test
+      - name: Promote v1.6.4 and remove superseded refs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/consolidate-v164.mjs
