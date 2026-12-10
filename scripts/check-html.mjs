@@ -10,16 +10,16 @@ let cursor = 0;
 while (true) {
   const startTag = html.indexOf('<script>', cursor);
   if (startTag < 0) break;
-  const bodyStart = startTag + '<script>'.length;
+  const bodyStart = startTag + 8;
   const endTag = html.indexOf('</script>', bodyStart);
   if (endTag < 0) throw new Error('Unclosed inline script tag');
   inlineScripts.push(html.slice(bodyStart, endTag));
-  cursor = endTag + '</script>'.length;
+  cursor = endTag + 9;
 }
 if (inlineScripts.length < 2) throw new Error('Expected inline bootstrap and application scripts');
 inlineScripts.forEach((source, index) => new vm.Script(source, { filename: 'inline-' + (index + 1) + '.js' }));
 
-for (const id of ['view-home','view-studio','view-assistant','view-queue','view-printers','view-settings','fileInput','previewStage']) {
+for (const id of ['view-home','view-studio','view-assistant','view-queue','view-printers','view-settings','fileInput','previewStage','aiResult','deviceList']) {
   if (!html.includes('id="' + id + '"')) throw new Error('Missing required UI element: ' + id);
 }
 
@@ -53,7 +53,7 @@ for (const asset of ['./printer-compat.js','./thermal-raster.js','./print-intell
 if (!html.includes('<link rel="stylesheet" href="./polish.css">')) throw new Error('Product polish stylesheet is not linked');
 if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
 if (!sw.includes('spp-v033')) throw new Error('Service worker cache version was not bumped');
-if (!polish.includes('.ai-recommendation') || !polish.includes('.paper-optimization')) throw new Error('New AI report surfaces are not styled');
+if (!polish.includes('.ai-recommendation') || !polish.includes('.paper-optimization')) throw new Error('AI recommendation or paper-use styles are missing');
 
 if (!compat.includes('0x04e8') || !compat.includes('0x3268') || !compat.includes("'samsung-spl2'")) throw new Error('Samsung ML-1610 SPL2 classification is missing');
 if (!compat.includes('YHK[-_') || !compat.includes('hewlett')) throw new Error('Printer brand/name matching rules are missing');
@@ -72,4 +72,4 @@ if (!intelligence.includes('printerAdvice') || !intelligence.includes('confidenc
 if (!html.includes('estimatePdfPagesFromText(raw)') || !html.includes('پوشش قواعد تشخیص')) throw new Error('PDF estimate or transparent rules coverage is not displayed');
 if (!html.includes('analysis.recommendations') || !html.includes('paperUse.confirmedSavedSheets')) throw new Error('Actionable recommendations or paper-use insights are not rendered');
 
-console.log('SMART PRINT PRO 1.6.2: UI, native printer transports, protocol recognition, intelligence module and offline cache checks passed.');
+console.log('SMART PRINT PRO 1.6.2: UI, native printer transports, protocol recognition, AI preflight, PDF heuristics and offline cache checks passed.');
