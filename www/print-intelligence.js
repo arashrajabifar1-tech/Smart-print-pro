@@ -107,7 +107,7 @@
       settings:merged,patch,matched:[...new Set(matched)],reasons,warnings,
       score:Math.max(0,Math.min(100,score)),confidence,
       pageRange:range,
-      estimate:{pages:estimatedPages,sheets,known:pageCount>0,copies,sidesPerSheet:sides,textColumns:columns},
+      estimate:{pages:estimatedPages,sheets,known:pageCount>0,approximate:!!(file&&file.pageCountEstimated),copies,sidesPerSheet:sides,textColumns:columns},
       engine:'local-rules-v2'
     };
   }
