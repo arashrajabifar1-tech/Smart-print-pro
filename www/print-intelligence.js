@@ -91,7 +91,7 @@
     if(/جزوه|booklet/.test(t))warnings.push('چاپ جزوهٔ واقعی نیازمند مرتب‌سازی و پشت‌وروکردن صفحات در موتور چاپ است؛ فقط تنظیمات پایه پیشنهاد شد.');
     if(/بدون\s*حاشیه|borderless/.test(t))warnings.push('چاپ بدون حاشیه فقط زمانی انجام می‌شود که خود چاپگر و اندازهٔ کاغذ آن را پشتیبانی کنند.');
     const range=pageRange(t);if(range)warnings.push('محدودهٔ صفحات '+range.from+' تا '+range.to+' تشخیص داده شد؛ انتخاب خودکار این بازه هنوز در درایور فعال نیست.');
-    conflicts.forEach(c=>warnings.push(c.label+'؛ اولویت با اولین گزینهٔ تشخیص‌داده‌شده است. قبل از چاپ آن را اصلاح کن.'));
+    conflicts.forEach(c=>warnings.push('تعارض در دستور چاپ: '+c.label+'؛ اولویت با اولین گزینهٔ تشخیص‌داده‌شده است. قبل از چاپ آن را اصلاح کن.'));
     const merged={...base,...patch};
     const ctx=context||{},file=ctx.file||null,printer=ctx.printer||null;
     const fileExt=String(file&&file.ext||'').toLowerCase(),fileBytes=Number(file&&file.size||0);
