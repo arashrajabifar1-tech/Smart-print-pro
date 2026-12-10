@@ -3,10 +3,10 @@
   const SAMSUNG_VENDOR_ID=0x04e8, ML1610_PRODUCT_ID=0x3268;
   const USB_VENDORS=Object.freeze({0x03f0:'HP',0x04a9:'Canon',0x04b8:'Epson',0x04e8:'Samsung',0x04f9:'Brother'});
   const NETWORK_BRANDS=[
-    [/\\bhp\\b|hewlett[ -]?packard/i,'HP'],[/canon/i,'Canon'],[/epson/i,'Epson'],
+    [/\bhp\b|hewlett[ -]?packard/i,'HP'],[/canon/i,'Canon'],[/epson/i,'Epson'],
     [/brother/i,'Brother'],[/samsung/i,'Samsung'],[/xerox/i,'Xerox'],
     [/lexmark/i,'Lexmark'],[/kyocera/i,'Kyocera'],[/ricoh/i,'Ricoh'],
-    [/fuji\\s*film|fujifilm/i,'Fujifilm'],[/pantum/i,'Pantum'],[/zebra/i,'Zebra'],[/dymo/i,'DYMO']
+    [/fuji\s*film|fujifilm/i,'Fujifilm'],[/pantum/i,'Pantum'],[/zebra/i,'Zebra'],[/dymo/i,'DYMO']
   ];
   function classifyUsb(device){
     const vendorId=Number(device&&device.vendorId),productId=Number(device&&device.productId);
@@ -21,7 +21,7 @@
   }
   function classifyBluetooth(device){
     const name=String(device&&(device.name||device.deviceName)||'').trim();
-    if(/^YHK[-_\\s][A-Z0-9]{3,6}$/i.test(name))return{manufacturer:'YHK',manufacturerLabel:'YHK',driverFamily:'yhk-spp-candidate',compatibility:'transport-candidate',protocolHint:'Classic Bluetooth SPP (candidate)',confidence:66,compatibilityMessage:'نام YHK شناسایی شد؛ نسخه‌های مختلف این خانواده ممکن است SPP یا BLE باشند. مسیر SPP هنوز نیازمند آزمون فیزیکی است.'};
+    if(/^YHK[-_\s][A-Z0-9]{3,6}$/i.test(name))return{manufacturer:'YHK',manufacturerLabel:'YHK',driverFamily:'yhk-spp-candidate',compatibility:'transport-candidate',protocolHint:'Classic Bluetooth SPP (candidate)',confidence:66,compatibilityMessage:'نام YHK شناسایی شد؛ نسخه‌های مختلف این خانواده ممکن است SPP یا BLE باشند. مسیر SPP هنوز نیازمند آزمون فیزیکی است.'};
     const brand=NETWORK_BRANDS.find(([re])=>re.test(name));
     if(brand)return{manufacturer:brand[1],manufacturerLabel:brand[1],driverFamily:'bluetooth-profile-unknown',compatibility:'transport-unverified',protocolHint:'unknown',confidence:55,compatibilityMessage:'نام سازندهٔ '+brand[1]+' دیده شد؛ پروفایل بلوتوث و زبان چاپ باید جداگانه بررسی شود.'};
     if(/printer|print|thermal|pos|label/i.test(name))return{manufacturer:'unknown',manufacturerLabel:'سازنده نامشخص',driverFamily:'bluetooth-profile-unknown',compatibility:'transport-unverified',protocolHint:'unknown',confidence:30,compatibilityMessage:'نام دستگاه به چاپگر یا چاپ حرارتی شباهت دارد؛ این موضوع پروتکل چاپ را اثبات نمی‌کند.'};
