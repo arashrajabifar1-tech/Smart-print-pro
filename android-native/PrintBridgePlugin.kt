@@ -259,47 +259,72 @@ class PrintBridgePlugin : Plugin() {
 
   @PluginMethod fun discoverNetworkPrinters(call: PluginCall) {
     val nsd = activity.getSystemService(Context.NSD_SERVICE) as NsdManager
+    val serviceTypes = listOf("_ipp._tcp.", "_ipps._tcp.", "_printer._tcp.", "_pdl-datastream._tcp.")
     val found = linkedMapOf<String, JSObject>()
+    val listeners = linkedMapOf<String, NsdManager.DiscoveryListener>()
+    val completedTypes = mutableSetOf<String>()
     val handler = Handler(Looper.getMainLooper())
-    var stopped = false
-    lateinit var listener: NsdManager.DiscoveryListener
+    var finished = false
+
     fun finish() {
-      if (stopped) return
-      stopped = true
-      try { nsd.stopServiceDiscovery(listener) } catch (_: Exception) {}
+      if (finished) return
+      finished = true
+      listeners.values.forEach { listener ->
+        try { nsd.stopServiceDiscovery(listener) } catch (_: Exception) {}
+      }
       val devices = JSArray()
       found.values.forEach { devices.put(it) }
-      call.resolve(JSObject().put("devices", devices).put("serviceType", "_ipp._tcp."))
+      call.resolve(JSObject().put("devices", devices).put("serviceTypes", serviceTypes))
     }
-    listener = object : NsdManager.DiscoveryListener {
-      override fun onDiscoveryStarted(serviceType: String) {}
-      override fun onServiceFound(serviceInfo: NsdServiceInfo) {
-        if (serviceInfo.serviceType.contains("_ipp._tcp")) {
+
+    fun completeType(serviceType: String) {
+      completedTypes.add(serviceType)
+      if (completedTypes.size >= serviceTypes.size) finish()
+    }
+
+    serviceTypes.forEach { serviceType ->
+      val listener = object : NsdManager.DiscoveryListener {
+        override fun onDiscoveryStarted(type: String) {}
+        override fun onServiceFound(serviceInfo: NsdServiceInfo) {
+          val protocol = when {
+            serviceInfo.serviceType.contains("_ipps._tcp") -> "ipps"
+            serviceInfo.serviceType.contains("_ipp._tcp") -> "ipp"
+            serviceInfo.serviceType.contains("_printer._tcp") -> "lpd"
+            serviceInfo.serviceType.contains("_pdl-datastream._tcp") -> "raw"
+            else -> return
+          }
           try {
             nsd.resolveService(serviceInfo, object : NsdManager.ResolveListener {
               override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {}
               override fun onServiceResolved(info: NsdServiceInfo) {
-                val key = "${info.host?.hostAddress}:${info.port}"
-                found[key] = JSObject()
-                  .put("name", info.serviceName ?: "IPP printer")
-                  .put("host", info.host?.hostAddress ?: "")
+                val host = info.host?.hostAddress ?: return
+                val path = info.attributes?.get("rp")?.toString(Charsets.UTF_8)?.trim()?.trimStart('/') ?: ""
+                val key = "$protocol://$host:${info.port}/$path"
+                val row = JSObject()
+                  .put("protocol", protocol)
+                  .put("name", info.serviceName ?: "Network printer")
+                  .put("host", host)
                   .put("port", info.port)
-                  .put("rp", info.attributes?.get("rp")?.toString(Charsets.UTF_8) ?: "ipp/print")
-                  .put("service", "IPP")
+                  .put("rp", if (path.isNotBlank()) path else "ipp/print")
+                  .put("service", serviceType)
+                found[key] = row
               }
             })
           } catch (_: Exception) {}
         }
+        override fun onServiceLost(serviceInfo: NsdServiceInfo) {}
+        override fun onDiscoveryStopped(type: String) { completeType(serviceType) }
+        override fun onStartDiscoveryFailed(type: String, errorCode: Int) { completeType(serviceType) }
+        override fun onStopDiscoveryFailed(type: String, errorCode: Int) { completeType(serviceType) }
       }
-      override fun onServiceLost(serviceInfo: NsdServiceInfo) {}
-      override fun onDiscoveryStopped(serviceType: String) {}
-      override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) { finish() }
-      override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) { finish() }
+      listeners[serviceType] = listener
+      try {
+        nsd.discoverServices(serviceType, NsdManager.PROTOCOL_DNS_SD, listener)
+      } catch (_: Exception) {
+        completeType(serviceType)
+      }
     }
-    try {
-      nsd.discoverServices("_ipp._tcp.", NsdManager.PROTOCOL_DNS_SD, listener)
-      handler.postDelayed({ finish() }, 6500)
-    } catch (e: Exception) { call.reject("Network printer discovery failed: ${e.message}", e) }
+    handler.postDelayed({ finish() }, 7000)
   }
 
   @PluginMethod fun openSystemPrintSettings(call: PluginCall) {
