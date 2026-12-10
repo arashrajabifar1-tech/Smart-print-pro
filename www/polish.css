@@ -1,0 +1,32 @@
+:root{--spp-accent-soft:rgba(101,240,193,.09);--spp-panel-outline:rgba(170,195,225,.13)}
+/* Compact, consistent product finish without changing the established green-printer identity. */
+.topbar{box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.brand-mark{box-shadow:0 5px 18px rgba(101,240,193,.16)}
+.card{border-color:var(--spp-panel-outline)}
+.card-head{align-items:flex-start}
+.card-head>div{min-width:0}
+.card-head p,.subline{max-width:72ch}
+.btn{min-height:40px}
+.btn:focus-visible,.nav-btn:focus-visible,.mobile-nav button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.file-item,.queue-row,.disc-row{min-width:0}
+.file-info,.queue-row>div:first-child{min-width:0}
+.ai-recommendations{display:grid;gap:9px;margin:15px 0}
+.ai-recommendations>strong{font-size:12px;margin-bottom:1px}
+.ai-recommendation{display:grid;gap:3px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface-elevated);line-height:1.75}
+.ai-recommendation strong{font-size:11px;color:var(--text)}
+.ai-recommendation span{font-size:10px;color:var(--muted)}
+.ai-recommendation.warning{border-color:rgba(255,200,121,.27);background:rgba(255,200,121,.045)}
+.ai-recommendation.action{border-color:rgba(154,130,255,.25);background:rgba(154,130,255,.045)}
+.ai-recommendation.save,.ai-recommendation.success{border-color:rgba(101,240,193,.22);background:rgba(101,240,193,.045)}
+.paper-optimization{padding:12px 14px;border:1px solid rgba(101,240,193,.24);border-radius:14px;background:var(--spp-accent-soft);color:var(--soft);font-size:11px;line-height:1.9;margin:12px 0}
+:root[data-theme="light"] .paper-optimization{background:rgba(10,125,93,.055);border-color:rgba(10,125,93,.24)}
+@media(max-width:760px){
+  .card-head{gap:8px}
+  .card-head .badge{flex-shrink:0}
+  .ai-recommendation{padding:10px 11px}
+  .preview-actions>.btn{flex:1 1 145px}
+  .file-actions{max-width:100%;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .topbar,.brand-mark,.card,.btn{transition:none!important;animation:none!important}
+}
