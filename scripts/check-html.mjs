@@ -3,7 +3,7 @@ import vm from 'node:vm';
 
 const read = path => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const html = read('www/index.html');
-if (!html.includes('app-version" content="1.6.3"')) throw new Error('Expected app version 1.6.3');
+if (!html.includes('app-version" content="1.6.4"')) throw new Error('Expected app version 1.6.4');
 
 const inlineScripts = [];
 let cursor = 0;
@@ -30,13 +30,14 @@ const compat = read('www/printer-compat.js');
 const thermal = read('www/thermal-raster.js');
 const intelligence = read('www/print-intelligence.js');
 const photoSheet = read('www/photo-sheet.js');
+const engine = read('www/print-engine.js');
 const sw = read('www/sw.js');
 const polish = read('www/polish.css');
 const workflow = read('.github/workflows/android-apk.yml');
 
 if (!native.includes('fun ipp(endpoint: String, requestBase64: String)')) throw new Error('Missing native IPP transport');
 if (!native.includes('isSiteLocalAddress') || !native.includes('instanceFollowRedirects = false')) throw new Error('IPP transport must stay LAN-scoped and reject redirects');
-if (!native.includes('SMART-PRINT-PRO/1.6.3') || native.includes('SMART-PRINT-PRO/1.6.1')) throw new Error('Native IPP User-Agent is stale or out of sync with app version');
+if (!native.includes('SMART-PRINT-PRO/1.6.4') || native.includes('SMART-PRINT-PRO/1.6.1')) throw new Error('Native IPP User-Agent is stale or out of sync with app version');
 if (!activity.includes('addJavascriptInterface(SPPNativeBridge(), "SPPNative")')) throw new Error('Native IPP bridge is not attached to WebView');
 
 for (const method of ['getUsbDevices','requestUsbPermission','sendUsbRaw','getBluetoothDevices','discoverNetworkPrinters','sendBluetoothRaw']) {
@@ -49,14 +50,14 @@ for (const service of ['_ipp._tcp.','_ipps._tcp.','_printer._tcp.','_pdl-datastr
   if (!plugin.includes(service)) throw new Error('Network discovery is missing ' + service);
 }
 
-for (const asset of ['./printer-compat.js','./thermal-raster.js','./print-intelligence.js','./photo-sheet.js']) {
+for (const asset of ['./printer-compat.js','./thermal-raster.js','./print-intelligence.js','./photo-sheet.js','./print-engine.js']) {
   if (!html.includes('<script src="' + asset + '"></script>')) throw new Error('HTML does not load ' + asset);
   if (!sw.includes(asset)) throw new Error('Offline cache is missing ' + asset);
 }
 if (!html.includes('<link rel="stylesheet" href="./polish.css">')) throw new Error('Product polish stylesheet is not linked');
 if (!sw.includes("'./polish.css'")) throw new Error('Offline cache is missing polish.css');
-if (!sw.includes('spp-v035')) throw new Error('Service worker cache version was not bumped for v1.6.3');
-if (!workflow.includes('prerelease: true') || !workflow.includes('SMART-PRINT-PRO-v1.6.3.apk') || !workflow.includes('SMART-PRINT-PRO-v1.6.3-SHA256SUMS.txt')) throw new Error('v1.6.3 GitHub pre-release asset configuration is incomplete');
+if (!sw.includes('spp-v036')) throw new Error('Service worker cache version was not bumped for v1.6.4');
+if (!workflow.includes('prerelease: true') || !workflow.includes('SMART-PRINT-PRO-v1.6.4.apk') || !workflow.includes('SMART-PRINT-PRO-v1.6.4-SHA256SUMS.txt')) throw new Error('v1.6.4 GitHub pre-release asset configuration is incomplete');
 if (html.includes('نسخهٔ ۱.۶.۰') || html.includes('نسخهٔ ۱.۶.۱')) throw new Error('Stale app version remains in visible UI metadata');
 if (!polish.includes('.ai-recommendation') || !polish.includes('.paper-optimization') || !polish.includes('.photo-sheet-controls')) throw new Error('AI or photo sheet styles are missing');
 
@@ -70,6 +71,7 @@ if (!html.includes('bluetoothTestPage') || !html.includes("d.driverFamily==='yhk
 if (!html.includes('YHKDriver') || !html.includes('SPPYhkRaster.createTestPattern()')) throw new Error('YHK thermal print path is not wired');
 if (!thermal.includes('0x1d, 0x76, 0x30, 0x00') || !thermal.includes('SPPYhkRaster')) throw new Error('YHK thermal raster encoding contract is missing');
 
+if (!html.includes('SPPPrintEngine.createPlan({file:f,printer:state.printer,drivers:DRIVERS})') || !engine.includes('function createPlan(input)') || !engine.includes('ipp-format-rejected') || !engine.includes('custom-driver-contract')) throw new Error('Capability-aware print engine is not integrated or its safety rules are missing');
 if (!html.includes('SPPPrintIntelligence.analyzeRequest(prompt,base,context)')) throw new Error('AI assistant is not wired to the intelligence engine');
 if (!html.includes('ai-score') || !html.includes('ai-insight warning')) throw new Error('AI preflight visual report is missing');
 if (!html.includes('بانک شناسایی و سازگاری')) throw new Error('Printer identification bank UI is missing');
@@ -80,4 +82,4 @@ if (!html.includes('SPPPhotoSheet.paginate(photos,layout)') || !html.includes('S
 if (!photoSheet.includes('buildPdfFromJpegs') || !photoSheet.includes('MAX_IMAGES') || !photoSheet.includes('MAX_PDF_BYTES')) throw new Error('Multi-photo PDF engine safety limits are missing');
 if (!html.includes("case'photoSheet':createPhotoSheet();break")) throw new Error('Photo sheet action is not wired to the UI');
 
-console.log('SMART PRINT PRO 1.6.3: UI, native printer transports, protocol recognition, AI preflight, multi-photo PDF engine and offline cache checks passed.');
+console.log('SMART PRINT PRO 1.6.4: UI, native printer transports, capability-aware routing engine, protocol recognition, AI preflight, multi-photo PDF engine and offline cache checks passed.');
