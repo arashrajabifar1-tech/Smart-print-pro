@@ -30,3 +30,10 @@
 @media(prefers-reduced-motion:reduce){
   .topbar,.brand-mark,.card,.btn{transition:none!important;animation:none!important}
 }
+
+.photo-sheet-controls{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr);gap:13px;align-items:stretch}
+.photo-sheet-summary{display:grid;align-content:center;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-elevated);min-width:0}
+.photo-sheet-summary strong{font-size:12px}
+.photo-sheet-summary span{font-size:10px;line-height:1.8;color:var(--muted)}
+#photoSheetStatus{align-self:center;min-width:0}
+@media(max-width:600px){.photo-sheet-controls{grid-template-columns:minmax(0,1fr)}}
