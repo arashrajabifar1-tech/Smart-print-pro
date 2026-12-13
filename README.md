@@ -122,3 +122,10 @@ cd android && ./gradlew --no-daemon assembleDebug
 ```
 
 **اصل انتشار:** تا زمان تأیید امضای پایدار و آزمون واقعی دستگاه‌ها، 1.7.1 با برچسب Pre-release باقی می‌ماند و نباید به‌عنوان نسخهٔ پایدار یا سازگار با نصب قبلی معرفی شود.
+
+
+## License and attribution
+
+Original source code and documentation covered by this repository's license are released under **Apache License 2.0**. Commercial use, modification and redistribution are permitted under its terms. Preserve the copyright and attribution notices in `NOTICE` as required by the license.
+
+This license does **not** automatically cover third-party libraries, media assets, icons, fonts, binaries, or trademarks. Their respective rights and licenses remain in force. See [LICENSE-SCOPE.md](LICENSE-SCOPE.md) and [NOTICE](NOTICE). The Tizandish name and logo are not licensed for unrestricted use.
