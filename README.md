@@ -122,3 +122,7 @@ cd android && ./gradlew --no-daemon assembleDebug
 ```
 
 **اصل انتشار:** تا زمان تأیید امضای پایدار و آزمون واقعی دستگاه‌ها، 1.7.1 با برچسب Pre-release باقی می‌ماند و نباید به‌عنوان نسخهٔ پایدار یا سازگار با نصب قبلی معرفی شود.
+
+## License and reuse
+
+Original source code and owner-authored documentation in this repository are licensed under the scoped MIT terms in [LICENSE](LICENSE). This does **not** license third-party libraries, frameworks, trademarks, brand names, logos, fonts, artwork, icons, audio, video, models, datasets, proprietary drivers, game assets or other materials owned by someone else; those retain their own license or permission terms. See the scope notice in LICENSE before reuse.
