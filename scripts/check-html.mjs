@@ -33,7 +33,6 @@ for (const id of ['view-home','view-studio','view-assistant','view-queue','view-
 const homeView = html.slice(html.indexOf('<section class="view active" id="view-home">'), html.indexOf('<section class="view" id="view-studio">'));
 if (!homeView.includes('مرکز مدیریت چاپ') || !homeView.includes('مدیریت چاپگرها') || !homeView.includes('انتخاب سند')) throw new Error('Print-management home screen refresh is incomplete');
 if (homeView.includes('دستیار AI') || homeView.includes('با هوش مصنوعی')) throw new Error('AI-first home shortcuts must not dominate the print utility');
-if (!polish.includes('--spp-ink') || !polish.includes('Print utility visual system') || !polish.includes('backdrop-filter:none')) throw new Error('Restrained print-utility visual system is missing');
 if (!html.includes('بهینه‌سازی تنظیمات چاپ') || !i18n.includes('بهینه‌سازی چاپ|Print optimization')) throw new Error('Print optimization terminology or translations are missing');
 
 const activity = read('android-native/MainActivity.kt');
@@ -48,6 +47,8 @@ const sw = read('www/sw.js');
 const polish = read('www/polish.css');
 const i18n = read('www/i18n.js');
 const i18nCss = read('www/i18n.css');
+if (!polish.includes('--spp-ink') || !polish.includes('Print utility visual system') || !polish.includes('backdrop-filter:none')) throw new Error('Restrained print-utility visual system is missing');
+
 const workflow = read('.github/workflows/android-apk.yml');
 
 if (!native.includes('fun ipp(endpoint: String, requestBase64: String)')) throw new Error('Missing native IPP transport');
