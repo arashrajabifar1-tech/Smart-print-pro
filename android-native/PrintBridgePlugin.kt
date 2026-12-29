@@ -147,6 +147,12 @@ class PrintBridgePlugin : Plugin() {
     val manager = activity.getSystemService(Context.USB_SERVICE) as UsbManager
     val device = manager.deviceList[deviceName]
     if (device == null) { call.reject("USB printer is disconnected"); return }
+    // Samsung ML-1610 speaks Samsung SPL2, not generic ESC/POS/raw printer data.
+    // Keep this hard guard until the GPL-2.0-compliant SPL2 driver is integrated and validated.
+    if (device.vendorId == 0x04e8 && device.productId == 0x3268) {
+      call.reject("Samsung ML-1610 requires the dedicated Samsung SPL2 driver; generic USB raw printing is blocked.")
+      return
+    }
     if (!manager.hasPermission(device)) { call.reject("USB permission required; select the printer again to grant access"); return }
     Thread {
       var connection: android.hardware.usb.UsbDeviceConnection? = null
