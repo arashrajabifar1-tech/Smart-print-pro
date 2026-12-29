@@ -68,6 +68,61 @@ if [ "$ACTIVITY_COUNT" != "1" ]; then
 fi
 npx cap sync android
 
+# Register Smart Print Pro as an Android USB-printer handler.
+# The filter covers standard USB Printer-class devices and the Samsung ML-1610 VID/PID.
+mkdir -p "$ANDROID_MAIN/res/xml"
+cp android-native/device_filter.xml "$ANDROID_MAIN/res/xml/device_filter.xml"
+python3 - "$MANIFEST" <<'PY'
+import sys
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
+p = Path(sys.argv[1])
+tree = ET.parse(p)
+root = tree.getroot()
+a = '{http://schemas.android.com/apk/res/android}'
+action_name = 'android.hardware.usb.action.USB_DEVICE_ATTACHED'
+app = root.find('application')
+if app is None:
+    raise SystemExit('AndroidManifest.xml has no application element')
+
+activity = next(
+    (node for node in app.findall('activity')
+     if (node.get(a + 'name') or '').endswith('MainActivity')),
+    None
+)
+if activity is None:
+    raise SystemExit('Could not find Capacitor MainActivity in AndroidManifest.xml')
+
+if activity.get(a + 'exported') is None:
+    activity.set(a + 'exported', 'true')
+if activity.get(a + 'launchMode') is None:
+    activity.set(a + 'launchMode', 'singleTop')
+
+has_action = any(
+    action.get(a + 'name') == action_name
+    for intent_filter in activity.findall('intent-filter')
+    for action in intent_filter.findall('action')
+)
+if not has_action:
+    intent_filter = ET.SubElement(activity, 'intent-filter')
+    ET.SubElement(intent_filter, 'action', {a + 'name': action_name})
+
+has_metadata = any(
+    node.get(a + 'name') == action_name
+    for node in activity.findall('meta-data')
+)
+if not has_metadata:
+    ET.SubElement(activity, 'meta-data', {
+        a + 'name': action_name,
+        a + 'resource': '@xml/device_filter'
+    })
+
+ET.indent(tree, space='    ')
+tree.write(p, encoding='utf-8', xml_declaration=True)
+PY
+
 # Override every generated Capacitor launcher variant with the supplied printer artwork.
 RES="$ANDROID_MAIN/res"
 mkdir -p "$RES/mipmap-anydpi" "$RES/mipmap-anydpi-v26" "$RES/drawable" "$RES/drawable-v24"

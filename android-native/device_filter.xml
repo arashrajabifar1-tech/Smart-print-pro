@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Standard USB Printer class. -->
+    <usb-device class="7" />
+    <!-- Samsung ML-1610: VID 0x04E8 (1256), PID 0x3268 (12904). -->
+    <usb-device vendor-id="1256" product-id="12904" />
+</resources>

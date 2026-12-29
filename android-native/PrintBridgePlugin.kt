@@ -60,13 +60,50 @@ class PrintBridgePlugin : Plugin() {
         for (i in 0 until device.interfaceCount) {
           if (device.getInterface(i).interfaceClass == UsbConstants.USB_CLASS_PRINTER) printer = true
         }
-        devices.put(JSObject()
+        val interfaces = JSArray()
+      var hasBulkOut = false
+      var hasBulkIn = false
+      for (i in 0 until device.interfaceCount) {
+        val intf = device.getInterface(i)
+        val endpoints = JSArray()
+        for (j in 0 until intf.endpointCount) {
+          val endpoint = intf.getEndpoint(j)
+          val direction = if (endpoint.direction == UsbConstants.USB_DIR_OUT) "out" else "in"
+          val type = when (endpoint.type) {
+            UsbConstants.USB_ENDPOINT_XFER_BULK -> "bulk"
+            UsbConstants.USB_ENDPOINT_XFER_INT -> "interrupt"
+            UsbConstants.USB_ENDPOINT_XFER_ISOC -> "isochronous"
+            else -> "control"
+          }
+          if (type == "bulk" && direction == "out") hasBulkOut = true
+          if (type == "bulk" && direction == "in") hasBulkIn = true
+          endpoints.put(JSObject()
+            .put("address", endpoint.address)
+            .put("direction", direction)
+            .put("type", type)
+            .put("maxPacketSize", endpoint.maxPacketSize))
+        }
+        interfaces.put(JSObject()
+          .put("id", intf.id)
+          .put("class", intf.interfaceClass)
+          .put("subclass", intf.interfaceSubclass)
+          .put("protocol", intf.interfaceProtocol)
+          .put("endpoints", endpoints))
+      }
+      val isSamsungMl1610 = device.vendorId == 0x04e8 && device.productId == 0x3268
+      val driverFamily = if (isSamsungMl1610) "samsung-spl2" else if (printer) "usb-printer-unverified" else "usb-device-unknown"
+      devices.put(JSObject()
           .put("deviceName", device.deviceName)
           .put("vendorId", device.vendorId)
           .put("productId", device.productId)
           .put("productName", device.productName ?: "")
           .put("manufacturerName", device.manufacturerName ?: "")
           .put("printerInterface", printer)
+          .put("interfaces", interfaces)
+          .put("hasBulkOut", hasBulkOut)
+          .put("hasBulkIn", hasBulkIn)
+          .put("driverFamily", driverFamily)
+          .put("protocolVerified", false)
           .put("permissionGranted", manager.hasPermission(device)))
       }
       call.resolve(JSObject().put("devices", devices).put("usbHostSupported", activity.packageManager.hasSystemFeature(PackageManager.FEATURE_USB_HOST)))
@@ -110,6 +147,12 @@ class PrintBridgePlugin : Plugin() {
     val manager = activity.getSystemService(Context.USB_SERVICE) as UsbManager
     val device = manager.deviceList[deviceName]
     if (device == null) { call.reject("USB printer is disconnected"); return }
+    // Samsung ML-1610 speaks Samsung SPL2, not generic ESC/POS/raw printer data.
+    // Keep this hard guard until the GPL-2.0-compliant SPL2 driver is integrated and validated.
+    if (device.vendorId == 0x04e8 && device.productId == 0x3268) {
+      call.reject("Samsung ML-1610 requires the dedicated Samsung SPL2 driver; generic USB raw printing is blocked.")
+      return
+    }
     if (!manager.hasPermission(device)) { call.reject("USB permission required; select the printer again to grant access"); return }
     Thread {
       var connection: android.hardware.usb.UsbDeviceConnection? = null

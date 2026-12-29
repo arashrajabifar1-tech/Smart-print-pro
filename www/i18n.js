@@ -115,6 +115,22 @@ PDF، تصویر، متن و فایل‌های متنی جدولی|PDF, images, 
 جزوه|Booklet|كتيّب|Kitapçık
 فاکتور|Invoice|فاتورة|Fatura
 سفارشی|Custom|مخصص|Özel
+بهینه‌سازی چاپ|Print optimization|تحسين الطباعة|Yazdırmayı iyileştir
+مرکز مدیریت چاپ|Print management center|مركز إدارة الطباعة|Yazdırma yönetim merkezi
+چاپگر را انتخاب کن، سند را آماده کن و وضعیت کارها را مدیریت کن.|Select a printer, prepare documents and manage print jobs.|اختر طابعة وجهّز المستندات وأدر مهام الطباعة.|Yazıcı seçin, belgeleri hazırlayın ve yazdırma işlerini yönetin.
+مدیریت چاپگرها|Manage printers|إدارة الطابعات|Yazıcıları yönet
+انتخاب سند|Select document|اختيار مستند|Belge seç
+افزودن سند|Add document|إضافة مستند|Belge ekle
+یک یا چند فایل را برای چاپ انتخاب کن.|Choose one or more files to print.|اختر ملفًا واحدًا أو أكثر للطباعة.|Yazdırmak için bir veya daha fazla dosya seçin.
+اندازه کاغذ، جهت و کیفیت را مشخص کن.|Set paper size, orientation and quality.|حدد حجم الورق والاتجاه والجودة.|Kâğıt boyutunu, yönü ve kaliteyi ayarlayın.
+انتخاب چاپگر|Choose printer|اختيار الطابعة|Yazıcı seç
+اتصال USB، شبکه یا Bluetooth را بررسی کن.|Check USB, network or Bluetooth connectivity.|تحقق من اتصال USB أو الشبكة أو Bluetooth.|USB, ağ veya Bluetooth bağlantısını kontrol edin.
+میان‌برها|Shortcuts|اختصارات|Kısayollar
+تنظیم سند|Configure document|إعداد المستند|Belgeyi ayarla
+بررسی اتصال|Check connection|فحص الاتصال|Bağlantıyı kontrol et
+بهینه‌سازی تنظیمات چاپ|Optimize print settings|تحسين إعدادات الطباعة|Yazdırma ayarlarını iyileştir
+با چند دستور ساده، تنظیمات مناسب‌تر برای سند و مصرف کاغذ را پیشنهاد بگیر.|Get better document and paper-saving settings with simple instructions.|احصل على إعدادات أفضل للمستند وتوفير الورق بتعليمات بسيطة.|Basit komutlarla belge ve kâğıt tasarrufu için daha iyi ayarlar alın.
+پردازش محلی|Local processing|معالجة محلية|Yerel işleme
 نسخهٔ ۱.۷.۱ · چاپ شبکهٔ IPP · PDF چندعکس|Version 1.7.1 · IPP network printing · Multi-photo PDF|الإصدار 1.7.1 · طباعة شبكة IPP · PDF متعدد الصور|Sürüm 1.7.1 · IPP ağ yazdırma · Çoklu fotoğraf PDF
 پیش‌نمایش PDF در مرورگر · چاپ از نمایشگر PDF|PDF preview in browser · print from PDF viewer|معاينة PDF في المتصفح · الطباعة من عارض PDF|Tarayıcıda PDF önizleme · PDF görüntüleyicisinden yazdır
 پیش‌نمایش تصویر و چاپ|Image preview and printing|معاينة الصور والطباعة|Görsel önizleme ve yazdırma
