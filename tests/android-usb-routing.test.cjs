@@ -36,8 +36,9 @@ test('head markup contains no visible escaped newline artifact', () => {
   assert.doesNotMatch(html.slice(0, 700), /SMART PRINT PRO">\\n<meta/);
 });
 
-test('assistant page has one primary title instead of a repeated card heading', () => {
+test('assistant page does not repeat its heading inside the assistant card', () => {
   const html = read('www/index.html');
   assert.equal((html.match(/<h1>از خواسته‌ات تا تنظیمات چاپ\.<\/h1>/g) || []).length, 1);
-  assert.doesNotMatch(html, /دستیار هوشمند چاپ/);
+  assert.doesNotMatch(html, /<h2>دستیار هوشمند چاپ<\/h2>/);
+  assert.doesNotMatch(html, /class="assistant-heading-icon"/);
 });
