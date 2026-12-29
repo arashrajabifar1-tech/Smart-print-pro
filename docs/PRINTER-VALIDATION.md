@@ -17,6 +17,15 @@ This checklist distinguishes code/transport implementation from verified physica
 - [x] Verify custom brand/model drivers require an explicit `canHandle` or protocol/format contract.
 - [ ] Add model-specific drivers only after protocol documentation and physical device tests are available.
 
+## Android USB discovery and chooser
+
+- [x] Android USB host feature is declared as optional, preserving installation on devices without USB host.
+- [x] Android USB_DEVICE_ATTACHED is registered on MainActivity with a printer-class filter and the Samsung ML-1610 VID/PID (04E8:3268).
+- [x] MainActivity forwards USB attach intents to the WebView; the app performs a quiet USB inventory scan on startup.
+- [ ] Verify Smart Print Pro appears in Android's USB app chooser on a physical phone.
+- [ ] Confirm the attached printer's VID/PID, interface descriptors, endpoint layout, and permission state on the target device.
+- [ ] Validate protocol-specific printing and physical paper output. USB visibility alone is not proof of print support.
+
 ## Network IPP / IPPS
 
 - [ ] Confirm the phone and printer are on the same local network.
